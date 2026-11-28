@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 11 月 29 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 11 月 29 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期日 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：权益证明链的“量子时间表”开始按密钥个数来算——15 条 PoS 网络中有 14 条只需破解 2–18 把验证者密钥就会失去安全保证，以太坊因验证者合并质押，首个门限所需密钥数从约 46.5 万降到 7,682；与此同时，一篇有条件、未经同行评审的论文声称椭圆曲线离散对数存在确定性亚指数算法；ZK 与 MPC 工具链继续提速，BitZ 在单线程下 32 毫秒证明“SHA-256 + P-256 ECDSA 验签”，后量子 OT 相关性生成提速 200 倍以上。</p>
+
+<p style="margin:0 0 18px;">本期是周日，arXiv 与 IACR ePrint 都没有新的常规批次，因此本期选取近几天上线、此前未介绍的论文，以及 11 月 27—28 日的重要修订版。最受关注的是 Halataei 提出的<b>“量子中本聪系数”</b>：按 11 月 15 日的链上实时数据，若一台量子计算机每 12 分钟破解 1 把密钥，<b>这 14 条网络的安全保证会在 4 小时内被攻破，16 小时内被完全控制</b>；以太坊情况好得多，但 2025 年允许运营者合并质押的升级让首个门限所需密钥<b>缩少了 60 倍</b>。经典密码学方面，ePrint 2026/3020 声称，在假设一个尚未公开审查的张量收缩构造成立的前提下，可在 p<sup>o(1)</sup> 时间内确定性地求解素域椭圆曲线离散对数，<b>这一结论有条件、尚未经同行评审，需谨慎看待</b>。工具链方面，BitZ 用二元域承诺任意环上的多项式，证明 2 KB 消息的 SHA-256 加 P-256 验签只需 <b>32 毫秒、证明 65 KB</b>；格基公钥 PCF 把后量子 OT 相关性生成从每秒 500–1,000 个提到<b>每秒 20.8 万个（单线程）</b>；分布式混淆电路首次做到<b>每门每方约 1 比特通信</b>；门限同态加密获得端到端的恶意安全实现。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">量子中本聪系数：以太坊首个门限所需密钥</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">46.5 万 → 7,682</div>
+<div style="font-size:12px;color:#6b7280;">质押合并使其缩少 60 倍 · 其余 14 条 PoS 链仅需 2–18 把</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">BitZ：SHA-256（2 KB）+ P-256 验签证明时间</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">32 ms</div>
+<div style="font-size:12px;color:#6b7280;">单线程 · 验证 3.1 ms · 证明 65 KB</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">后量子公钥 PCF：OT 生成速率（发送方）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">20.8 万/秒</div>
+<div style="font-size:12px;color:#6b7280;">单线程 · 此前格基方案 500–1,000/秒 · 6 线程 74.6 万/秒</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 11 月 29 日（星期日）7 时左右。arXiv 各分类 /new 页面仍是 <b>2026 年 11 月 26 日（星期四）批次</b>：11 月 27 日（美国感恩节后）没有新批次，周末也不发布；该批次的区块链相关论文已在 11 月 27 日日报处理过。为补足来源，本期另用 arXiv 全文检索找到 2 篇不在上述分类中的新论文（quant-ph 的 2611.33413、q-fin.CP 的 2611.30982）。IACR ePrint 自上期以来<b>没有新编号</b>（最新仍为 2026/3078），近 7 天列表共 100 条记录，其中 11 月 28 日修订 5 篇、11 月 27 日修订或公开多篇。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（11月26日批次，已用过）</td><td style="text-align:right;padding:8px 4px;">31</td><td style="text-align:right;padding:8px 4px;">72</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（11月26日批次，已用过）</td><td style="text-align:right;padding:8px 4px;">10</td><td style="text-align:right;padding:8px 4px;">30</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（11月26日批次，已用过）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">12</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（11月26日批次，已用过）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">7</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（上期以来的新编号）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（11月28日修订）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">5</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（近 7 天列表）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 各分类之间存在交叉列表，数字不能相加。入选论文的首次提交日期为 <b>2026 年 4 月 15 日—11 月 26 日</b>：其中 5 篇于 11 月 24—26 日首次提交，2 篇（ePrint 2026/738、2026/2141）为较早论文、于 11 月 27 日修订。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重说明</h2>
+<p style="margin:0 0 18px;">本期与最近 7 天（11 月 22—28 日）的日报去重，入选的 7 篇此前均未展开介绍。上期介绍的 SPoCK 聚合方案（2026/3074）以其基础论文 2026/738 为前提，本期补充介绍的是后者（两者同名缩写，但 2026/738 指“顺序完全知识证明”）。顺带提及但未展开的有：arXiv 2604.07568（MEV-ACE，11 月 25 日 v2）用绑定质押的身份、带门限回执的承诺—打开消息和 VDF 随机数决定交易顺序，声称可消除提议者单方面的抢跑、三明治和审查；arXiv 2611.30982 用基于 ARIMA 价格预测的 PID 控制器设计纯算法稳定币，但只有理想市场下的仿真。由于没有可靠的热度数据，本期不按热度排序，而是按与区块链安全的直接相关程度排列。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks</div>
+<div style="color:#6b7280;font-size:13px;">Seyyed Mohammad Hassan Halataei ｜ arXiv 2611.33413（quant-ph，11-24 提交；短版投稿 ICOP 2026）｜ <a href="https://arxiv.org/abs/2611.33413" style="color:#2563eb;">arxiv.org/abs/2611.33413</a></div>
+<p style="margin:6px 0 0;">作者提出“量子中本聪系数”：要破解多少把公开可见的验证者密钥，才能拿下 PoS 网络的 2/3 投票。基于 11 月 15 日 15 条网络的实时数据，<b>其中 14 条只需 2–18 把密钥就会失去安全保证，7–77 把就能完全控制</b>；若按近期资源估算的每 12 分钟破解 1 把，单台量子计算机在 4 小时内即可攻破其中任一网络的安全保证。以太坊要稳健得多，但 2025 年允许合并质押的升级让首个门限所需密钥从约 46.5 万降到 7,682（缩少 60 倍）；作者还给出了这一效应和轻钱包依赖的小型轮换委员会的简单公式。结论是验证者签名必须在大型量子计算机出现之前迁移到后量子方案。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem</div>
+<div style="color:#6b7280;font-size:13px;">Shuchang Liu, Bingsheng Zhang, Kui Ren ｜ IACR ePrint 2026/3020（预印本，11-24 提交，11-28 修订）｜ <a href="https://eprint.iacr.org/2026/3020" style="color:#2563eb;">eprint.iacr.org/2026/3020</a></div>
+<p style="margin:6px 0 0;">在承认 OpenAI 于 2026 年 10 月提出的“Cauchy–Hermite 布尔张量收缩”构造成立的前提下，作者给出一个不用随机性、不依赖广义黎曼猜想和光滑性启发式的确定性算法，可在 2<sup>O(b/√(log log b))</sup> = p<sup>o(1)</sup> 时间内求解素数阶椭圆曲线 E(F<sub>p</sub>) 和 F<sub>p</sub><sup>*</sup> 上的离散对数。摘要称它是在今年 10 月 ETH 被否证、此前已有 Las Vegas 型亚指数 ECDLP 算法之后的确定性版本，且所有定理已在第三方平台通过 Lean 验证。若成立，secp256k1 和 Ed25519 等链上签名的经典安全性将受到直接冲击；但该结果<b>有条件、仅为预印本，尚未经同行评审或独立复现</b>，本期仅作风险提示。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. BitZ: proofs and commitments in arbitrary rings through binary fields</div>
+<div style="color:#6b7280;font-size:13px;">Remco Bloemen, Albert Garreta, Marcin Kostrzewa, Shreyas Londhe, Lev Soukhanov, John Wu ｜ IACR ePrint 2026/2141（预印本，9-21 提交，11-27 第 10 版）｜ <a href="https://eprint.iacr.org/2026/2141" style="color:#2563eb;">eprint.iacr.org/2026/2141</a></div>
+<p style="margin:6px 0 0;">BitZ 是一种哈希基多项式承诺：先把任意有限生成环（整数、有限域、分圆环等）上的多线性多项式拆成比特，再在二元域上打包承诺，却能在另一个任意环上证明求值，成本几乎只取决于系数比特数，范围检查基本免费。作者据此构建了面向整数约束的 BitZ-SNARK，在 MacBook Air M5 上每秒可证明 900 万次 32 位整数乘法（证明 &lt;200 KB）；<b>证明 2 KB 消息的 SHA-256 加 P-256 ECDSA 验签，单线程证明 32 ms、验证 3.1 ms、证明 65 KB</b>。这对 zkVM、zk 身份和“在链上证明链下签名”等需要混合不同算术的场景很有用。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. (Significantly) Faster Post-Quantum Public-Key PCFs for OT</div>
+<div style="color:#6b7280;font-size:13px;">Shweta Agrawal, Kaartik Bhushan, Geoffroy Couteau, Mahshid Riahinia ｜ IACR ePrint 2026/3065（预印本，11-26 提交，11-27 公开）｜ <a href="https://eprint.iacr.org/2026/3065" style="color:#2563eb;">eprint.iacr.org/2026/3065</a></div>
+<p style="margin:6px 0 0;">公钥伪随机相关函数（PK-PCF）让每个用户只需在公告板上发布一次公钥，任意两人便可非交互地生成无限多的 OT 相关性，用于加速后续 MPC。作者提出基于“公钥代数同态 MAC”的新构造，假设与 CRYPTO 2026 的 ABCR 方案大致相同，但<b>速率从每秒 500–1,000 个 OT 提到单线程 20.8 万（发送方）/18.9 万（接收方），6 线程达 74.6 万/70.9 万</b>，已超过经典群基方案约每秒 3 万个的水平；代价是发送方和接收方密钥分别为 188 MB 和 66 MB。以链上公钥目录作为公告板，这类原语可为 MPC 钱包和隐私 DeFi 提供后量子的离线预处理。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. One-Bit-per-Gate Distributed Garbling and Constant-Round Malicious MPC</div>
+<div style="color:#6b7280;font-size:13px;">Hanjun Li, Huijia Lin, George Lu ｜ IACR ePrint 2026/3052（预印本，11-26 提交，11-27 公开）｜ <a href="https://eprint.iacr.org/2026/3052" style="color:#2563eb;">eprint.iacr.org/2026/3052</a></div>
+<p style="margin:6px 0 0;">BMR 式分布式混淆电路此前都继承了 Yao 方案每门 Ω(λ) 比特的开销。本文基于 Ring-LWE 和常数局部性 PRG，给出常数轮、可抵抗除一方外全部被恶意腐化的分布式混淆协议，<b>每个混淆方摊销后每门只需约 1 比特通信</b>，分布式运行相比单个可信混淆方只多 o(|C|) 的加性开销。这直接给出任意参与方数、每方每门 1 比特通信的常数轮恶意安全 MPC；此前在多于两方的情形下，同类结果只能依赖 iO 等极重工具。对需要在广域网中低轮次运行的门限钱包、链下拍卖和隐私订单簿，这是有意义的理论推进（摘要未给出实现数据）。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. End-to-End Framework for Maliciously Secure Threshold Homomorphic Encryption</div>
+<div style="color:#6b7280;font-size:13px;">Intak Hwang, Jinyeong Seo ｜ IACR ePrint 2026/3042（预印本，11-25 提交，11-27 修订）｜ <a href="https://eprint.iacr.org/2026/3042" style="color:#2563eb;">eprint.iacr.org/2026/3042</a></div>
+<p style="margin:6px 0 0;">现有 t-out-of-n 门限同态加密多只处理分布式密钥生成或解密中的单个阶段，或只在理论上考虑恶意安全。本文从分布式密钥生成到分布式解密构造了完整的门限 HE 与安全计算协议，在 UC 框架下证明恶意安全，且<b>不依赖可信分发者或外部 MPC 功能</b>；作者实现并评测了所有用于检查各方材料是否良构的零知识论证。单线程下，环维度 2<sup>13</sup>、200 位模数时每阶段证明约 5 秒，2<sup>15</sup>、800 位模数时约 1 分钟；每阶段证明最多 10 MiB，公钥材料最大约 90 MiB。这为 FHE 协处理器、加密内存池等依赖门限解密委员会的链上隐私方案补上了恶意安全的工程依据。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. SPoCK: Sequential Proofs of Complete Knowledge</div>
+<div style="color:#6b7280;font-size:13px;">Antonio Giulio D'Antona, Charlotte Hoffmann, Krzysztof Pietrzak ｜ IACR ePrint 2026/738（预印本，4-15 提交，11-27 修订）｜ <a href="https://eprint.iacr.org/2026/738" style="color:#2563eb;">eprint.iacr.org/2026/738</a></div>
+<p style="margin:6px 0 0;">普通知识证明无法排除秘密被 MPC 秘密分享或锁在 TEE 中“被托管”（encumbrance），而这会破坏防贿选投票等系统；CCS ’24 的完全知识证明和 CRYPTO ’23 的“个体密码学”都要求证明者计算海量哈希，甚至建议使用淘汰的比特币矿机。本文要求证明者<b>按顺序</b>计算哈希：把 Kelkar 等人的 PoCK 嵌入 Cohen–Pietrzak 的顺序工作量证明中，使 MPC 因轮数瓶颈难以伪装成单一持有者，从而<b>用少得多的哈希获得有意义的反托管安全</b>，诚实方用普通硬件即可。作者还给出一种全程需要大量内存的变体，以更好地抵御 TEE。这对 DAO 投票、链上身份和“密钥不可被转租”的设计具有直接意义。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 8px;">今日看点</h2>
+<p style="margin:0;">本期的主线是<b>“签名密钥的安全余量正在被重新计算”</b>。量子中本聪系数把抽象的“量子威胁”变成具体的“需要破解几把密钥、要几个小时”，并指出提升运营效率的质押合并会显著削弱抗量子冗余；ePrint 2026/3020 虽然有条件、尚待检验，却提醒经典离散对数假设本身也需要持续关注。两者都指向同一结论：验证者和用户签名的后量子迁移应提前规划。工具链方面，BitZ 让异构算术的 ZK 证明进入毫秒级，后量子 PCF、每门 1 比特的分布式混淆和恶意安全门限 HE 则在降低 MPC 与 FHE 委员会的部署成本；SPoCK 代表的“反托管”证明，则开始回应链上投票与身份中“密钥可被转租”的治理问题。</p>
+</div>
+
+</div>
+</body></html>
