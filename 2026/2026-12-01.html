@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 1 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 1 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期二 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子签名的薄弱点正从“数学难题”转到“实现细节”——HAETAE 仅凭约 2<sup>40</sup> 条公开签名就被恢复完整私钥，全程不需要求解任何格问题；Falcon 验签在 STM32 上被电磁故障注入骗过、接受无效签名；DeFi 侧，以太坊授权事件的 30 天追踪表明“清理授权”远慢于“攻击者提取”（Multichain 中转入资金在同一区块内被转走），ZK 证明器的 MSM 硬件则端到端提速最高 13.16 倍。</p>
+
+<p style="margin:0 0 18px;">本期来自 arXiv 11 月 30 日（周一）批次和 IACR ePrint 新上线的 2026/3091—3101。最值得关注的是两篇后量子签名的实现层攻击：Zhang 等人发现 HAETAE 的离散高斯采样表存的是“区间质量”，而拒绝采样检验需要的是“点质量”，<b>这一采样缺陷让公开签名泄露私钥方向</b>，在 NIST 2 级下约 2<sup>40</sup> 条签名即可恢复全部私钥，仅为 NIST 每密钥签名预算的 2<sup>-22</sup>；Falcon Punch 在 pqm4 的 FN-DSA 参考实现上用低成本电磁故障注入<b>让验签接受无效签名</b>，并指出其他 FN-DSA 实现存在同样的漏洞模式——对计划用 Falcon 做链上验签或硬件钱包签名的项目，这是“验证端也要防故障”的直接提醒。DeFi 安全方面，Sheng 等人追踪 6 起以太坊授权事件中 403 条授权关系，发现<b>授权清理以小时计，资金提取以秒和区块计</b>。ZK 工程方面，Tailor 让 MSM 加速器按每次 MSM 的形态切换算法，在 16 位矩阵 MSM 上提速 17.3 倍。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">HAETAE 被动密钥恢复所需签名数</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">≈ 2<sup>40</sup></div>
+<div style="font-size:12px;color:#6b7280;">NIST 2 级（5 级约 2<sup>42</sup>）· 4 把密钥全部恢复 · 不解格问题</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Tailor：ZK 证明器端到端提速</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">13.16×</div>
+<div style="font-size:12px;color:#6b7280;">只替换 MSM 单元 · 16 位矩阵 MSM 几何平均 17.3×</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">以太坊授权事件：需保留监控的授权决策</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">1,023 → 176</div>
+<div style="font-size:12px;color:#6b7280;">事后有入口关闭证据时 · 只用当时可得证据则仍为 1,023</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 1 日（星期二）7 时左右。arXiv 各分类 /new 页面为 <b>2026 年 11 月 30 日（星期一）批次</b>（北京时间 11 月 30 日 9 时左右发布，晚于上期日报的检索时间，因此是本期首次处理）；本周二批次要到北京时间今天 9 时左右才发布。IACR ePrint 自上期以来新上线编号 <b>2026/3091—3101，共 11 个</b>（均于 11 月 28 日收到、11 月 30 日通过审核）；11 月 30 日另有 14 条较早论文的修订记录，近 7 天列表共 152 条记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（11月30日批次）</td><td style="text-align:right;padding:8px 4px;">50</td><td style="text-align:right;padding:8px 4px;">104</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（11月30日批次）</td><td style="text-align:right;padding:8px 4px;">28</td><td style="text-align:right;padding:8px 4px;">50</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（11月30日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">12</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（11月30日批次）</td><td style="text-align:right;padding:8px 4px;">12</td><td style="text-align:right;padding:8px 4px;">17</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（上期以来的新编号 3091—3101）</td><td style="text-align:right;padding:8px 4px;">11</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（11月30日更新）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">14</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（近 7 天列表）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">152</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 各分类之间存在交叉列表，数字不能相加；ePrint“11月30日更新”均为较早编号的修订版，没有新编号。入选论文的首次提交日期为 <b>2026 年 11 月 26 日—11 月 28 日</b>：4 篇 arXiv 论文于 11 月 26—27 日提交，3 篇 ePrint 论文于 11 月 28 日收到。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重说明</h2>
+<p style="margin:0 0 18px;">本期与最近 7 天（11 月 24—30 日）的日报去重，入选的 7 篇此前均未展开介绍。顺带提及但未展开的有：ePrint 2026/3101（MegaBight）用三个二元码构造 (U,U+V,U+V+W) 码，让 GPV 式码基哈希签名回到二元域并避开 hull 攻击，128 位安全下签名约 676 字节、公钥 7.35 MB；ePrint 2025/2040（CheapLunch，11 月 30 日修订）把 FreeLunch 式 Gröbner 基攻击推广到多输出 CICO 问题，适用于 Poseidon、Neptune、XHash8，但不威胁全轮哈希；arXiv 2611.37502 是 11 月 17 日日报所介绍的 RFC 6979 确定性 ECDSA 工作的后续，研究 Bitcoin Core v0.14.0 的 AArch64 指令/地址轨迹能否帮助恢复 secp256k1 私钥。没有可靠的热度数据，本期不按热度排序。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Correct Sampling Is a Proof Hypothesis: Passive Key Recovery from HAETAE</div>
+<div style="color:#6b7280;font-size:13px;">Jipeng Zhang, Jinan Jiang, Xiapu Luo, Jiaheng Zhang ｜ IACR ePrint 2026/3100（预印本，2026-11-28 收到）｜ <a href="https://eprint.iacr.org/2026/3100" style="color:#2563eb;">eprint.iacr.org/2026/3100</a></div>
+<p style="margin:6px 0 0;">HAETAE 是韩国后量子密码竞赛（KpqC）选定的双峰格签名。作者给出<b>首个既不需要主动干扰、也不需要物理接触的 HAETAE 密钥恢复</b>：只用诚实的公开签名，就恢复了 4 把独立生成密钥的完整私钥向量（其中 1 把由官方 HAETAE 1.1.2 签名），NIST 2 级约需 2<sup>40</sup> 条签名、5 级约 2<sup>42</sup> 条，至多是 NIST 每密钥 2<sup>64</sup> 签名预算的 2<sup>-22</sup>。根源是高斯采样表存的“区间质量”与拒绝检验所需的“点质量”不一致，加上承诺量化器不满足等变性；攻击不求解任何格问题，失效的是不可伪造性证明所假设的理想采样分布——提醒后量子签名的安全证明必须把“实际实现的采样器”一并纳入分析。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Falcon Punch: A Practical Electromagnetic Fault Attack on Falcon Signature Verification</div>
+<div style="color:#6b7280;font-size:13px;">Gaspard Billaud, Alexis Viandon, Gauthier Cler ｜ IACR ePrint 2026/3095（预印本，2026-11-28 收到）｜ <a href="https://eprint.iacr.org/2026/3095" style="color:#2563eb;">eprint.iacr.org/2026/3095</a></div>
+<p style="margin:6px 0 0;">Falcon（即将成为 FIPS 206 的 FN-DSA）的验签只用整数运算、简单快速，此前仅有仿真表明单条指令跳过就能让验签接受伪造签名。作者找到一条新的非平凡攻击路径，并在运行 pqm4 FN-DSA 参考实现的 STM32F446 上，用<b>容易获得的电磁故障注入设备</b>、在不插桩触发信号的情况下让验签接受无效签名；同样的漏洞模式也存在于其他 FN-DSA 实现中，作者给出了针对性的简单对策。对于考虑用 Falcon 做账户签名或在硬件钱包、嵌入式验签模块中部署后量子签名的区块链项目，这说明验证端同样需要抗故障加固。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Slow Cleanup, Fast Extraction: Persistent Permissions and Fund Activity during Recovery from Ethereum Authorization Incidents</div>
+<div style="color:#6b7280;font-size:13px;">Zhang Sheng, Yiran Huang, Shen Wang, Shengchen Duan, Shengrong Zhu, Benrui Chen, Qinlong Qiu, Dan Wang, Daoyuan Wu ｜ arXiv 2611.35851 [cs.CR]（2026-11-26 提交）｜ <a href="https://arxiv.org/abs/2611.35851" style="color:#2563eb;">arxiv.org/abs/2611.35851</a></div>
+<p style="margin:6px 0 0;">以太坊用户给应用的代币授权（approve）在应用被攻破后会让之后存入的资金继续暴露。作者在 6 起事件披露后 30 天内追踪了 403 条授权关系，并在另外两个协议上验证：Unibot 中一半抽样授权在披露后约 5 小时 35 分才被显式清除，期间同一钱包两次回购后分别在 60 秒和 84 秒后再次被提取；<b>Multichain 中转入资金在同一个区块内就通过既有授权被转走</b>，账户在区块边界上余额都为零。事后用“入口已关闭”的证据，可把 4 个检查点上需要保留授权的决策从 1,023 个降到 176 个，但只用当时可得的证据仍是 1,023 个；作者开源了重建授权历史与资金流的工具，为事件响应何时结束监控提供依据。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Tailor: Accelerating Heterogeneous Multi-Scalar Multiplications in Zero-Knowledge Proof Systems</div>
+<div style="color:#6b7280;font-size:13px;">Gaurav Kuwar, Alhad Daftardar, Jianqiao Mo, Brandon Reagen ｜ arXiv 2611.35448 [cs.CR / cs.AR]（2026-11-26 提交）｜ <a href="https://arxiv.org/abs/2611.35448" style="color:#2563eb;">arxiv.org/abs/2611.35448</a></div>
+<p style="margin:6px 0 0;">多标量乘法（MSM）往往主导 ZK 证明器耗时，现有加速器几乎都针对“长向量 + 全宽标量”的 Pippenger 算法。作者剖析 6 个 ZKP 协议后发现 MSM 高度异构：跨行复用点的矩阵 MSM、小值标量和一串短 MSM，在这些情形下 Pippenger 的桶与窗口归约开销过大。Tailor 是可编程 MSM 架构，运行时按每次 MSM 选择算法、窗口大小和有效标量宽度，在相同面积预算下对稠密矩阵 MSM 提速 3.1 倍、<b>16 位矩阵 MSM 提速 17.3 倍</b>、稠密向量 MSM 提速 1.25 倍；集成进完整证明器加速器后，只替换 MSM 单元即可<b>端到端提速最高 13.16 倍</b>，对 zkRollup 和 zkVM 的证明硬件化有直接参考价值。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Fair Exchange of Computation</div>
+<div style="color:#6b7280;font-size:13px;">Dung Bui, Fangke Li, Hanlin Liu, Xiao Wang ｜ IACR ePrint 2026/3093（预印本，2026-11-28 收到）｜ <a href="https://eprint.iacr.org/2026/3093" style="color:#2563eb;">eprint.iacr.org/2026/3093</a></div>
+<p style="margin:6px 0 0;">传统的数据公平交换（例如基于区块链的“付款换数据”）一旦交付，数据就可能被转售或超范围使用。作者提出<b>“计算的公平交换”</b>：卖方承诺一个私有数据集，买方为“该数据集与自己私有输入的联合计算”付费，联合计算达到 UC 安全，且保证只有卖方拿到可强制执行的收款凭证时买方才得到输出（关键词含适配器签名，可与链上支付衔接）。论文给出适用于任意计算的通用构造，以及针对不经意伪随机函数（OPRF）的专用构造并用于隐私集合求交；原型相比承诺集 PSI 基线仅增加 13–19% 的不经意求值时间和不到 0.1% 的通信，为链上数据市场提供了“卖计算而不卖数据”的方案。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale</div>
+<div style="color:#6b7280;font-size:13px;">Yucheng Huang, Jinbo Wen, Jiawen Kang, Tenghui Huang, Ming Li, Chengjun Cai, Hongfa Ding, Shuyuan Lin ｜ arXiv 2611.37105 [cs.CR]（2026-11-27 提交）｜ <a href="https://arxiv.org/abs/2611.37105" style="color:#2563eb;">arxiv.org/abs/2611.37105</a></div>
+<p style="margin:6px 0 0;">现有智能合约漏洞数据集靠工具标注、人工整理或预定义注入构造，普遍存在样本无法追溯到真实事件、标签缺乏实证验证、每类漏洞样本太少三个问题。LineageForge 以真实攻击事件为线索，先找到业务逻辑能承载目标漏洞的合约并收集源码证据，再由 LLM 构造“已防护”版本并通过定向修改得到漏洞版本，最后<b>把原攻击改写后在两个版本上实际执行</b>以验证标签。基于 7 起真实事件，它产出 1,059 个经验证的样本对，每对都附可执行 PoC 和执行环境，为评测 LLM 审计器和静态分析工具提供了可复现的基准。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. NFTBench: LLM Agents on Executable NFT Tasks</div>
+<div style="color:#6b7280;font-size:13px;">Qin Wang, Guangsheng Yu, Ruiqiang Li, Shiping Chen ｜ arXiv 2611.35667 [cs.CR]（2026-11-26 提交）｜ <a href="https://arxiv.org/abs/2611.35667" style="color:#2563eb;">arxiv.org/abs/2611.35667</a></div>
+<p style="margin:6px 0 0;">ERC-721 之后的 NFT 标准加入了限时使用权、关联资产控制等可编程权利，使同一条用户指令在不同合约状态下应执行、拒绝或追问。NFTBench 从 NFT 标准和已部署合约中构造 510 个可执行任务，用“状态反事实”任务对（指令相同、链上状态不同）检验代理决策，并以规则评分器检查完整执行轨迹而不依赖 LLM 评委。对 15 个 LLM 的评测显示<b>“会发交易”不等于“理解意图”</b>：45 个状态对中各模型双侧都答对的只有 1–42 个，15 个模型中有 10 个在需要追问的合成任务上成功率不超过 30%，另有 63 次违规仅看最终状态时无法发现——对让 AI 代理直接持有签名权限的链上应用是一个警示。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:16px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0;">后量子迁移的风险清单正在从“参数够不够大”扩展到“实现是否忠实于证明”：HAETAE 的失败来自采样表与证明假设不一致，Falcon 的失败来自验签代码对故障缺乏防护，二者都与底层格问题的难度无关，后量子签名进入区块链账户和硬件钱包前需要专门的实现审计。DeFi 安全研究开始关注事件发生之后的阶段——授权何时清理、监控何时结束、漏洞样本如何从真实事件中复现；而随着 LLM 代理开始操作 NFT 和合约，意图对齐与执行轨迹验证成为新的评测维度。ZK 方面，证明器加速正从“为单一算法堆硬件”转向“按工作负载形态自适应”。</p>
+</div>
+
+</div>
+</body></html>
