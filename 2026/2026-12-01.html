@@ -65,7 +65,7 @@
 
 <div style="border-top:1px solid #e5e7eb;padding:14px 0;">
 <div style="font-weight:700;font-size:16px;">4. Tailor: Accelerating Heterogeneous Multi-Scalar Multiplications in Zero-Knowledge Proof Systems</div>
-<div style="color:#6b7280;font-size:13px;">Gaurav Kuwar, Alhad Daftardar, Jianqiao Mo, Brandon Reagen ｜ arXiv 2611.35448 [cs.CR / cs.AR]（2026-11-26 提交）｜ <a href="https://arxiv.org/abs/2611.35448" style="color:#2563eb;">arxiv.org/abs/2611.35448</a></div>
+<div style="color:#6b7280;font-size:13px;">Gaurav Kuwar, Alhad Daftardar, Jianqiao Mo, Brandon Reagen ｜ arXiv 2611.35448 [cs.AR，交叉列表至 cs.CR]（2026-11-26 提交）｜ <a href="https://arxiv.org/abs/2611.35448" style="color:#2563eb;">arxiv.org/abs/2611.35448</a></div>
 <p style="margin:6px 0 0;">多标量乘法（MSM）往往主导 ZK 证明器耗时，现有加速器几乎都针对“长向量 + 全宽标量”的 Pippenger 算法。作者剖析 6 个 ZKP 协议后发现 MSM 高度异构：跨行复用点的矩阵 MSM、小值标量和一串短 MSM，在这些情形下 Pippenger 的桶与窗口归约开销过大。Tailor 是可编程 MSM 架构，运行时按每次 MSM 选择算法、窗口大小和有效标量宽度，在相同面积预算下对稠密矩阵 MSM 提速 3.1 倍、<b>16 位矩阵 MSM 提速 17.3 倍</b>、稠密向量 MSM 提速 1.25 倍；集成进完整证明器加速器后，只替换 MSM 单元即可<b>端到端提速最高 13.16 倍</b>，对 zkRollup 和 zkVM 的证明硬件化有直接参考价值。</p>
 </div>
 
