@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 4 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 4 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期五 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：ZK 证明栈正在同时压缩“时间、体积和信任假设”——Ziren zkVM 在 4 张 RTX 5090 上平均 5.61 秒证明一个以太坊主网区块，压缩证明恒为 270,477 字节，并用 Lean 4 验证了 72 个芯片中 57 个的确定性；HybridSpartan 在 2<sup>30</sup> 规模电路上把证明压到 1.9 KB（ACM CCS 2026）。与此同时，AI 代理支付成了新的薄弱环节：6 种“代理商务协议 + 加密钱包”组合中，29 项支付事实只有 4 项真正被绑定，携带收款地址的组合没有一种绑定了这个地址。</p>
+
+<p style="margin:0 0 18px;">本期以 arXiv <b>12 月 3 日（周四）批次</b>和 ePrint 新上线的 2026/3121—3131 为主，并补充 12 月 3 日的几篇重要修订版。ZK 方面形成了一条完整链路：Ziren 把 MIPS32 zkVM 做到<b>全哈希基、每个组件 128 位交互式可靠性，并实测证明以太坊主网区块</b>；Patranabis 等把 sumcheck 的通信量从对数级降到亚对数级，得到<b>线性时间证明者 + O(log log n) 证明大小</b>的 SNARK；Accordion 用不依赖递归的多重折叠做批量证明，在 64 个实例上<b>比逐个生成 Plonk 证明快 3 倍</b>。密钥与账本方面，动态 DKG 让 Schnorr 门限签名<b>在增删签名者、调整门限时保持联合公钥不变</b>；AsyncLS 在 iUC 框架中给出了“钱包—账本”交互的可组合安全定义。AI × 区块链方面，SoK 论文发现代理支付协议普遍没有核对“批准的收款方”和“钱包实际签名的地址”，另一篇 ICSOC 2026 论文显示<b>基于语义相似度聚合的 LLM 预言机会被协同的少数恶意节点长期主导</b>。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Ziren 证明一个以太坊主网区块</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">5.61 s</div>
+<div style="font-size:12px;color:#6b7280;">4 × RTX 5090 平均值 · 2 张卡 10.17 s · 证明 270,477 字节</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">HybridSpartan 证明大小（2<sup>30</sup> 电路）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">1.9 KB</div>
+<div style="font-size:12px;color:#6b7280;">比最紧凑的高效证明者 SNARK 小 2.4–3.6 倍</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">代理支付中被真正绑定的支付事实</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">4 / 29</div>
+<div style="font-size:12px;color:#6b7280;">6 种协议组合 · 收款地址一项都未绑定</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 4 日（星期五）7 时左右。arXiv 各分类 /new 页面为 <b>2026 年 12 月 3 日（星期四）批次</b>（北京时间 12 月 3 日 9 时左右发布，晚于上期日报的检索时间，因此本期首次处理）；周五批次要到北京时间今天 9 时左右才发布。IACR ePrint 上期处理到 2026/3120 时 2026/3121 尚不存在；此后 <b>2026/3121—3131 共 11 个新编号</b>于 12 月 3 日获批上线（收稿日期均为 11 月 30 日），2026/3132 目前还不存在。近 7 天列表共 100 条记录，其中 12 月 3 日 14 条，均为修订记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月3日批次）</td><td style="text-align:right;padding:8px 4px;">36</td><td style="text-align:right;padding:8px 4px;">55</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月3日批次）</td><td style="text-align:right;padding:8px 4px;">11</td><td style="text-align:right;padding:8px 4px;">25</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月3日批次）</td><td style="text-align:right;padding:8px 4px;">1</td><td style="text-align:right;padding:8px 4px;">7</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月3日批次）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">11</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（上期以来的新编号 3121—3131）</td><td style="text-align:right;padding:8px 4px;">11</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月3日修订）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">14</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（近 7 天列表）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 各分类之间存在交叉列表（如 2612.02549 同属 cs.CR 与 cs.DC），数字不能相加。入选论文的首次提交日期为 <b>2025 年 5 月 21 日—2026 年 12 月 2 日</b>：3 篇 arXiv 新论文于 2026 年 12 月 1—2 日提交；ePrint 2026/3125 于 11 月 30 日收到、12 月 3 日上线；其余 4 篇 ePrint 论文分别于 2025 年 5 月 21 日、2026 年 9 月 22 日、10 月 4 日、10 月 6 日收到，并于 12 月 3 日修订。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重说明</h2>
+<p style="margin:0 0 18px;">已与近 7 天（11 月 27 日—12 月 3 日）的日报逐篇比对，本期 8 篇均未在这些日报中出现过。顺带提及但不展开的有：ePrint 2026/3123（EAA 码的列表译码，把线性时间编码码的互相关一致性半径推到 0.3769，超过唯一译码半径 0.375，可用于哈希基 SNARK 的邻近性检验）；arXiv 2609.30719 v2（Werracle，12 个 Aave v3 链的 OEV 观测显示 Arbitrum/Base 上 75.0%—85.7% 的清算被 Chainlink SVR 捕获，而以太坊 L1 仍以公开竞争为主，样本仅 7—8 笔）；arXiv 2612.04090（只能发送“无内容脉冲”的异步网络中的领导者选举，属分布式计算理论）。各来源都没有可靠的热度数据，因此不按热度排序，而是按主题重要性和新颖性排序。</p>
+
+<h2 style="font-size:20px;margin:0 0 6px;">论文列表</h2>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Ziren: Succinct Arguments for MIPS32 Execution</div>
+<div style="color:#6b7280;font-size:13px;">Stephen Duan, Jingping Yin, Blake Hou, Vanhger Pham, Ethan Zhu, Ming Guo ｜ IACR ePrint 2026/2330（2026-10-04 收到，12-03 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/2330" style="color:#2563eb;">eprint.iacr.org/2026/2330</a></div>
+<p style="margin:6px 0 0;">Ziren 是面向 MIPS32r2 的 zkVM，支持 77 条用户态整数指令。它把程序计数器对嵌入每个操作码的指令帧中，从而去掉中央 CPU 表；每个分片只用一个查找论证，并通过批量 WHIR 打开锯齿形承诺。证明的每个组件在五次扩域上都有至少 128 位交互式可靠性，压缩证明完全基于哈希。作者从约束系统中机械抽取了 104 条确定性定理并用 Lean 4 证明，覆盖<b>72 个芯片中的 57 个</b>。用 Reth 客户端实测以太坊主网区块，<b>4 张 RTX 5090 平均每块 5.61 秒，2 张卡 10.17 秒</b>（两组测试用的是不同区块区间），压缩证明对任何程序都是 270,477 字节。作者也说明，端到端知识可靠性仍依赖 4 条明确列出的假设。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. SubLogarithmic Linear Time SNARKs from Improved Sumcheck</div>
+<div style="color:#6b7280;font-size:13px;">Sikhar Patranabis, Nitin Singh, Sayani Sinha ｜ IACR ePrint 2025/908（ACM CCS 2026 待发表；2025-05-21 收到，12-03 第 18 次修订）｜ <a href="https://eprint.iacr.org/2025/908" style="color:#2563eb;">eprint.iacr.org/2025/908</a></div>
+<p style="margin:6px 0 0;">Spartan、HyperPlonk 等高效证明者 SNARK 都依赖多元 sumcheck，因此证明大小至少是对数级（2<sup>20</sup>—2<sup>30</sup> 电路约 5—10 KB）。作者把 sumcheck 的通信量从对数级降到 O(ℓ + d·log log n)，同时保持线性时间证明者，据此构造了 HybridSpartan（R1CS）和 HybridPlonk（Plonkish）。这是<b>首批同时做到线性时间证明者、亚对数证明大小、对数验证者和可更新设置</b>的 SNARK，且不需要递归。在 2<sup>30</sup> 规模电路上，<b>证明分别只有 1.9 KB 和 2.4 KB，比最紧凑的同类方案小 2.4—3.6 倍</b>，证明者开销相当。对以太坊上链验证的 rollup，这意味着更低的 calldata 成本。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Accordion: Efficient Batch Proving via Algebraic Folding</div>
+<div style="color:#6b7280;font-size:13px;">David Balbás, Anca Nitulescu, Maxime Plançon ｜ IACR ePrint 2026/2160（2026-09-22 收到，12-03 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/2160" style="color:#2563eb;">eprint.iacr.org/2026/2160</a></div>
+<p style="margin:6px 0 0;">Accordion 分两步做批量证明：先用沿 Protostar/Protogalaxy 路线改进的多重折叠方案，把 k 个任意次多项式关系实例（支持 CCS、Plonkish 约束和自定义门）累积成一个实例，全程不用递归；再用 Plonk 证明加一次 KZG 打开作为“判定器”，一次性证明整个批次。这样既避开了递归开销，也不需要单体证明所需的大型 CRS。在 SHA-256 原像批量证明和<b>门限 ECDSA 签名批量验证</b>两个场景中，它<b>比分别生成 64 个 Plonk 证明快最多 3 倍，比 IVC 快一到两个数量级</b>，适合 rollup 聚合器、签名聚合等“先收集、后证明”的场景。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Dynamic Distributed Key Generation for Schnorr-based Threshold Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Will Wang, Syh-Yuan Tan, Ryan Chow, Chanson Chan, Martin Zhao ｜ IACR ePrint 2026/3125（Cryptographic protocols；2026-11-30 收到，12-03 上线）｜ <a href="https://eprint.iacr.org/2026/3125" style="color:#2563eb;">eprint.iacr.org/2026/3125</a></div>
+<p style="margin:6px 0 0;">现有 Schnorr 门限签名假设签名者集合固定，而托管钱包、跨链桥验证者和多签治理中的成员会不断变动。作者提出动态分布式密钥生成（DDKG），每个纪元都可以增删签名者、调整门限，同时<b>保持共享私钥和联合公钥不变</b>，链上地址因此无需迁移。他们用 DDKG 实例化 FROST2+，并在随机预言机模型和 OMDL 假设下，证明了带主动刷新的 DKG 场景下的最强一档不可伪造性（PRTS-SUF-4）。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. SoK: Trust Boundaries Between Agent Commerce Protocols and Crypto Wallets</div>
+<div style="color:#6b7280;font-size:13px;">Shengwei You, Aditya Joshi, Andrey Kuehlkamp, Jarek Nabrzyski ｜ arXiv 2612.03456（cs.CR；2026-12-02 提交）｜ <a href="https://arxiv.org/abs/2612.03456" style="color:#2563eb;">arxiv.org/abs/2612.03456</a></div>
+<p style="margin:6px 0 0;">AI 代理替用户付款时，AP2、ACP、Visa TAP、Coinbase x402 等协议传递的购买批准写的是“商户 + 价格”，钱包签名的稳定币转账写的却是“地址 + 代币数量”。作者核查了这两者在付款前是否有任何一方比对。基于 41 个固定版本的规范与代码文件，6 种协议组合中<b>29 项支付事实只有 4 项被真正绑定，携带收款地址的 4 种组合没有一种绑定该地址</b>。其中 AP2 与 x402 的组合样本中，代码库会直接丢弃用户授权里的商户收款地址；在 201 条文献与事故记录中，有 139 条属于作者归纳的四类失效。测试还表明，确定性比对能拒绝收款方被替换的交易，LLM 判定器即使拿到批准的收款方仍会漏判。作者给出了包含 11 项检查的候选一致性规范。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Assessing the Robustness of LLM-Based Oracles for Blockchain-Based Services</div>
+<div style="color:#6b7280;font-size:13px;">Gianluca Di Paola, Alessandro Vitobello, Elisabetta Di Nitto, Giovanni Quattrocchi ｜ arXiv 2612.04147（cs.CR / cs.SE；ICSOC 2026 录用；2026-12-02 提交）｜ <a href="https://arxiv.org/abs/2612.04147" style="color:#2563eb;">arxiv.org/abs/2612.04147</a></div>
+<p style="margin:6px 0 0;">新一类预言机让多个装有 LLM 的节点回答自然语言查询，再按语义相似度聚合答案。作者以代表性系统 C-LLM 为对象，测试少数恶意节点协同给出“事实错误但彼此语义一致”的回答会怎样。由于语义聚合奖励的是一致性而不是真实性，在不同模型家族、解码设置、节点比例和请求类型下，<b>协同的少数恶意节点都能降低服务鲁棒性，并长期占据信誉优势</b>。与投票、声誉类人工预言机对比后，作者认为 LLM 预言机需要对回答生成过程加控制，并引入可验证推理。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. AsyncLS: an iUC Framework for Wallet-Based Asynchronous Ledger Services</div>
+<div style="color:#6b7280;font-size:13px;">Keyang Liu, Li Duan ｜ IACR ePrint 2026/2378（2026-10-06 收到，12-03 修订）｜ <a href="https://eprint.iacr.org/2026/2378" style="color:#2563eb;">eprint.iacr.org/2026/2378</a></div>
+<p style="margin:6px 0 0;">账本的可组合安全研究多集中在共识层，用户钱包如何提交、查询并得到最终结果则很少被形式化。作者在基于 IITM 的 iUC 框架中定义了异步账本服务 AsyncLS：每个请求把用户授权绑定到一个已终局的检查点和执行上下文，确认结果会指明第一笔合格交易；“严格过期”则保证请求在合格高度窗口之外不会产生任何应用效果。协议由 Wallet、Relay、Adapter、Replay 四个组件实现，并在可信与本地两类实现下证明满足理想功能。作者还用它构造了交互式支付和建立在交易排序之上的参数化执行层，为 L2、意图系统等“链下请求—链上执行”的设计提供了可组合的安全基准。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams</div>
+<div style="color:#6b7280;font-size:13px;">Phillip Lee, Vladimir Demidov, Manuel Meinert, Nour Karoui, Tom Ploem, María Sanmartín, Lukas Weidener, Kevin Noessler ｜ arXiv 2612.02549（cs.CR / cs.AI / cs.DC；2026-12-01 提交）｜ <a href="https://arxiv.org/abs/2612.02549" style="color:#2563eb;">arxiv.org/abs/2612.02549</a></div>
+<p style="margin:6px 0 0;">去中心化科学（DeSci）项目需要一个能持有资产、代表项目行事、并能完整转交给新团队的账户。Onchain Lab 是绑定 NFT 的智能账户，同时符合 ERC-6551、ERC-4337 和 ERC-7579，模块只有经 ERC-7484 认证后才能安装。链下数据身份经两个独立方共同认证后锚定到账户上。AI 代理通过 OAuth 2.1 + MCP 流程获得链上角色，写操作可追溯，并从所有者预设的预算中付费；授权人失去权限后，代理的访问随之终止。合约已经过审计，<b>自 2026 年 6 月起在 Base 主网运行</b>，论文还把它的 gas 成本与两种常用账户系统做了比较。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 8px;">今日看点</h2>
+<p style="margin:0;">一是 <b>ZK 证明进入“全栈工程化”阶段</b>：底层 sumcheck 改进把证明压到 2 KB 以内，中层折叠方案去掉了批量证明的递归开销，顶层 zkVM 已经能在几秒内证明以太坊主网区块，并开始用 Lean 4 交付机器检查的约束正确性证明，但“端到端可靠性取决于哪些假设”仍需要逐条核对。二是 <b>密钥与账户的“可变性”被正式建模</b>：动态 DKG 让门限签名者集合变化而公钥不变，AsyncLS 和 Onchain Labs 分别从可组合安全和账户标准两个角度处理“谁能代表谁、在什么时候”提交交易。三是 <b>AI 代理正在成为链上的新参与者，也带来新的攻击面</b>：代理支付协议普遍没有绑定收款地址，LLM 预言机的语义聚合会被协同少数操纵。两篇论文都指向同一个结论：关键事实需要确定性的比对和可验证推理，不能交给模型来判断。</p>
+</div>
+
+</div>
+</body></html>
