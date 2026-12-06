@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 7 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 7 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期一 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：“名义上去中心化”和“实际运行结构”之间的落差正在被逐项量化——Tally 上 52 个 DAO 中最大单一代表的中位投票权约 42%，约三分之二的 DAO 仅靠最大代表一人就能凑够法定人数；六大跨链协议连接的 286 条链中，只有 14.64% 的有序链对能直接互通；以太坊 ePBS 让提议者能事后利用早期出价，反而诱发“棘轮效应”。与此同时，密码学底座的安全余量继续收窄：P-224 曲线在 830 万物理量子比特下 5.2 分钟可破，ML-DSA 子密钥恢复所需泄漏样本减少 37—68 倍。</p>
+
+<p style="margin:0 0 18px;">本期为周一早间刊：arXiv 周末不发布新批次，ePrint 自 12 月 1 日后没有新编号，因此本期以 <b>近 7 天内修订、此前未入选的 arXiv 与 ePrint 论文</b>为主。MEV 方面，ePBS 博弈分析表明 <b>取消中继后提议者缺乏承诺能力，建造者会压低或混同早期出价</b>，作者提出的 TEE 旁车机制可让提议者收入比一价拍卖基准高约 25%。互操作方面，XIR 用可验证中间表示组合现有跨链连接，<b>把可达链对从 14.64% 提到 96.86%</b>。治理与市场方面，DAO 治理 SoK 用 54 个 DAO 的数据说明 <b>形式开放常与权力集中并存</b>；Hyperliquid 上 46.5 万笔公开 TWAP 订单表明 <b>预先公告的大单价格冲击约低 10 个基点，且几乎没有被抢跑</b>。密码学方面，新的 Shor 点加电路大幅压低 ECDLP 的 Toffoli 深度，ML-DSA 侧信道攻击和零知识 PCD 也各有实质进展。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">DAO 最大单一代表的投票权（中位数）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">≈42%</div>
+<div style="font-size:12px;color:#6b7280;">52 个 DAO · 前十大代表合计约 98%</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">跨链有序链对的直接可达率</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">14.64%</div>
+<div style="font-size:12px;color:#6b7280;">286 条链 · XIR 组合后提到 96.86%</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">量子破解 P-224（表面码，1 μs 码周期）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">5.2 分钟</div>
+<div style="font-size:12px;color:#6b7280;">约 830 万物理量子比特 · qLDPC 码约 45.3 万比特需 8.3 小时</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 7 日（星期一）7 时左右。arXiv 各分类 /new 页面仍为 <b>2026 年 12 月 4 日（星期五）批次</b>，此前两期日报已处理；<b>周末 arXiv 没有新批次</b>，本周首批将在北京时间今天 9 时左右发布，下期再处理。IACR ePrint 最大编号仍为 2026/3162（12 月 1 日上线），<b>2026/3163 仍不存在</b>，12 月 6 日只有 8 篇修订。近 7 天列表共 100 条记录（按最后更新日期：12 月 1 日 41 条、2 日 11 条、3 日 14 条、4 日 19 条、5 日 7 条、6 日 8 条）。因此本期从近 7 天的 ePrint 修订版和 arXiv API 按“最后更新日期”检索到的区块链相关论文中，挑选此前 7 天内未入选的论文。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月4日批次，已处理）</td><td style="text-align:right;padding:8px 4px;">45</td><td style="text-align:right;padding:8px 4px;">88</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月4日批次，已处理）</td><td style="text-align:right;padding:8px 4px;">14</td><td style="text-align:right;padding:8px 4px;">33</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月4日批次，已处理）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">14</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月4日批次，已处理）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月4日批次，含 ePBS 论文 v2 更新）</td><td style="text-align:right;padding:8px 4px;">12</td><td style="text-align:right;padding:8px 4px;">26</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv 周六、周日新批次</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">0</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月2—6日新编号）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月1—6日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表，各行数字不能相加。入选论文的首次提交日期为 <b>2026-01-23 至 2026-11-30</b>，均在 11 月 30 日—12 月 6 日之间首次提交或发布修订版。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（11 月 30 日—12 月 6 日）日报已推荐或顺带提及的论文，如 ePrint 2026/2275（PB-DAM）、2026/2067（Maltese）、2026/1508（ZKPoSP），arXiv 2612.05445（CrossDID）、2612.00641（EIP-7702）等。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“MEV/互操作 → 治理与市场 → 密码学底座”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. From PBS to ePBS: the Microstructure of Block Building</div>
+<div style="color:#6b7280;font-size:13px;">Jingyu Liu, Bolin Zhang, Lin William Cong, Siguang Li, Xuechao Wang ｜ arXiv 2607.11240（cs.GT / econ.TH，2026-07-13 提交，12-03 发布 v2）｜ <a href="https://arxiv.org/abs/2607.11240" style="color:#2563eb;">arxiv.org/abs/2607.11240</a></div>
+<p style="margin:6px 0 0;">以太坊 Glamsterdam 升级将引入协议内置的提议者-建造者分离（ePBS），用建造者直接向提议者出价取代中继。论文把 PBS 与 ePBS 建模为同一个“带可验证消息的不完全信息两阶段拍卖”的不同限制，并用快、慢建造者的信息更新差异刻画延迟异质性。结论是：PBS 的分离均衡保留一价拍卖收益基准；而在 ePBS 下，<b>提议者可以推迟出块并利用早期出价信息，建造者因预期被事后榨取而压低或混同早期出价，产生“棘轮效应”</b>，造成分配低效和收益-效率“低谷”。作者把它归结为承诺失败，并提出用 TEE 旁车强制有限承诺，<b>在保守的有限博弈基准中让提议者收入比一价拍卖基准高约 25%</b>，为 ePBS 落地前的 MEV 市场设计提供了量化依据。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. XIR: A Framework for Interoperability across Cross-Chain Protocols Based on a Verifiable Intermediate Representation</div>
+<div style="color:#6b7280;font-size:13px;">Yushen Li, Linpeng Jia, Jiaying Feng, Ziliang Liao, Yi Sun ｜ arXiv 2609.20010（cs.CR / cs.DC，2026-09-17 提交，12-02 发布 v6；已投 Blockchain: Research and Applications）｜ <a href="https://arxiv.org/abs/2609.20010" style="color:#2563eb;">arxiv.org/abs/2609.20010</a></div>
+<p style="margin:6px 0 0;">作者分析了 2025 年 1—10 月 Axelar、CCIP、Hyperlane、LayerZero、Relay、Wormhole 六个协议约 2,500 万条主网跨链事件，覆盖 286 条活跃链和 11,935 个直连有序链对：<b>直接可达率只有 14.64%，全连通需要 81,510 个点对点配置</b>。XIR 用一种可验证中间表示，把应用消息与“经过认证的跨链投递记录”按序绑定，使消息身份和验证历史能跨协议边界保留，再由网关和适配器把现有连接组合成同协议或跨协议的多跳路径。基于 Hyperlane 与 LayerZero 的原型在本地和公共测试网上验证：<b>在连接配置正确的前提下，可省去 67,018 个额外点对点配置（占基线的 84.88%），并把可达率提到 96.86%</b>。这为“协议碎片化”的跨链生态提供了不新建桥、复用既有信任假设的组合路径。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Systematizing DAO Governance: Design, Effective Decentralization, Resilience, and Economic Outcomes</div>
+<div style="color:#6b7280;font-size:13px;">Yash Madhwal, Vladimir Lebedev, Alexey Karanyuk, Yury Yanovich ｜ arXiv 2611.40997（cs.CY，2026-11-30 提交）｜ <a href="https://arxiv.org/abs/2611.40997" style="color:#2563eb;">arxiv.org/abs/2611.40997</a></div>
+<p style="margin:6px 0 0;">这篇 SoK 把 DAO 治理看作委托、投票门槛、执行约束、紧急权限和外部依赖共同构成的“权力配置”，并对 Tally 收录的 54 个 DAO 做实证分析。结果显示形式开放常与实际权力集中并存：<b>在有代表级数据的 52 个 DAO 中，最大单一代表中位控制约 42% 的委托投票权，前十大代表约 98%</b>；在能观测到法定人数门槛的 DAO 中，<b>约三分之二仅靠最大代表一人即可达到法定人数</b>（作者强调这不等于已被操控）。市场分析表明，控制比特币风险敞口后，静态治理指标对代币收益几乎没有额外解释力。作者主张用“实际权力分布、行使与约束”而非二元标签或单一综合分数来评估 DAO 去中心化程度。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Trading in the Sunshine or in the Shade: Market Impact and Adverse Selection on Hyperliquid</div>
+<div style="color:#6b7280;font-size:13px;">Davide Barone, Fabrizio Lillo ｜ arXiv 2606.15715（q-fin.TR，2026-06-14 提交，11-30 发布 v2）｜ <a href="https://arxiv.org/abs/2606.15715" style="color:#2563eb;">arxiv.org/abs/2606.15715</a></div>
+<p style="margin:6px 0 0;">“是否允许大户在交易前公开意图”是市场设计的核心争议：公告可能吸引流动性，也可能招来抢跑。Hyperliquid 是完全链上的永续合约限价订单簿，其 TWAP 订单条款从一开始就公开，构成天然的“阳光交易”实验。作者从账户级数据重建并比较了 <b>46.5 万笔公开 TWAP 订单与 430 万笔未公告拆单</b>，检验 Admati–Pfleiderer（1991）的四个预测：<b>公告订单在执行期间的价格冲击约低 10 个基点，永久冲击约低 5 个基点</b>，未发现成本被转嫁给不公告者，订单簿会向吸收方倾斜，且几乎没有抢跑证据。这为链上交易所的订单透明度和 MEV 防护设计提供了少见的大样本直接证据。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. New Quantum Circuits for ECDLP: Breaking Prime Elliptic Curve Cryptography</div>
+<div style="color:#6b7280;font-size:13px;">Hyunji Kim, Kyungbae Jang, Siyi Wang, Vikas Srivastava, Anubhab Baksi, Gyeongju Song, Hwajeong Seo, Anupam Chattopadhyay ｜ IACR ePrint 2026/106（2026-01-23 收到，12-06 第 5 次修订）｜ <a href="https://eprint.iacr.org/2026/106" style="color:#2563eb;">eprint.iacr.org/2026/106</a></div>
+<p style="margin:6px 0 0;">论文为椭圆曲线上的 Shor 算法设计了新的量子点加电路，与以往优先压缩量子比特数不同，它<b>以更多量子比特换取更低的 Toffoli 深度</b>（后者很大程度上决定实际运行时间），并给出 NIST P 曲线和 Ed25519 的逻辑资源估计。与 Schrottenloher 及 Luo 等人的工作相比，原位电路的“量子比特数 × Toffoli 深度”分别<b>低约 7—14 倍和 83—159 倍</b>。在 1 μs 码周期下，<b>P-224 用表面码约 830 万物理量子比特可在 5.2 分钟内破解，用 qLDPC 码约 45.3 万物理量子比特需 8.3 小时</b>。区块链普遍依赖 secp256k1、Ed25519 等素域曲线签名，这类“按时间而非按比特数”的估计直接影响链上后量子迁移的紧迫度判断。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization</div>
+<div style="color:#6b7280;font-size:13px;">Carsten Schubert, Niklas Paskarbeit, Jean-Pierre Seifert, Marian Margraf ｜ IACR ePrint 2026/472（2026-03-06 收到，12-04 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/472" style="color:#2563eb;">eprint.iacr.org/2026/472</a></div>
+<p style="margin:6px 0 0;">ML-DSA 依赖拒绝采样使签名与私钥统计独立，但已有工作表明，只要每次签名泄漏掩码随机数的 1 比特，就能用线性回归恢复密钥，代价是需要多达 240 万条“有效关系”（ML-DSA-65）。本文把密钥恢复改写为约束满足问题：先构造只用泄漏关系就能检验候选子密钥的验证例程，再设计多层爬山算法逐步优化候选。<b>在精确泄漏下，只需 5,000—35,000 条有效关系即可恢复所有适用参数集的子密钥，比此前最优方法少 37—68 倍</b>；在每比特独立翻转的噪声模型中，<b>噪声率高达 45% 时仍可恢复</b>。对计划用 ML-DSA 替换 ECDSA 的钱包、HSM 和门限签名方案而言，掩码生成的侧信道防护必须作为一级需求。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Zero-Knowledge Proof-Carrying Data from Accumulation Schemes</div>
+<div style="color:#6b7280;font-size:13px;">Tianyu Zheng, Shang Gao, Xun Liu ｜ IACR ePrint 2026/289（2026-02-17 收到，12-04 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/289" style="color:#2563eb;">eprint.iacr.org/2026/289</a></div>
+<p style="margin:6px 0 0;">证明携带数据（PCD）是递归证明、zkRollup 状态链和可验证分布式计算的基础原语，基于累积方案的 PCD 证明者效率高，但为其加上零知识（尤其是高次关系）通常需要 NARK 与累积方案双双零知识化，开销很大。本文提出两项改进：一是<b>把合规谓词与累积验证分离，从而不再需要零知识 NARK</b>，缩小证明并提升效率；二是针对特殊可靠协议设计高效的零知识累积方案，引入掩码向量和零知识 sum-check。理论分析表明，<b>对 d 次 NP 关系可达到对数级证明大小和验证时间</b>，渐近与具体复杂度均优于现有方案。它与上周入选的 Syzygy（同一作者团队）一起，指向“折叠/累积 + 隐私”在递归证明栈中的工程化。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 8px;">今日看点</h2>
+<p style="margin:0;">一是 <b>“去中心化”正从标签变成可测量的结构指标</b>：DAO 的代表集中度、跨链网络的可达率、Hyperliquid 的订单冲击，都是用大规模链上数据直接量化“谁真正掌握权力、谁能连到谁、谁承担成本”。二是 <b>MEV 研究开始为协议升级做事前机制设计</b>：ePBS 分析表明拿掉中继并不自动带来更好的拍卖，承诺能力（可借助 TEE）才是关键变量。三是 <b>后量子迁移的压力来自两端</b>：一端是 Shor 电路在运行时间上的持续优化，压缩了经典曲线的剩余寿命；另一端是 ML-DSA 在实现层的侧信道脆弱性，提醒“换算法”不等于“换完就安全”。零知识 PCD 的进展则为递归证明在隐私场景中的落地补上一块拼图。</p>
+</div>
+
+</div>
+</body></html>
