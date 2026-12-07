@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 8 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 8 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期二 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子迁移的瓶颈正从“换哪种签名”转向“每笔交易的带宽谁来付”——标准后量子签名比椭圆曲线签名大 10 倍以上，Simplex 共识中用截断 MAC 可把每个验证者收到的认证数据压到几个比特；哈希型聚合签名 QUASI 在 94 方以上时每方只需贡献 1 字节；配对型批量范围证明压到 336 字节。共识侧，“先挖后验”的乐观挖矿被证明存在“载体攻击”，在某些参数下其容错能力反而不如先验证再挖矿。</p>
+
+<p style="margin:0 0 18px;">本期是本周首个 arXiv 新批次（12 月 7 日列表，收录 12 月 2—4 日的投稿），IACR ePrint 也一次性上线了 2026/3163—3181 共 19 个新编号。<b>带宽优化是今天最集中的主题</b>：O'Grady 与 Policharla 回到 PBFT 时代“每个验证者一个 MAC”的思路，证明在 n ≥ 5f+1 的 Simplex 中 <b>MAC 可安全截断到几个比特，且不增加通信轮数</b>；Malkhi 等人的 QUASI 用纠错码和确定性坐标分配，<b>让每方只认证 1—2 字节就能共同证明一条 32 字节的语句</b>，不需要可信设置。ZK 方面，MatRange 的 64 位批量范围证明 <b>只有 336 字节，比 DeKART 小 93.9%</b>；首个面向 bf16 浮点 LLM 推理的后量子 ZK 证明 <b>把 GPT-2 small 的证明压到 51.6 MiB，比平方根承诺小 16 倍</b>。共识与激励方面，乐观挖矿的安全边界、PoW 难度调整下的理性挖矿模型，以及首个 NTRU 分布式密钥生成协议都有实质进展。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">QUASI 每方认证数据（32 字节语句）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">1 字节</div>
+<div style="font-size:12px;color:#6b7280;">≥94 方 · 70 方时为 2 字节 · 无可信设置</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">MatRange 64 位批量范围证明大小</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">336 字节</div>
+<div style="font-size:12px;color:#6b7280;">比 DeKART 小 93.9% · 验证 3.41—3.54 毫秒</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">GPT-2 small 推理 ZK 证明缩小倍数</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">16 倍</div>
+<div style="font-size:12px;color:#6b7280;">51.6 MiB 对 846 MiB · 验证 5.7 秒</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 8 日（星期二）7 时左右。arXiv 各分类最新常规列表为 <b>2026 年 12 月 7 日（星期一）批次</b>，是本周首个新批次（周末无新批次），收录 12 月 2—4 日提交的论文。IACR ePrint 新上线 <b>2026/3163—3181 共 19 个新编号</b>（收到日期 12 月 1—3 日），2026/3182 尚不存在；近 1 天有 16 条更新记录，近 7 天共 131 条（含修订）。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月7日批次）</td><td style="text-align:right;padding:8px 4px;">47</td><td style="text-align:right;padding:8px 4px;">76</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月7日批次）</td><td style="text-align:right;padding:8px 4px;">15</td><td style="text-align:right;padding:8px 4px;">33</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月7日批次）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">7</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月7日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">4</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月7日批次）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">14</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（新编号 2026/3163—3181）</td><td style="text-align:right;padding:8px 4px;">19</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月1—7日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">131</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表（如 2612.07696 同时列于 cs.DC 与 cs.CR），各行数字不能相加。入选论文的首次提交日期为 <b>2026-06-11 至 2026-12-04</b>，其中 6 篇为 12 月 2—4 日首次提交，另 2 篇在 12 月 3 日、7 日发布修订版。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 1—7 日）日报已推荐或顺带提及的论文。12 月 7 日再次修订的 ePrint 2026/2330（Ziren）、2026/1508（ZKPoSP）均已在 12 月 4 日、5 日推荐过，本期不再展开。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“共识与带宽 → 挖矿激励 → ZK 证明 → 门限密码与应用”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Short Signature-Free Transactions in Byzantine Consensus</div>
+<div style="color:#6b7280;font-size:13px;">Patrick O'Grady, Guru-Vamsi Policharla ｜ arXiv 2612.07696（cs.DC / cs.CR，2026-12-04 提交）｜ <a href="https://arxiv.org/abs/2612.07696" style="color:#2563eb;">arxiv.org/abs/2612.07696</a></div>
+<p style="margin:6px 0 0;">后量子区块链的带宽主要被用户签名占据，<b>标准化后量子签名比椭圆曲线签名大 10 倍以上</b>。作者重拾 PBFT 中“用户与每个验证者共享对称密钥、每个验证者一个 MAC”的思路，并做出两点改进：每个验证者只需验证自己的 MAC，所以提议者只需把对应的那个 MAC 发给它；而且通过精心设计共识协议，<b>MAC 可以安全地截断到几个比特</b>。合起来，每个验证者每笔交易收到的认证数据从一个后量子签名降为几比特，比椭圆曲线签名还短。该方案已集成进 Simplex（Chan–Pass，TCC '23），<b>适用于 n ≥ 5f+1，且不增加通信轮数</b>，为高吞吐后量子链提供了一条绕开大签名的路线。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Aggregate Hash-Based Signatures via Deterministic QUASI</div>
+<div style="color:#6b7280;font-size:13px;">Maksym Ioffe, Dahlia Malkhi, Benjamin Marsh, Alejandro Ranchal-Pedrosa ｜ arXiv 2612.06526（cs.CR，2026-12-03 提交）｜ <a href="https://arxiv.org/abs/2612.06526" style="color:#2563eb;">arxiv.org/abs/2612.06526</a></div>
+<p style="margin:6px 0 0;">QUASI 是一种基于哈希的后量子聚合签名原语，面向“已预先验证的语句”（如共识中对同一区块的投票）。本文给出确定性构造：把纠错码与确定性坐标分配结合，每方只认证语句编码中的少数位置，整个群体共同为完整语句背书。<b>对 32 字节语句，70 方时每方只需认证 2 字节，94 方及以上时只需 1 字节</b>；另一种构造以更大的每方贡献换取更短的码字和更低的编码开销。所有构造都使用独立密钥，<b>不需要可信设置或交互式预处理</b>。对需要聚合大量验证者投票、又想抗量子的 BFT 链而言，这是 BLS 聚合签名之外少见的轻量替代。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Security Limits of Optimistic Mining in Nakamoto Consensus</div>
+<div style="color:#6b7280;font-size:13px;">Yifan Zhou, Jiang Xiao, Kaihua Qin ｜ arXiv 2609.29222（cs.CR / cs.DC，2026-09-24 提交，12-03 发布 v2）｜ <a href="https://arxiv.org/abs/2609.29222" style="color:#2563eb;">arxiv.org/abs/2609.29222</a></div>
+<p style="margin:6px 0 0;">“乐观挖矿”指矿工在区块验证完成前就在其上继续出块，以节省时间，但可能把诚实算力浪费在无效祖先上。作者在数据完全可得的 Nakamoto 共识中，比较乐观挖矿与“先验证再挖”两种策略，并证明当所有诚实矿工都乐观挖矿时，链增长、公共前缀和活性成立的两个条件：<b>敌手平均出块间隔需大于诚实出块间隔加网络延迟上界，并大于按算力加权的无效块拒绝时间</b>。作者构造了“载体攻击”（carrier attack）：用无效块引开乐观矿工，同时私下延长分叉；仿真显示它<b>回滚已确认区块的频率高于传统私挖攻击</b>。在验证时间相同时，乐观挖矿能容忍更多敌手算力；但若拒绝无效块太慢，<b>它可能在先验证再挖能抵御的敌手算力下被攻破</b>。论文还给出了两类矿工混合时的充分安全条件，对比特币等链的客户端出块策略有直接参考价值。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. PoW Micronomics: A Fine-Grained Model for the Economic Analysis of Proof-of-Work Blockchains</div>
+<div style="color:#6b7280;font-size:13px;">Juan Garay, Yun Lu, Julien Prat, Brady Testa, Vassilis Zikas ｜ IACR ePrint 2026/1241（2026-06-11 收到，12-07 修订，新增自私挖矿分析）｜ <a href="https://eprint.iacr.org/2026/1241" style="color:#2563eb;">eprint.iacr.org/2026/1241</a></div>
+<p style="margin:6px 0 0;">已有 PoW 经济安全分析大多把难度固定，忽略了处理动态参与和价格波动所必需的难度调整。本文在 Garay 等人的理性协议设计（RPD，FOCS '13）框架下，<b>首次在可变难度设定中对 Nakamoto 式 PoW 链做细粒度博弈分析</b>，回答“系统对理性攻击有多稳健、攻击对矿工有多大利润”两个核心问题。矿工效用中显式纳入难度调整、平均挖矿成本和折旧因子等经济学常见、但区块链文献常被当作外生参数或忽略的变量，并据此估算了多个真实加密货币中这些因子的数值与趋势。本次修订新增了对自私挖矿攻击的更深入分析，与上一条乐观挖矿论文一起，体现出 PoW 安全研究正从“诚实/拜占庭”二分走向贴近真实矿工行为的建模。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. MatRange: Scrutinizing the Succinctness of Range Proofs via Matrix Commitments</div>
+<div style="color:#6b7280;font-size:13px;">Xintao Pei, Kaixuan Wang, Lei Wang ｜ IACR ePrint 2026/3165（2026-12-02 收到，12-07 上线）｜ <a href="https://eprint.iacr.org/2026/3165" style="color:#2563eb;">eprint.iacr.org/2026/3165</a></div>
+<p style="margin:6px 0 0;">范围证明是隐私交易、机密资产和 zkRollup 余额约束的基本组件。近期配对型批量范围证明在渐近意义上已是常数大小，但具体通信和验证开销仍有差距，而在“一次生成、多方验证”的链上场景中这些常数尤为关键。MatRange 把多个值的二进制分解表示为比特矩阵并直接用矩阵承诺提交，再把“线性重构”和“布尔性”两类关系合并成一个配对乘积方程：<b>证明只含 5 个 G1 元素和 1 个 G2 元素，验证需要 7 次配对</b>。在 64 位范围下，<b>证明大小为 336 字节，比 MissileProof、Rarus、DeKART-Univariate-v2 分别小 51.2%、78.6%、93.9%</b>，批量规模到 16,384 时验证时间仍保持在 3.41—3.54 毫秒；代价是证明者时间和结构化参考串更大。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Succinct Post-Quantum Zero-Knowledge Proofs of Floating-Point Language-Model Inference</div>
+<div style="color:#6b7280;font-size:13px;">Hassan Khodaiemehr, Khadijeh Bagheri, Chen Feng ｜ arXiv 2612.06368（cs.CR，2026-12-02 提交）｜ <a href="https://arxiv.org/abs/2612.06368" style="color:#2563eb;">arxiv.org/abs/2612.06368</a></div>
+<p style="margin:6px 0 0;">闭源大模型服务无法让用户确认答案确实由宣称的模型算出。本文构建了 <b>覆盖真实 bf16 浮点推理（每个点积精确计算、只舍入一次）的后量子零知识证明</b>：核心是一种新的哈希型承诺，把数千张查找表作为同一个 Reed–Solomon 码的行存储，并用一次折叠证明检查所有表的声明和每一行的有效性。作者证明了可靠性与隐藏性，每个验证者挑战的错误概率不超过 2^-128（名义上经典 128 位、量子 64 位安全）。在 2 核 CPU 上证明 GPT-2 small 需 53 分钟和 5.1 GiB 内存，<b>证明大小 51.6 MiB、验证 5.7 秒，而使用平方根增长的标准承诺需 846 MiB（大 16 倍）和 27.9 秒</b>；尝试的 897 种篡改和作弊攻击全部被拒绝。这为链上可验证 AI 推理（zkML）提供了抗量子的透明方案。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Distributed Key Generation for NTRU</div>
+<div style="color:#6b7280;font-size:13px;">Patrick Hough, Jérôme Nguyen, Caroline Sandsbråten, Tjerand Silde ｜ IACR ePrint 2026/1854（CANS 2026；2026-09-01 收到，12-07 修订）｜ <a href="https://eprint.iacr.org/2026/1854" style="color:#2563eb;">eprint.iacr.org/2026/1854</a></div>
+<p style="margin:6px 0 0;">NTRU 加密密钥和密文紧凑，且支持非交互分布式解密，适合做门限 FHE、门限签名和电子投票，但现有协议都假设由可信分发者分发私钥。由于公钥 h = f⁻¹g 是私钥的非线性函数，LWE 类方案的分布式密钥生成（DKG）技术无法直接套用，通用 MPC 又过于昂贵。本文给出 <b>首个专门针对 NTRU 的 DKG 协议</b>：每方发布一个 NTRU 样本，联合公钥对应的私钥以乘法方式共享，再通过“乘法转加法”（MtA）转换得到非交互解密所需的加法共享；协议轮数少，<b>在允许中止的前提下具有主动安全性</b>。作者给出两种格基 MtA 构造，并实例化了门限 NTRU-Encrypt。对希望去掉可信分发者的后量子门限钱包、链上加密内存池而言，这是关键的缺失组件。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers</div>
+<div style="color:#6b7280;font-size:13px;">Felix Härer ｜ arXiv 2612.07806（cs.DC / cs.AI，2026-12-04 提交；IEEE ICDLT 2026 已接收）｜ <a href="https://arxiv.org/abs/2612.07806" style="color:#2563eb;">arxiv.org/abs/2612.07806</a></div>
+<p style="margin:6px 0 0;">现有 AI 代理支付协议只保证单笔付款或单次服务调用，<b>不能确保代理的购买行为始终符合委托任务，也无法让任务历史被独立验证</b>。本文提出一种由分布式账本支撑的任务生命周期：控制器依据委托约束和已有结果审查代理提出的每个动作，独立验证者则从链上状态和已承诺的链下工件重建记录，检查绑定关系和状态转移顺序，并按已承诺的策略重新评估准入。原型结合 LLM 规划器和 Base Sepolia 上的 x402 支付实现，可在结果不足时允许改买替代服务，并<b>阻止重复购买和任务完成后的多余操作</b>；独立验证还能发现仅靠结构一致性检查发现不了的策略违规，并与一个独立运营的 x402 服务完成了互操作测试。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>后量子共识开始为“签名体积”专门设计协议</b>：截断 MAC 与 QUASI 都不是简单替换签名算法，而是利用共识场景的结构（每个验证者只验自己的标签、投票语句已预先验证），把每方认证开销压到比特或字节级。二是 <b>挖矿安全分析在贴近真实矿工行为</b>：乐观挖矿的载体攻击和 PoW 难度调整下的理性模型表明，客户端的出块与验证策略本身就是安全参数。三是 <b>ZK 与门限密码继续“常数优化 + 去信任”</b>：MatRange 抠具体字节数，浮点 LLM 推理证明转向透明、抗量子的哈希承诺，NTRU DKG 去掉了可信分发者。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/3174（Dixon 结式代数攻击，在 3 个源自以太坊 Poseidon 悬赏的 CICO-2 系统上缩短了求解时间）、2026/3175（具有主动刷新和常数大小公钥的可追责门限 BLS/Schnorr 签名）；arXiv 2609.13064 v2（NFT 奖励中的女巫刷量、归属期与随机核查，已发表于 Frontiers in Blockchain）。</p>
+</div>
+
+</div>
+</body></html>
