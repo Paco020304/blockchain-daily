@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 9 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 9 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期三 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：ZK 与链上执行层正在同时经历“向内查漏、向外重定规则”——安全侧，约束引导模糊测试 LACUNA 在 7 个开源 zkVM 中找出 24 个可靠性漏洞，静态分析 ZKSCOPE 在 1,654 个 Circom 电路中挖出 69 处未知隐私泄漏；硬件侧，zkInf 把 13B 模型的 GKR 推理证明提速超 1,000 倍（压到约 1 秒）；费用市场侧，以太坊 PropAMM 与 Arbitrum One 均引入“双向优先权/负优先费”设计，让愿意等待的交易者首次获得返佣，而不再单向给构建者或拥堵买单。</p>
+
+<p style="margin:0 0 18px;">本期基于 arXiv 12 月 8 日常规大批量更新与 IACR ePrint 新批准的 2026/3182—3186 共 5 篇论文。<b>ZK 系统“安全审计 + 硬件加速”双线突破</b>：LACUNA 将 zkVM 约束拆成组件内编码约束与跨组件绑定约束，<b>在 7 个主流开源 zkVM 中挖出 24 个可靠性漏洞（12 个已获 Pico 与 OpenVM 确认）</b>；同团队的 ZKSCOPE 则直指鲜被研究的隐私泄漏，<b>以 95.6% 精确率在生产级 Circom 电路中找出 69 处未知隐私违规</b>；硬件侧，Benedikt Bünz 等人的 zkInf 通过片上构建 MLE 表把片外访存减少 80% 以上，<b>端到端 GKR 推理证明比 CPU 快超 1,000 倍</b>。协议与市场侧，PoS 轻客户端权益门限多签首次实现 <b>EasyCrypt 形式化验证与 3,316 字节恒定证明</b>；以太坊 PropAMM 实证与 Arbitrum One“候补交易”则把链上优先费从 <code>[0, ∞)</code> 拓展到负区间；此外，EVM 攻击 AI 根因分析基准 TxRCA-Bench 与 ML-DSA-44 故障注入加固方案均给出了可落地的实测数据。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">LACUNA 检出 zkVM 可靠性漏洞</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">24 个</div>
+<div style="font-size:12px;color:#6b7280;">覆盖 7 个开源 zkVM · 12 个获 Pico / OpenVM 确认</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">zkInf 端到端 GKR 证明加速</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">&gt;1,000 倍</div>
+<div style="font-size:12px;color:#6b7280;">13B 模型约 1 秒（CPU 需 20+ 分钟）· 片外读取降 80%+</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">以太坊 PropAMM 平稳流单笔成本</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">1.04 bp</div>
+<div style="font-size:12px;color:#6b7280;">9.3 万笔实测 · 价差 0.47 + 构建者费 0.57 · 低于 Uni v3</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 9 日（星期三）7 时左右。arXiv 各分类最新常规列表为 <b>2026 年 12 月 8 日（星期二）批次</b>，收录 12 月 4—7 日提交的新投稿与修订版。IACR ePrint 于 12 月 8 日新批准上线 <b>2026/3182—3186 共 5 个新编号</b>（2026/3187 尚不存在）；近 1 天有 9 条修订更新记录，近 7 天（12 月 2—8 日）共 100 条更新记录（含修订）。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月8日批次）</td><td style="text-align:right;padding:8px 4px;">90</td><td style="text-align:right;padding:8px 4px;">171</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月8日批次）</td><td style="text-align:right;padding:8px 4px;">33</td><td style="text-align:right;padding:8px 4px;">70</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月8日批次）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">25</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月8日批次）</td><td style="text-align:right;padding:8px 4px;">15</td><td style="text-align:right;padding:8px 4px;">23</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月8日批次）</td><td style="text-align:right;padding:8px 4px;">14</td><td style="text-align:right;padding:8px 4px;">41</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（新编号 2026/3182—3186）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月2—8日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表（如 2612.08618、2612.08631 同时列于 cs.GT 与 cs.CR），各行数字不能相加。本期入选的 8 篇论文全部为近期首次提交或新批准上线，首次提交日期区间为 <b>2026-12-05 至 2026-12-08</b>。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 2—8 日）日报已推荐或顺带提及的论文，入选 8 篇均为全新条目。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“ZK 安全与加速 → 共识与门限证书 → MEV 与费用市场 → DeFi 安全与后量子实现”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. LACUNA: Constraint-Guided Fuzzing for zkVM Soundness Bugs</div>
+<div style="color:#6b7280;font-size:13px;">Yue Li, Lei Wang, Kaixuan Wang, Zhi Guan, Ke Wang, Jianbo Gao ｜ IACR ePrint 2026/3184（2026-12-08 上线）｜ <a href="https://eprint.iacr.org/2026/3184" style="color:#2563eb;">eprint.iacr.org/2026/3184</a></div>
+<p style="margin:6px 0 0;">zkVM 通过代数约束证明程序执行正确，一旦约束缺失或不足，恶意证明者就能为错误输出生成合法证明。现有模糊测试只变异整条指令效果并重新生成全部组件，难以触达分散在多个证明组件中的中间值约束。LACUNA 提出覆盖完整证明流水线的形式化模型，将约束划分为“组件内编码约束”与“跨组件绑定约束”，据此设计编码变异与绑定变异两种模式，<b>在 7 个开源 zkVM 中发现 24 个可靠性漏洞（18 个来自编码变异、6 个来自绑定变异），其中 12 个已获 Pico 和 OpenVM 开发者确认</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. ZKSCOPE: Detecting Private Input Leakage in Zero-Knowledge Circuits</div>
+<div style="color:#6b7280;font-size:13px;">Yue Li, Lei Wang, Kaixuan Wang, Zhi Guan, Ke Wang, Jianbo Gao ｜ IACR ePrint 2026/3183（2026-12-08 上线）｜ <a href="https://eprint.iacr.org/2026/3183" style="color:#2563eb;">eprint.iacr.org/2026/3183</a></div>
+<p style="margin:6px 0 0;">相比欠约束漏洞，零知识电路中的隐私输入泄漏长期缺乏系统检测工具。作者提出面向 Circom 电路的静态分析框架 ZKSCOPE，定义了涵盖完全泄漏与部分泄漏的实用隐私泄漏概念，并基于可组合电路交互图（CCIG）与两阶段推理引擎跨子电路追踪直接与级联泄漏。在 <b>1,654 个真实 Circom 电路实例上，ZKSCOPE 报告 225 处泄漏、人工复核确认 215 处（精确率 95.6%），并在 42 个生产级电路实例中揭露了 69 处此前未知的隐私违规</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. End-to-End Hardware Acceleration of GKR-Based Zero-Knowledge Proofs for Verifiable Inference</div>
+<div style="color:#6b7280;font-size:13px;">Jianqiao Mo, Alhad Daftardar, Gaurav Kuwar, Benedikt Bünz, Brandon Reagen ｜ arXiv 2612.11503（cs.AR / cs.CR，2026-12-07 提交）｜ <a href="https://arxiv.org/abs/2612.11503" style="color:#2563eb;">arxiv.org/abs/2612.11503</a></div>
+<p style="margin:6px 0 0;">基于 GKR 与 SumCheck 的 ZK 证明器在大规模分层推理电路中优势明显，但关键的多线性扩展（MLE）表需结合运行时验证者挑战动态构建，若留在 CPU 执行会把整体加速比卡死在 2—3 倍。本文提出软硬件协同加速器 zkInf，在单芯片上统一集成 GKR 全流程并由编译器依据固定电路访存模式决定表项片上生成、复用或流式读取，<b>将片外读取量减少 80% 以上、MLE 建表时间近乎减半</b>。周期级仿真显示，<b>199 mm² 的 zkInf 芯片对 CNN 至 13B 参数 Transformer 的端到端证明比 CPU 快超 1,000 倍，最大负载耗时从 20 多分钟降至约 1 秒</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Every Draw Counts: Implementing and Formally Verifying Modular, Adaptively Secure Stake-Based Threshold Multisignatures</div>
+<div style="color:#6b7280;font-size:13px;">Wuyunsiqin, Pyrros Chaidos, Pooya Farshim, Denis Firsov, Jia Liu, Raphael Toledo, Bingsheng Zhang ｜ IACR ePrint 2026/3186（2026-12-08 上线）｜ <a href="https://eprint.iacr.org/2026/3186" style="color:#2563eb;">eprint.iacr.org/2026/3186</a></div>
+<p style="margin:6px 0 0;">权益加权证书可让轻客户端无需重放历史即可验证 PoS 账本，但自适应敌手可在看到抽签结果后反复试探、丢弃不利组合。作者构建了模块化权益门限多签（STMS）框架，引入“抽签抗研磨性”中间概念使模块化归约与 SNARK 电路均脱离随机预言机调用，并给出了免回溯的 Schnorr 构造与 BLS 构造。基于 BLS12-381、Jubjub 与 Poseidon 的 Rust/PLONK 原型显示，<b>在 128 至 1,024 票的法定人数规模下，证明大小恒为 3,316 字节、验证耗时约 3.35 毫秒（生成需 37—290 秒），且 Schnorr 方案的安全证明已在 EasyCrypt 中完成形式化验证</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. A Two-Sided Market for Priority after a PropAMM Update on Ethereum: Empirical Evidence and Design</div>
+<div style="color:#6b7280;font-size:13px;">Duanyang Dan Guo, Fan Zhang, Brian Zhu ｜ arXiv 2612.08618（cs.GT / cs.CR，2026-12-05 提交）｜ <a href="https://arxiv.org/abs/2612.08618" style="color:#2563eb;">arxiv.org/abs/2612.08618</a></div>
+<p style="margin:6px 0 0;">PropAMM 由做市商通过签名更新报价，再由区块构建者排在吃单交易之前。作者开源解码器并实测了以太坊上 30 天近 93,000 笔成交：<b>平稳流下单笔成本为 1.04 bp（价差 0.47 bp + 构建者支付 0.57 bp），低于 10 万美元以下 Uniswap v3 同类成本；但排位显著影响成交价，前方每多 1 万美元成交，后续订单执行成本上升 0.08—0.66 bp</b>。由于现行机制只允许单向出价抢先，作者设计了由构建者执行、做市商定规的双向优先权市场，让抢先者的出价直接补贴愿意靠后成交的吃单方，并测算了 Titan 等头部构建者接入所需的增量成交门槛。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Stand-By Transactions: A Counter-Side to Priority Gas Auctions on Arbitrum One</div>
+<div style="color:#6b7280;font-size:13px;">Duanyang Dan Guo, Fan Zhang, Brian Zhu ｜ arXiv 2612.08631（cs.GT / cs.CR，2026-12-05 提交）｜ <a href="https://arxiv.org/abs/2612.08631" style="color:#2563eb;">arxiv.org/abs/2612.08631</a></div>
+<p style="margin:6px 0 0;">Arbitrum One 现行优先气价拍卖的有效优先费局限在 <code>[0, ∞)</code>，基础费飙升时愿意等待的低急迫性交易只能被迫离场。作者首次为 L2 Rollup 引入<b>负优先费区间 <code>[-ζb, 0]</code></b>：将 Gas 分为参与基础费定价的“计量 Gas”与在空闲配额内执行、排在所有普通交易之后的“非计量候补 Gas”，经历峰值等待的候补交易可获得最高 <code>ζb</code> 的基础费返佣。论文严格证明该机制<b>在任意需求下不挤占任何普通交易（基础费、排序、小费与执行结果完全不变），且储备池不可被套利掏空、任意区块内各方均不受损</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence</div>
+<div style="color:#6b7280;font-size:13px;">Xiaohai Xu ｜ arXiv 2612.10624（cs.CR / cs.LG，2026-12-07 提交；SynSec 2026 Track 1 已接收）｜ <a href="https://arxiv.org/abs/2612.10624" style="color:#2563eb;">arxiv.org/abs/2612.10624</a></div>
+<p style="margin:6px 0 0;">针对 DeFi 攻击事后归因，作者构建了包含以太坊与 BSC 上 <b>70 笔真实 EVM 攻击交易、覆盖 8 类漏洞的评测基准 TxRCA-Bench</b>，在仅给交易哈希、允许调用链上 API 且禁用联网搜索的条件下，对 7 种前沿 AI 代理配置做了 490 次运行评测。结果显示，<b>Claude Opus 4.6 Max 排名第一（Opus 裁判下成功率 72.9%，更严苛的 GPT-5.4 裁判下为 48.6%），GPT-5 High 为 35.7%</b>；67% 的失败源于漏洞类别边界混淆，且高知名度事件得分并未高于冷门事件，排除了记忆刷分干扰。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision</div>
+<div style="color:#6b7280;font-size:13px;">Georgios Feretzakis, Alexandros Papaspyridis ｜ arXiv 2612.08803（cs.CR，2026-12-05 提交）｜ <a href="https://arxiv.org/abs/2612.08803" style="color:#2563eb;">arxiv.org/abs/2612.08803</a></div>
+<p style="margin:6px 0 0;">ML-DSA-44 实现若在本地验签完成前就将候选签名写入调用者可见缓冲区，易受故障注入导致私钥泄漏。作者在 RV32IMC 与 Cortex-M3 仿真二进制上对比了直接发布、私有暂存与密钥绑定掩码发布：可预测种子故障下，前两者在 <b>800/800 次试验中均被恢复完整私钥向量 s₁</b>，而密钥绑定掩码为 0/400；但单次释放判断在 524,485 次签名后故障枚举中仍出现 154 次公开有效但掩码不一致的完整泄漏。作者提出的加固释放判定将 <b>528,861 次枚举试验的泄漏次数压至 0，仅增加 0.04—0.07 个百分点的指令开销，并用 Lean 4 形式化验证了算术性质与释放决策模型</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>ZK 安全审计走向“可靠性 + 隐私性”双轮补齐</b>：LACUNA 盯住 zkVM 跨组件约束缺口，ZKSCOPE 补上 Circom 隐私输入泄漏盲区，说明 ZK 工具链正从功能可用进入系统化漏洞治理期。二是 <b>链上优先权市场开始给“耐心”定价</b>：无论是以太坊 PropAMM 的双向排位拍卖，还是 Arbitrum One 的负优先费候补交易，核心都在于打破单向加价竞拍，把时间弹性转化为可交易的流动性。三是 <b>形式化验证加速下沉到工程实现层</b>：EasyCrypt 验证 PoS 权益多签原型、Lean 4 验证 ML-DSA-44 故障释放逻辑，表明顶层协议与底层防侧信道实现都在用机器可检证明收紧安全边界。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：arXiv 2612.08359（Unison：异构 GPU 上的拜占庭容错 LLM 推理，草稿验证延迟为原生 vLLM 的 1.11—1.24 倍）、arXiv 2612.11465（对称原语构建的一轮/两轮有状态门限哈希签名，30-of-40 本地签名中位耗时低于 100 ms）、arXiv 2612.11166（用奈特不确定性与模糊厌恶刻画 BFT 共识均衡的经济学模型）；ePrint 2026/3185（NIST 第三轮后量子签名 SDitH v3 修复版在 QROM/QICM 下的安全证明）、ePrint 2026/3182（混合后量子 KEM 实现静态审计框架 PQLint，在 28 个开源项目中发现 19 个安全问题）。</p>
+</div>
+
+</div>
+</body></html>
