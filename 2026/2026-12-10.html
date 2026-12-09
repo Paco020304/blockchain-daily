@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 10 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 10 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期四 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子栈正在从“单点算法”整体迈向“可部署协议”，而经典密码的理论边界也在同一天被改写——zkVM 侧，Hotwire 用 one-hot 指针替代指纹总线，把以太坊 leanVM 聚合 1,400 个后量子签名的证明提速 23% 且仅需 ≤5 位 PoW 达成 128 位安全；托管与隐私侧，Peregrine 让恶意多数 MPC 下的 Falcon-1024 门限签名提速 15,281 倍（仅 13 轮），Blockstream 提出的 CALLA 将后量子 UTXO 保密资产交易压到 16.3 KB、4 毫秒验证；理论侧，Eike Kiltz 等人借助布尔张量网络收缩给出首个通用经典亚指数 ECDLP 算法（虽远未威胁现有曲线，却打破了数十年平方根渐近壁垒）。</p>
+
+<p style="margin:0 0 18px;">本期基于 arXiv 12 月 9 日常规批次与 IACR ePrint 12 月 9 日一次性批准上线的 2026/3187—3229 共 43 篇新论文。<b>后量子与 zkVM 工程化迎来密集突破</b>：Quang Dao、Justin Thaler 等人的 Hotwire 解决了多表无序 zkVM 的总线可靠性瓶颈，<b>承诺元素减少 30%、峰值内存降 22%、证明提速 23%</b>；Radhika Garg 等人的 Peregrine 用整数与定点算术替代 Falcon 浮点运算，<b>在 4 方恶意多数 MPC 下将 Falcon-1024 签名提速 15,281 倍</b>；Chris Peikert 等人则将原生 ML-DSA/Falcon 的后量子 ZK 证明压到 <b>17—26 毫秒</b>（并附 Lean 形式化验证），同时揭示此前公开 <code>w₁</code> 的优化会泄漏私钥；Blockstream 的 CALLA 首次把格基 UTXO 保密资产做到 <b>13.9 KB（隐藏资产类型 16.3 KB、验证 4 毫秒）</b>。此外，经典 ECDLP 迎来首个 <b>2<sup>O(b/(log b)<sup>1/4</sup>)</sup></b> 通用亚指数算法；Dahlia Malkhi 等人的 Fast-eAID 用纠删码与弹性法定人数把 Fast Paxos 通信量压至 <b>1/3 至 1/5</b>；ZKML 公开量化参数被证实可将 LLM 越狱率从 <b>11.5% 推高至 44.6%</b>，而智能合约与数字身份（EUDIW）结合的去信任贿赂风险也被首次系统化建构与实证。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Peregrine 门限 Falcon-1024 提速</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">15,281 倍</div>
+<div style="font-size:12px;color:#6b7280;">4 方恶意多数 MPC · 仅 13 轮 · 兼容标准 Falcon 验签</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Hotwire 聚合 1,400 签名提速</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">23%</div>
+<div style="font-size:12px;color:#6b7280;">leanVM 8 线程（单线程 25%）· 承诺减 30% · 128 位安全</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">CALLA 后量子保密资产交易体积</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">16.3 KB</div>
+<div style="font-size:12px;color:#6b7280;">1 入 2 出隐藏资产类型 · 验证 4 ms · 单资产 13.9 KB</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 10 日（星期四）7 时左右。arXiv 各分类最新常规列表为 <b>2026 年 12 月 9 日（星期三）批次</b>，收录 12 月 7—8 日提交的新投稿与修订版。IACR ePrint 于 12 月 9 日集中批准上线 <b>2026/3187—3229 共 43 个新编号</b>（原提交日期 12 月 3—6 日）；近 1 天有 13 条更新记录，近 7 天（12 月 3—9 日）共 125 条更新记录（含修订）。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月9日批次）</td><td style="text-align:right;padding:8px 4px;">31</td><td style="text-align:right;padding:8px 4px;">83</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月9日批次）</td><td style="text-align:right;padding:8px 4px;">12</td><td style="text-align:right;padding:8px 4px;">33</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月9日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">15</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月9日批次）</td><td style="text-align:right;padding:8px 4px;">1</td><td style="text-align:right;padding:8px 4px;">9</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月9日批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">22</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月9日新批准 2026/3187—3229）</td><td style="text-align:right;padding:8px 4px;">43</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月3—9日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">125</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表，且部分论文同时发表于 arXiv 与 ePrint（如 2612.11956 与 2026/3213 为同一篇），各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-12-03 至 2026-12-08</b>，均于 2026-12-09 批准或公布。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 3—9 日）日报已推荐或顺带提及的论文（已跳过今日 ePrint 同步上线的 2026/3199 Deterministic QUASI——12 月 8 日已通过 arXiv 版推荐，以及 12 月 6 日已推荐的 2026/2275 修订版），入选 8 篇均为全新条目。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“zkVM 与密码学底座 → 后量子门限、凭证与隐私资产 → 共识协议与可验证 AI / 身份安全”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Hotwire: Linking zkVM Tables without Fingerprints</div>
+<div style="color:#6b7280;font-size:13px;">Quang Dao, Justin Thaler, Emile Wambsgans ｜ IACR ePrint 2026/3226（2026-12-06 提交，12-09 修订）｜ <a href="https://eprint.iacr.org/2026/3226" style="color:#2563eb;">eprint.iacr.org/2026/3226</a></div>
+<p style="margin:6px 0 0;">多表架构的 zkVM 通常依赖指纹总线（bus）证明各指令表收发相同的元组多重集，但总线可靠性误差随元组数线性增长，在 128 位域上要达 128 位安全需做上千万次哈希 PoW。作者提出 Hotwire，用对数级可靠性误差的 one-hot 指针替代指纹总线，支持二进制域及基于椭圆曲线或格承诺的素域，并改进了二进制域上的 one-hot 校验。在用于以太坊后量子签名聚合的 leanVM 中实测 1,400 个 leanXMSS 签名：<b>Hotwire 每轮挑战只需 ≤5 位 PoW 即可达 128 位逐轮可靠性（原总线 21 位 PoW 仅达 125 位），同时承诺元素少 30%、峰值内存降 22%、8 线程证明提速 23%（单线程 25%，递归验证提速 15—31%）</b>，证明体积仅增 4%。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm</div>
+<div style="color:#6b7280;font-size:13px;">Akshima, Renas Bacho, Yu-Hsuan Huang, Eike Kiltz, Aysan Nishaburi, Samin Nooripoor, Noah Tittelbach, Emiel Wiedijk ｜ IACR ePrint 2026/3187（2026-12-03 提交，12-09 上线）｜ <a href="https://eprint.iacr.org/2026/3187" style="color:#2563eb;">eprint.iacr.org/2026/3187</a></div>
+<p style="margin:6px 0 0;">数十年来，素域椭圆曲线离散对数（ECDLP）的最优通用经典算法一直停留在 Pollard rho 的平方根复杂度 Θ(√r)。作者将随机哈希因子基上的指标演算关系搜索编码为布尔张量网络（BTN），并结合 OpenAI 的 BTN 收缩算法（复杂度 2<sup>O(s/√log s)</sup>），给出了<b>首个通用经典亚指数 ECDLP 算法，在 b 位素域上期望运行时间为 2<sup>O(b/(log b)<sup>1/4</sup>)</sup></b>，覆盖任意余因子椭圆曲线与固定亏格超椭圆曲线。作者明确指出，该算法与 Pollard rho 的交叉点远高于 NIST P-256、P-521 和 Ed25519 等现有部署曲线，短期内不构成现实威胁，但从理论上改写了经典 ECDLP 的渐近安全上限。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Peregrine: Practical MPC-Friendly Post-Quantum Signatures with Falcon Verification</div>
+<div style="color:#6b7280;font-size:13px;">Radhika Garg, Yashvanth Kondi, Xiao Wang ｜ IACR ePrint 2026/3192（2026-12-03 提交，12-09 上线）｜ <a href="https://eprint.iacr.org/2026/3192" style="color:#2563eb;">eprint.iacr.org/2026/3192</a></div>
+<p style="margin:6px 0 0;">Falcon 是 NIST 后量子标准中签名最小的方案，但密钥生成与签名重度依赖浮点运算，使其在多方计算（MPC）门限钱包和受限设备中极难落地。本文提出 MPC 友好的签名方案 Peregrine，完全以整数与定点算术完成密钥生成和签名，给出精度与安全损失的可证明关系界，且<b>生成的签名与标准 Falcon 验签完全兼容</b>。在主动安全、恶意多数 MPC 协议下，<b>Peregrine 签名仅需 13 轮（此前工作需数千轮），在 4 方 Falcon-1024 场景下比此前方案快 15,281 倍</b>，为后量子多签托管补上了关键工程拼图。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Enriching Standardized Lattice Signatures, Generically</div>
+<div style="color:#6b7280;font-size:13px;">Chad Sharp, Anna P. Y. Woo, Chris Peikert, Paul Grubbs ｜ IACR ePrint 2026/3195（2026-12-03 提交，12-09 上线）｜ <a href="https://eprint.iacr.org/2026/3195" style="color:#2563eb;">eprint.iacr.org/2026/3195</a></div>
+<p style="margin:6px 0 0;">用零知识证明“后处理”未修改的标准签名（如 ML-DSA、Falcon）可直接获得兼容旧体系的环签名与匿名凭证，但此前格签名的 ZK 验证开销过高。作者提出格代数、SHA3 与拒绝采样的新证明技术（Falcon-512 拒绝采样的 R1CS 约束减少超 9 倍），分别构建了紧凑型 Mirage（240 字节、1.1—1.2 秒）与抗量子型 GordieHowe：<b>服务器上 GordieHowe 生成 ML-DSA-44 与 Falcon-512 持有证明仅需 26 毫秒和 17 毫秒（树莓派上 70 和 48 毫秒，证明约 213.6 / 198.5 KiB），并用 Lean 完成了机器验证安全证明</b>；论文还指出此前 ML-DSA 证明中明文公开承诺 <code>w₁</code> 的常见优化会泄漏签名密钥信息。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. CALLA: Confidential Assets from Lattice Lookup Arguments</div>
+<div style="color:#6b7280;font-size:13px;">Dmytro Zakharov, Mykyta Redko, Viktoriia Balatska, Yevhen Hrubiian ｜ IACR ePrint 2026/3211（2026-12-04 提交，12-09 上线）｜ <a href="https://eprint.iacr.org/2026/3211" style="color:#2563eb;">eprint.iacr.org/2026/3211</a></div>
+<p style="margin:6px 0 0;">Liquid、Monero、MWEB 等保密交易依赖 Pedersen 承诺与 Bulletproofs，一旦离散对数被量子攻破便会遭遇无声增发，而现有格基方案体积庞大且不支持 UTXO 多资产隐私。Blockstream 研究团队提出基于 MSIS/MLWE 与二元误差 LWE 的 UTXO 保密资产协议 CALLA：通过小表 sum-check 查找论证、分圆环上的范围/资产平衡算术化以及仅 167 字节的截断 Ajtai 承诺，<b>1 输入 2 输出单资产交易仅 13.9 KB（比 SMILE、MatRiCT+ 等小 1.9—7.3 倍，每增一个输入/输出仅增 0.7 KB）；隐藏资产类型时交易为 16.3 KB、验证仅需 4 毫秒</b>，并对核心命题完成了形式化验证。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Fast Paxos meets Erasure-Codes and Elastic Quorums</div>
+<div style="color:#6b7280;font-size:13px;">Rithwik Kerur, Dahlia Malkhi, Amit Wieder ｜ arXiv 2612.12481（cs.DC，2026-12-08 提交）｜ <a href="https://arxiv.org/abs/2612.12481" style="color:#2563eb;">arxiv.org/abs/2612.12481</a></div>
+<p style="margin:6px 0 0;">双路径共识在无冲突时走 1-RTT 快路径，遇冲突或故障则回退到领导者驱动的经典路径。作者提出首个将纠删码分散（eAID）与弹性法定人数引入双路径崩溃容错共识的协议 Fast-eAID：无需重新编码即可在快慢路径间无缝切换，提议者可按提案独立选择法定人数大小以权衡单节点数据量与等待响应数，同时通过新的“安全采纳准则”保障跨不同法定人数轮次编码片段的一致性。在 <b>11 个接受者、容忍 5 个故障的跨地域仿真集群中，Fast-eAID 保持与 Fast Paxos 相同的提交延迟，通信开销降至 1/3，扩大法定人数至全集群时更可降至 1/5</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. On the (In)Security of Zero-Knowledge Quantized Inference</div>
+<div style="color:#6b7280;font-size:13px;">Jiayi Xu, Chongyang Gao, Xinpeng Yang, Anish Subash, Tong Zhou, Meng Hao, Xiaolin Xu, Chenkai Weng ｜ IACR ePrint 2026/3228（2026-12-06 提交，12-09 上线）｜ <a href="https://eprint.iacr.org/2026/3228" style="color:#2563eb;">eprint.iacr.org/2026/3228</a></div>
+<p style="margin:6px 0 0;">现有 ZKML 系统为大幅降低量化推理证明开销，普遍将逐张量缩放因子和零点等量化参数作为公开输入写入电路元数据。本文构造了针对已部署可验证 AI 服务的攻击流水线，证明这些“公开元数据”会严重暴露模型私有权重特征：<b>仅凭公开量化参数，攻击者即可将图像分类器的迁移对抗样本成功率从 48.5% 提升至 70.2%，将大语言模型的越狱攻击成功率从 11.5% 推高至 44.6%</b>。为此，作者设计了将量化参数作为私有见证承诺的新证明方案（含无偏舍入、尺度无关查找表与一次性模型承诺设置），<b>单次推理证明耗时相比公开参数基线仅增加 18.9%（ResNet-50）和 13.0%（Transformer）</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Briber's Paradise: Bribing Digital Identities With Digital Currencies</div>
+<div style="color:#6b7280;font-size:13px;">Bence Soóki-Tóth, Ábel Nagy, Aljosha Judmayer, István András Seres, Nicholas Stifter, Stephen Newman, Gergely Biczók ｜ IACR ePrint 2026/3213 / arXiv 2612.11956（cs.CR，2026-12-04 提交，12-09 修订）｜ <a href="https://eprint.iacr.org/2026/3213" style="color:#2563eb;">eprint.iacr.org/2026/3213</a></div>
+<p style="margin:6px 0 0;">随着欧盟数字身份钱包（EUDIW）等国家级数字身份基础设施普及，个人属性与行为的密码学可验证凭证正在大规模流通。作者指出，这类可验证证据一旦与智能合约、加密货币支付或 TEE 结合，就会把原本局限于电子投票和链上治理的“去信任贿赂”扩展为系统性社会风险——贿赂方无需信任受贿者，只要链上合约验证其提交的行为凭证即可自动放款。论文建立了通用数字贿赂形式化模型，<b>在现有服务与 EUDIW 生态中实现了 4 个可运行的概念验证攻击</b>，并系统梳理了在不破坏隐私与可用性前提下的密码学（如可否认性）与协议接口级抗贿赂对策。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>后量子基础设施已补齐“zkVM 聚合 + MPC 托管 + 隐私资产 + 匿名凭证”四块核心拼图</b>：Hotwire 面向以太坊 leanVM 聚合后量子签名，Peregrine 解决 Falcon 多签托管，CALLA 解决 UTXO 后量子保密资产，Peikert 团队则打通了未改版 ML-DSA/Falcon 的毫秒级 ZK 凭证，标志着后量子区块链不再只是替换 L1 签名算法，而开始重建整套应用原语。二是 <b>“看似无害的公开辅助信息”屡成 ZK 系统新漏口</b>：无论是 ML-DSA 证明中公开承诺 <code>w₁</code> 泄漏私钥，还是 ZKML 公开量化缩放参数让 LLM 越狱率翻近四倍，都说明性能优化与隐私/安全边界必须联合形式化审计。三是 <b>经典密码学的理论地基也在松动</b>：借助布尔张量网络收缩得到的经典亚指数 ECDLP 算法虽远未危及现网曲线，却提醒业界后量子迁移的长期必要性并非只来自量子计算机。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：arXiv 2612.12784（STAV：LLM 策略推断 + 符号执行 SMT 见证双代理验证 DeFi 智能合约访问控制漏洞）、arXiv 2612.13109（在 Polkadot Substrate 与 Subxt 中集成并实测 ML-DSA、FN-DSA、SLH-DSA 全系列 NIST 后量子签名）；ePrint 2026/3188（ListFold：将可折叠线性码多项式承诺的互相关一致性推至 Johnson 半径，较 BaseFold 证明缩小最高 3.3 倍、验证提速最高 1.7 倍）、ePrint 2026/3219（Vadim Lyubashevsky 等：通过重随机化 ML-DSA 实现后量子匿名凭证安全元件绑定，绕开直接证明 ML-DSA 的高开销）、ePrint 2026/3205（私有 MSM 外包协议 EMSM 的 RAA 码严格有限长界，证明 3 次重复即为最优，码长减 25%、解密 MSM 降最多 33%）。</p>
+</div>
+
+</div>
+</body></html>
