@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 11 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 11 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期五 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：链上基础设施正在同时补齐“透明量化、自动验证与抗量子降本”三块短板——MEV 侧，针对 Solana 236 亿笔交易的首项系统实证揭示了 3 个月 280 万美元的三明治攻击利润及两类验证者特权路径；共识与验证侧，MIT 提出的自检工作负载框架 Holt 借助 AI 代理完成了 etcd 生产级 Raft 线性一致性等 9 个 Go 分布式系统的机器验证；密码学底座侧，抗量子盲签名压至 4.7 KB（PKC 2027）、Brent Waters 等人给出无需混淆的 LWE 无提示多跳聚合签名、MLIR 编译器 pqc-mlir 在 90/90 项基准上全面超越 liboqs，而 PVSS 与矩阵三元组 PCG 则分别将在线通信与算力开销压低两到三个数量级。</p>
+
+<p style="margin:0 0 18px;">本期基于 arXiv 12 月 10 日常规批次与 IACR ePrint 12 月 9—10 日最新修订/录用版。<b>链上治理与系统可靠性迎来实证与自动化工具双突破</b>：Solana 在无公开内存池与确定性出块领导者机制下并非免于 MEV，实证显示验证者特权支撑了可观比例的三明治利润；MIT 团队用“自检工作负载（SCW）+ AI 代理”大幅降低了分布式系统形式化验证门槛，直接验证了 <b>etcd 生产级 Raft 库的线性一致性</b>并推动上游合入补丁。<b>密码学原语则在体积、轮数与跨硬件性能上同步突破</b>：标准格假设下的并发安全盲签名摆脱 ZK 证明瓶颈，<b>体积从 ≥22 KB 降至 4.7 KB、诚实期望仅 1.1 轮</b>；无提示多跳聚合签名首次仅靠 LWE 在标准模型下实现；<code>pqc-mlir</code> 在 RISC-V/x86-64/AArch64 的 <b>90/90 项测试中全线快于 liboqs 0.16.0</b>；常数在线 PVSS 在 256 节点下比 CRYPTO 2026 的 Illusi <b>快 527—543 倍</b>，而 GPU 加速的矩阵三元组 PCG（MatNova）更比同态加密基线<b>提速 17—43 倍、通信减少 1,541—8,808 倍</b>。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Solana 三明治攻击 3 个月利润</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">280 万美元</div>
+<div style="font-size:12px;color:#6b7280;">扫描 236 亿笔交易 · 首次揭示两类验证者特权机制</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">MatNova 矩阵三元组 PCG 通信压缩</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">1,541–8,808 倍</div>
+<div style="font-size:12px;color:#6b7280;">对比 GPU 同态加密 · 同时提速 17–43 倍</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">PKC 2027 格基盲签名体积</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">4.7 KB</div>
+<div style="font-size:12px;color:#6b7280;">较此前 ≥22 KB 缩小约 4.7 倍 · 诚实期望 1.1 轮</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 11 日（星期五）7 时左右。arXiv 各分类最新常规列表为 <b>2026 年 12 月 10 日（星期四）批次</b>，收录 12 月 8—9 日提交的新投稿与修订版。IACR ePrint 12 月 10 日无新批准编号（最新编号仍为 12 月 9 日的 2026/3229），近 1 天（12 月 10 日）有 <b>13 条更新/修订记录</b>，近 3 天（12 月 8—10 日）共 35 条，近 7 天（12 月 4—10 日，含修订）共 100 条更新记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月10日批次）</td><td style="text-align:right;padding:8px 4px;">24</td><td style="text-align:right;padding:8px 4px;">63</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月10日批次）</td><td style="text-align:right;padding:8px 4px;">31</td><td style="text-align:right;padding:8px 4px;">52</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月10日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">17</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月10日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月10日批次）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">11</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月10日新批准 / 当日更新）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月4—10日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-04-28 至 2026-12-09</b>（其中 4 篇 arXiv 与 1 篇 ePrint 首次提交于 12 月 3—9 日，其余 3 篇 ePrint 为 12 月 9—10 日发布的重要修订或顶会录用版）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 4—10 日）日报已推荐或顺带提及的论文，入选 8 篇均为全新条目。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“链上 MEV 与共识形式化验证 → 后量子签名与编译器基础设施 → 累加器、PVSS 与 MPC 底层原语”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana</div>
+<div style="color:#6b7280;font-size:13px;">Xuanming Liu, Yujing Chen, Zhiyuan Wan, Guangyu Peng, Chao Hui, Difan Xie, Xiaohu Yang ｜ arXiv 2612.13805（cs.CR，2026-12-08 提交）｜ <a href="https://arxiv.org/abs/2612.13805" style="color:#2563eb;">arxiv.org/abs/2612.13805</a></div>
+<p style="margin:6px 0 0;">与以太坊不同，Solana 没有公开内存池，验证者对交易排序拥有完全控制权并按确定性领导者日程出块，使得其三明治攻击生态长期处于“更暗的森林”。本文提出首个针对 Solana 的系统化三明治攻击检测方法，能够覆盖多种攻击变体并将恶意夹子与高频套利及巧合交易区分开来。作者扫描了最近三个月的 <b>236 亿笔链上交易</b>，构建出高置信度数据集：<b>观测期内 Solana 三明治攻击总利润达 280 万美元，且首次揭示了攻击者利用验证者特权获取排序优势的两类具体机制</b>，这两类机制贡献了总利润的相当大份额。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Verifying Distributed Systems with Self-Checking Workloads</div>
+<div style="color:#6b7280;font-size:13px;">Upamanyu Sharma, Joseph Tassarotti, M. Frans Kaashoek, Nickolai Zeldovich ｜ arXiv 2612.15270（cs.DC，2026-12-09 提交）｜ <a href="https://arxiv.org/abs/2612.15270" style="color:#2563eb;">arxiv.org/abs/2612.15270</a></div>
+<p style="margin:6px 0 0;">尽管大语言模型已能大幅减轻形式化证明的编写负担，但为复杂分布式系统撰写正确的顶层形式化规约仍是瓶颈。MIT 研究团队提出用“自检工作负载（Self-Checking Workloads, SCW）”替代传统规约——SCW 写法与端到端测试一样直观，驱动客户端操作并直接断言线性一致性等性质，但证明该 SCW 永不失败即可覆盖所有并发交错、崩溃与网络故障。基于该思路构建的 AI 代理自动化验证框架 Holt，<b>成功为 9 个开源生产与研究级 Go 分布式系统生成了机器检查证明（包括 etcd 生产级 Raft 库的线性一致性）</b>，并在验证过程中发现和推动上游合并了多项真实代码修复。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Hint-Free Aggregate Signatures via Proof Composition in the Plain Model</div>
+<div style="color:#6b7280;font-size:13px;">Rahul Dintyala, Shafik Nassar, Brent Waters ｜ IACR ePrint 2026/3197（2026-12-03 提交，12-10 修订）｜ <a href="https://eprint.iacr.org/2026/3197" style="color:#2563eb;">eprint.iacr.org/2026/3197</a></div>
+<p style="margin:6px 0 0;">多跳聚合签名允许将已聚合的签名继续合并成单个简洁签名，适合区块链共识证书与跨层状态聚合，但多数方案验证时需附带“某用户-消息对被聚合了几次”等额外提示。TCC 2026 刚提出可在无提示下验证的“无提示聚合签名”，但仅支持有界集合且依赖不可区分混淆（iO）。本文采用简洁非交互论证（SNARG/BARG）的证明组合范式给出两套标准模型构造：<b>首个方案基于次指数 iO 支持无界集合；第二个方案完全摆脱混淆，仅基于抗量子 LWE 假设即可实现无界集合与多项式跳数的无提示多跳聚合签名</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Concurrently Secure Compact Blind Signatures from Standard Lattice Assumptions</div>
+<div style="color:#6b7280;font-size:13px;">Olivier Blazy, Lola-Baie Mallordy, Weiqiang Wen ｜ IACR ePrint 2026/1690（PKC 2027 录用，2026-12-10 修订）｜ <a href="https://eprint.iacr.org/2026/1690" style="color:#2563eb;">eprint.iacr.org/2026/1690</a></div>
+<p style="margin:6px 0 0;">盲签名是隐私电子现金与匿名凭证的核心原语，但现有两轮后量子格基盲签名必须把零知识证明塞进最终签名以保证盲性，导致签名体积至少 22 KB。作者基于经典格基 Σ 协议重新设计签名流程，使协议末项自然成为消息哈希的短原像（类似 GPV 签名），彻底移除了盲签名中的零知识证明组件。在标准格假设与并发安全下，<b>该方案将后量子盲签名压缩至 4.7 KB（较此前缩小约 4.7 倍），诚实用户期望仅需 1.1 轮</b>；通过要求重试方证明上一轮失败，恶意用户也会被强制在不超过 2.5 轮内终止。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures</div>
+<div style="color:#6b7280;font-size:13px;">Hsuan-Yun Hung, Jenq-Kuen Lee, Jia-Hui Su ｜ arXiv 2612.14665（cs.PL / cs.CR，2026-12-09 提交）｜ <a href="https://arxiv.org/abs/2612.14665" style="color:#2563eb;">arxiv.org/abs/2612.14665</a></div>
+<p style="margin:6px 0 0;">NIST 标准化的后量子密码（ML-KEM、ML-DSA）长期依赖各平台手写汇编以换取性能，跨架构维护成本极高。作者构建了基于 MLIR 的领域专用编译器 <code>pqc-mlir</code>，用四层方言保留模格采样、多项式算术与 SHA-3 语义，从单一算法描述统一面向 RISC-V（RVV）、x86-64（AVX2/AVX-512）与 AArch64（NEON）生成向量化与跨内核优化代码。在 5 套硬件平台的 <b>90 项基准测试中，<code>pqc-mlir</code> 全部快于 liboqs 0.16.0（中位耗时为基线的 0.25—0.97 倍），较 LLVM 自动向量化几何平均提速 2.0—4.9 倍</b>，并与 liboqs 通过了全部 6 组参数的差分一致性测试。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Private Delegation of (Non-)Membership Proof Updates in Cryptographic Accumulators</div>
+<div style="color:#6b7280;font-size:13px;">Bence Soóki-Tóth, Botond Glasz, Alireza Kavousi, István András Seres ｜ IACR ePrint 2026/832（2026-04-28 提交，12-10 修订）｜ <a href="https://eprint.iacr.org/2026/832" style="color:#2563eb;">eprint.iacr.org/2026/832</a></div>
+<p style="margin:6px 0 0;">密码学累加器广泛用于无状态区块链与匿名凭证撤销，但集合持续演化时，轻量或间歇在线客户端自行更新成员/非成员见证的算力与通信开销高昂，直接外包又会向服务器暴露用户所持元素。本文提出可公开验证的累加器见证更新隐私外包协议，同时覆盖 RSA 与双线性累加器（含无陷门与可信管理者变体），使客户端无需暴露元素即可本地校验外包更新结果。在约 128 位安全级别的 Rust 实现中，<b>双线性与 RSA 成员见证外包更新的客户端在线计算分别仅需 9.38 毫秒和 120.48 毫秒</b>（RSA 客户端群运算为常数次，与累计更新次数无关）。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Constant-Online PVSS from Threshold Encryption: A Generic Framework</div>
+<div style="color:#6b7280;font-size:13px;">Liang Zhang, Dongliang Cai, Haibin Kan, Jiheng Zhang, Moti Yung ｜ IACR ePrint 2026/1009（2026-05-20 提交，12-09 修订）｜ <a href="https://eprint.iacr.org/2026/1009" style="color:#2563eb;">eprint.iacr.org/2026/1009</a></div>
+<p style="margin:6px 0 0;">公开可验证秘密共享（PVSS）是链上随机信标、分布式密钥生成与加密内存池的核心组件，但传统方案在线阶段需为 n 个股东分别生成并公开验证密文与证明，开销至少 O(n)。本文提出从门限加密（TE）构造 PVSS 的通用框架，将门限密钥生成与股东相关预处理移至可复用设置阶段，使在线分发仅需输出单个 TE 密文与证明，实现常数级在线体积、分发与验证开销，并给出无配对门限 ElGamal 与基于 powers-of-tau 的静默设置两套实例化（均支持纪元成员变更）。在 <b>n=256 节点下，无配对方案分发与验证比 CRYPTO 2026 的 Illusi 快 527 倍和 543 倍，比 DHPVSS 快 184 倍和 70 倍</b>，静默设置方案亦提速 5—55 倍。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. MatNova: Asymptotically Efficient Matrix Triple PCGs with GPU Acceleration</div>
+<div style="color:#6b7280;font-size:13px;">Neha Jawalkar, Nishanth Chandran, Divya Gupta, Arkaprava Basu ｜ arXiv 2612.14478（cs.CR，2026-12-09 提交）｜ <a href="https://arxiv.org/abs/2612.14478" style="color:#2563eb;">arxiv.org/abs/2612.14478</a></div>
+<p style="margin:6px 0 0;">面向隐私机器学习与安全数据分析的两方/多方计算（2PC/MPC）重度依赖矩阵三元组相关性随机源，但现有伪随机相关性生成器（PCG）在复杂矩阵相关性上仍开销高昂。作者提出全新矩阵三元组 PCG 构造（可扩展至卷积三元组与认证矩阵三元组），将种子缩小至少 k 倍、计算减少 r log k 倍，并给出首个面向矩阵三元组的 CPU/GPU 实现 MatNova。在 <b>2,048 个 512×512 矩阵三元组上，新构造比 EUROCRYPT 2025 最优 PCG 种子缩小 3,000 倍、域运算少 360 倍；相比基于 GPU 同态加密的最优系统，MatNova 提速 17—43 倍并将通信量压缩 1,541—8,808 倍</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>高吞吐链的“隐蔽 MEV”与分布式系统“生产级验证”同时进入工程深水区</b>：Solana 236 亿笔交易实证表明取消公开内存池只是把 MEV 从链上撮合转移到了验证者特权层；而 MIT 的 Holt 证明“测试式规约 + AI 证明代理”已能直接啃下 etcd Raft 这类生产级共识代码。二是 <b>后量子与隐私密码学正在告别“靠堆 ZK 和手写汇编硬扛”的阶段</b>：PKC 2027 格基盲签名绕开 ZK 证明把体积砍到 4.7 KB，LWE 无提示聚合签名摆脱了 iO，<code>pqc-mlir</code> 则把 ML-KEM/ML-DSA 的跨架构性能优化搬进了编译器层。三是 <b>“预处理/外包 + 常数在线开销”成为链上密码学扩容的共同范式</b>：无论是常数在线的门限加密 PVSS、9.38 毫秒客户端的隐私累加器更新，还是 GPU 加速的矩阵三元组 PCG，都在把重计算前移或安全卸载，以换取链上与在线阶段的轻量验证。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：arXiv 2612.14014（BitExact LLM：跨 H100 与 x86_64 CPU 零比特偏差的确定性 BF16 推理引擎，附 2.5–3.7 KB Ed25519+Merkle 加密执行回执与 O(log L) 交互式争议二分）、arXiv 2612.15055（系统剖析可验证 Transformer 推理中激活查找表在地址认证、回退与张量填充下的真实加速边界）；ePrint 2026/873（ACM ASIACCS 2027：带可否认预签名的适配器签名，放松原子互换与支付通道的公平签名交换安全前提）、ePrint 2026/3138（David Jao 等：加速同源密码 EndRing 爪搜索攻击，48–57 位素数实测提速 107 倍，推演至 SQIsign 3.0 NIST-I 降低列表构建开销 3.6–5.7 比特）、ePrint 2026/1472（Vordr：面向机密虚拟机 CVM 的可验证、匿名运行时远程证明，消除云上 CVM 拥有者信任假设，吞吐达 4,765 次/秒）。</p>
+</div>
+
+</div>
+</body></html>
