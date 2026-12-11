@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 12 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 12 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期六 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：零知识证明与密码学底座正在同时刷新“理论极限”与“工程边界”——ZK 理论侧，宾夕法尼亚大学研究者在无随机预言机、非对称通用双线性群模型下构造出仅含 2 个群元素的公开可验证 zk-SNARK，正式证紧 Groth16 悬而未决十年的下界；ZK 工程与验证侧，格基代数折叠 ProtogaLattice 摆脱 sumcheck 把每轮随机预言机调用压至 39 次、每见证分摊体积低于 45 KiB，PLINK 用细化类型静态认证 PLONK 约束等价性；共识与状态同步侧，Orcaella 给出混合容错 1-RTT 提交的紧界并支持客户端自选 2-RTT 高容错路径（54% 抗作恶），纯哈希增量集合承诺 QuHash 以最坏常数次哈希支持节点同步；后量子与签名侧，以太坊 KZG 仪式被测算在弱化 ECDLP 下面临最高 7.5 比特的 Cheon 攻击加速，PKC 2027 给出首个无随机预言机的多签名者局部可验证聚合签名，NIST 第三轮唯一编码签名候选 SDitH 的直和联合签名则把 128 对批量体积压缩 77.7%。</p>
+
+<p style="margin:0 0 18px;">本期基于 arXiv 12 月 11 日常规批次与 IACR ePrint 12 月 11 日新批准及修订批次。<b>零知识证明在理论下界、后量子折叠与形式化编译三条战线齐头并进</b>：Groth（EUROCRYPT 2016）遗留的“两个群元素能否构造无随机预言机 zk-SNARK”难题终获肯定解答，通过新 NP 完全语言“子空间分解”实现 <b>1 个 G₁ + 1 个 G₂ 元素的极简证明</b>；面向后量子递归的 <code>ProtogaLattice</code> 跳出 sumcheck 范式，将单轮循环压缩至 <b>39 次随机预言机调用、低于 45 KiB 分摊证明</b>；<code>PLINK</code> 则把细化类型引入 PLONK DSL，在编译期直接证明源码与多项式约束系统的等价性。<b>共识层与后量子迁移则在“延迟-容错弹性”与“过渡期止损”上给出量化答案</b>：<code>Orcaella</code> 让客户端在 1-RTT 极速确认与 2-RTT 抗 54% 作恶之间按需选择；<code>QuHash</code> 用认证队列实现抗量子最坏常数时间集合更新；而在后量子全面落地前，针对弱化 ECDLP 的系统分析指出<b>以太坊 KZG 仪式公开辅助输入会令目标群 Cheon 攻击指数缩减最多 7.5 比特</b>，同时 NIST 编码签名候选 <code>SDitH</code> 借助批量联合签名把钱包归集体积缩小 <b>77.7%</b>。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">无 RO 公开可验证 zk-SNARK</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">2 个群元素</div>
+<div style="font-size:12px;color:#6b7280;">1 个 G₁ + 1 个 G₂ · 证紧 Groth16 十年下界</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">SDitH 128 对联合签名压缩</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">缩小 77.7%</div>
+<div style="font-size:12px;color:#6b7280;">签名提速 5.5× · 验签提速 5.4×（NIST R3 编码候选）</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Orcaella 2-RTT 抗作恶容错</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">54% 节点</div>
+<div style="font-size:12px;color:#6b7280;">n=99 时兼顾 1-RTT 16% 与 2-RTT 54% 安全</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 12 日（星期六）7 时左右。arXiv 周末不发布新批次，各分类最新常规列表为 <b>2026 年 12 月 11 日（星期五）批次</b>，收录 12 月 10 日提交的新投稿与修订版。IACR ePrint 于 12 月 11 日集中批准 <b>27 篇新论文（2026/3230—2026/3256）</b>，同时当日共有 <b>9 条更新/修订记录</b>（其中 2026/3245 为当日新批准并修订，其余 8 篇为往期修订，当日合计涉及 35 篇）；近 7 天（12 月 5—11 日，含修订）共 100 条更新记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月11日批次）</td><td style="text-align:right;padding:8px 4px;">40</td><td style="text-align:right;padding:8px 4px;">73</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月11日批次）</td><td style="text-align:right;padding:8px 4px;">37</td><td style="text-align:right;padding:8px 4px;">59</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月11日批次）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">16</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月11日批次）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">15</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月11日批次）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">21</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月11日新批准 / 当日合计去重）</td><td style="text-align:right;padding:8px 4px;">27</td><td style="text-align:right;padding:8px 4px;">35</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月5—11日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间有交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-06-25 至 2026-12-10</b>（其中 6 篇首次提交于 12 月 6—10 日并于 12 月 11 日发布/批准，其余 2 篇为 12 月 10—11 日发布的重要修订版）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 5—11 日）日报已推荐或顺带提及的论文（含 12 月 11 日新批准但已在前一日通过 arXiv 2612.14478 推荐的 MatNova / ePrint 2026/3233），入选 8 篇均为全新条目。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“零知识证明下界、后量子折叠与形式化编译 → 共识容错与抗量子状态同步 → 后量子过渡安全与聚合/联合签名”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Groth’s Lower Bound Is Tight: Two-Group-Element zk-SNARKs for NP Without Random Oracles</div>
+<div style="color:#6b7280;font-size:13px;">Alireza Shirzad ｜ IACR ePrint 2026/3250（2026-12-07 提交，12-11 批准）｜ <a href="https://eprint.iacr.org/2026/3250" style="color:#2563eb;">eprint.iacr.org/2026/3250</a></div>
+<p style="margin:6px 0 0;">Groth（EUROCRYPT 2016）证明在通用群模型下配对型 SNARK 无法仅用单个群元素，并留下公开问题：下界能否推至两个群元素以证明其三元素构造（Groth16）的最优性？此后虽有依赖随机预言机或指定验证者的更短证明，但通用群模型下的标准问题十年未解。本文给出否定下界扩充的正面构造：<b>在非对称通用双线性群模型且无随机预言机下，实现了证明仅含 1 个 G₁ 元素与 1 个 G₂ 元素的公开可验证 NP zk-SNARK</b>，其核心是引入新语言“子空间分解”（将给定多项式分解为落入两个线性子空间的因子）并通过精确三覆盖归约证明其 NP 完全性。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. ProtogaLattice: Lattice-based Algebraic Folding</div>
+<div style="color:#6b7280;font-size:13px;">David Balbás, Anca Nitulescu, Maxime Plançon ｜ IACR ePrint 2026/1317（2026-06-25 提交，12-11 修订）｜ <a href="https://eprint.iacr.org/2026/1317" style="color:#2563eb;">eprint.iacr.org/2026/1317</a></div>
+<p style="margin:6px 0 0;">格基折叠方案（如 LatticeFold+、Neo、Cyclo）普遍重度依赖 sumcheck 协议，虽证明较快，但大量随机预言机调用使验证者电路膨胀，显著拉高递归证明开销。本文提出面向一般高次多项式关系的格基代数折叠方案 <code>ProtogaLattice</code>，跳出 sumcheck 范式，将代数主干与范围证明解耦为独立知识归约，通过“松弛折叠主干 + 见证自举主干”压低累加器范数以支持无界深度折叠，并合并 Neo 三元 sumcheck 与 Cyclo 扩展承诺做单周期批量范围证明。最终方案实现高效多实例折叠，<b>每见证分摊证明体积低于 45 KiB，完整单周期仅需 39 次随机预言机调用（折叠度 k=3 时分摊至每新见证仅 13 次）</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. PLINK: Verified Constraint Generation for the PLONK zkSNARK</div>
+<div style="color:#6b7280;font-size:13px;">Pablo Castellanos-García, Ignacio Cascudo, Dario Fiore, Niki Vazou ｜ arXiv 2612.16964（cs.PL / cs.CR，2026-12-10 提交）｜ <a href="https://arxiv.org/abs/2612.16964" style="color:#2563eb;">arxiv.org/abs/2612.16964</a></div>
+<p style="margin:6px 0 0;">将业务逻辑编码为 zkSNARK 多项式约束系统极易引入欠约束或语义偏差漏洞，即便使用高级 DSL，仍可能因程序写错或编译器生成错误约束而遭恶意利用。作者设计了面向 PLONK 的强类型形式化验证语言 <code>PLINK</code>，借助<b>细化类型（refinement types）在静态编译阶段同时完成两件事：形式化验证高层程序规范，并机器认证用户程序与所生成 PLONK 约束系统的语义等价性</b>。作者在 PLINK 中实现了 Poseidon2 与 SHA-256 哈希函数并形式化验证了其关键组件，证明该语言足以胜任真实密码学电路的可靠开发。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Orcaella: Hybrid Fault Tolerance with Client-Selectable Finality Latency</div>
+<div style="color:#6b7280;font-size:13px;">Lefteris Kokoris-Kogias, Alberto Sonnino ｜ arXiv 2607.04789（cs.DC / cs.CR，2026-07-06 提交，12-10 更新 v3）｜ <a href="https://arxiv.org/abs/2607.04789" style="color:#2563eb;">arxiv.org/abs/2607.04789</a></div>
+<p style="margin:6px 0 0;">传统部分同步 SMR（如 PBFT）在 n≥3f+1 下需 3 步消息延迟，而 Minimmit 等 2 步极速协议在将静默节点一概视为拜占庭节点时需 n≥5f+1。本文在拜占庭与崩溃混合故障模型下，<b>首次给出 2 消息延迟（1-RTT）提交的紧容错界 n≥5f+3c+1</b>，并进一步构造出支持客户端自选延迟的双路径协议 <code>Orcaella</code>：同一协议下 4 消息延迟（2-RTT）路径可额外容忍 f_abc &lt; n−3f−2c 个“在线但作恶”节点，且在超出双花阈值时可进入同步恢复以保住韧性路径安全。以 <b>n=99、f=16、c=6 为例，系统同时支持 22% 故障下的活性、16% 双花下的 1-RTT 安全，以及高达 54% 双花下的 2-RTT 安全</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. QuHash: A Hash-Based Incremental Set Commitment</div>
+<div style="color:#6b7280;font-size:13px;">Ori Newman, Michael Sutton, Freshair ｜ arXiv 2612.16808（cs.CR，2026-12-10 提交）｜ <a href="https://arxiv.org/abs/2612.16808" style="color:#2563eb;">arxiv.org/abs/2612.16808</a></div>
+<p style="margin:6px 0 0;">加密货币全节点同步与 UTXO/状态集维护需要高效、抗量子的动态集合承诺，但传统基于配对或 RSA 的累加器不抗量子，而基于树的哈希方案通常具有对数级更新深度。本文提出仅依赖抗量子抗碰撞哈希函数的增量集合承诺 <code>QuHash</code>，将插入与删除记录在认证队列中：每次删除丢弃队首失效项并将存活项轮转至队尾，最多仅需检查 6 个条目。作者证明即便在反复删除与重新插入的对抗模式下，<b>大小为 n 的当前集合在队列中最多仅占 2n 个条目，每次更新在最坏情况下也只需常数次哈希计算</b>，为抗量子加密货币节点同步提供了极简底座。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Blockchain Security before Full Post-Quantum Migration under Weakened ECDLP Assumptions</div>
+<div style="color:#6b7280;font-size:13px;">Süleyman Kardas, Mehmet Sabir Kiraz ｜ IACR ePrint 2026/3230（2026-12-06 提交，12-11 批准）｜ <a href="https://eprint.iacr.org/2026/3230" style="color:#2563eb;">eprint.iacr.org/2026/3230</a></div>
+<p style="margin:6px 0 0;">受近期经典 ECDLP 攻击进展讨论的推动，本文系统分析了区块链在完成全面后量子迁移前、处于“资源受限私钥恢复”威胁下的暴露窗口与止损设计。针对交易/合约授权与共识认证，作者分别量化了预承诺密钥时间表（将每次私钥泄露限制为单次未授权操作）和按槽位索引的 Merkle 独立 ECDSA 密钥承诺（迫使伪造历史凭证付出逐项恢复代价）的防御边界。在配对密码组件方面，作者评估了 KZG 绑定性与 Groth16 可靠性在受限离散对数恢复下的退化，<b>测算出以太坊 KZG 仪式的公开辅助输入会使配对目标群中 Cheon 攻击的主导指数较通用平方根代价降低最多 7.5 比特</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Pairing-Based Locally Verifiable Aggregate Signatures without Random Oracles</div>
+<div style="color:#6b7280;font-size:13px;">Hao Huang, Zhedong Wang, Dawu Gu ｜ IACR ePrint 2026/3255（PKC 2027 录用，2026-12-08 提交，12-11 批准）｜ <a href="https://eprint.iacr.org/2026/3255" style="color:#2563eb;">eprint.iacr.org/2026/3255</a></div>
+<p style="margin:6px 0 0;">局部可验证聚合签名（LVAS）允许轻客户端在无需获取全部 N 条消息的前提下，以与 N 无关的开销校验单条消息是否包含于聚合签名中，但此前不借助 SNARK/BARG 等重型工具的方案一直难以同时做到多签名者、无随机预言机与自适应安全。本文给出<b>首个标准模型（无随机预言机、无多线性映射）下基于双线性配对的多签名者 LVAS 方案</b>：支持任意顺序聚合、聚合签名与局部验证提示均为常数个群元素，并可扩展至自适应安全与同步聚合签名。此外，作者用简洁的分布式密钥生成（DKG）协议替代了可信密钥生成，使单签名者 LVAS 可转换为常数验证密钥的多签名者版本。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Amortizing SDitH Proofs: Direct Sums and Joint Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Alessandro Budroni, Maja Lie, Benjamin Marsh ｜ IACR ePrint 2026/3247（2026-12-07 提交，12-11 批准）｜ <a href="https://eprint.iacr.org/2026/3247" style="color:#2563eb;">eprint.iacr.org/2026/3247</a></div>
+<p style="margin:6px 0 0;">基于 MPC-in-the-Head 与正则综合征译码（RSD）问题的 SDitH 是 NIST 附加数字签名标准化第三轮中<b>唯一硕果仅存的编码密码签名候选</b>，但其单签名体积在批量场景下仍偏大。本文提出直和联合签名构造，允许持有多个独立 SDitH 私钥的单一签名者把多组“密钥-消息对”的 RSD 关系拼接并在单次证明中合并验证，既不提高最大约束次数，又将固定证明开销摊薄至整批。按官方参数实测，<b>在 128 对密钥-消息批量下，联合签名体积最高缩小 77.7%，签名与验签分别提速最高 5.5 倍和 5.4 倍</b>，可直接用于加密钱包 UTXO 归集与批量证书签发。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>ZK 证明系统从“十年理论下界”到“后量子递归工程”同步突破</b>：Groth16 的 3 群元素壁垒在无随机预言机标准模型下被 2 群元素打破，而面向抗量子递归的 ProtogaLattice 与面向电路安全的 PLINK 则分别在减少哈希调用和消除编译器约束漏洞上补齐工程短板。二是 <b>共识与状态同步层正从“单一固定假设”转向“按需弹性与极简原语”</b>：Orcaella 允许同一条链上的客户端按交易价值自选 1-RTT 极速或 2-RTT 54% 抗作恶最终性，QuHash 则用纯哈希认证队列把动态集合承诺压到最坏常数更新开销。三是 <b>后量子迁移的视野正在覆盖“过渡期风险核算”与“格密码之外的备选路线”</b>：一方面开始定量核算弱化 ECDLP 下以太坊 KZG 仪式等现网组件的剩余安全余量，另一方面 NIST 第三轮唯一编码签名候选 SDitH 通过批量联合签名大幅缩减钱包归集体积，为抗量子多路线冗余提供了更现实的工程抓手。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/3256（OpenAC+：透明匿名凭证新增通用谓词、发证方隐藏与撤销检查，iPhone 17 Pro 在 256 个发证方与 104.6 万撤销条目下中位 Show 耗时 1.923 秒）、ePrint 2026/3236（RB-EQ-LRS：常数在线开销的可链接环签名，BN254 上 8—1,024 成员签名恒为 320 字节、中位签名 1.43–1.46 ms）、ePrint 2026/3251（首个完整 64 步 RIPEMD-128 实用半自由起始碰撞，约 2.7 小时生成碰撞对）、ePrint 2026/3244（借助 LLM 在 EasyCrypt 中形式化后量子混合 KEM 的 XOR-then-MAC 组合器，警示“已通过机器验证但定义空洞”的陷阱）；arXiv 2612.16637（将拜占庭将军问题转化为有限视野贝叶斯博弈，通过 Nash-Pareto 均衡系统发现消息数更少的拜占庭协议）。</p>
+</div>
+
+</div>
+</body></html>
