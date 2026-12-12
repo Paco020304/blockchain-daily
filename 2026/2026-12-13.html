@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 13 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 13 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期日 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：零知识证明与后量子密码正在同时经受“算力压榨、密码分析与端侧落地”的三重检验——ZK 侧，FastBool 借助无权重整数提升把 2³⁰ 规模布尔性证明压到单核 80 毫秒（提速 7.8 倍、峰值内存降 4.4 倍）并用 Lean 机器认证安全性，而 EUROCRYPT 2025 提出的 ZK 友好哈希 Polocolo 遭到代数 CICO 攻击、复杂度直降 9.53–26.67 位且 4 组紧凑参数全部跌破 128 位安全；后量子签名与托管侧，Quorus 2.0 让标准 ML-DSA 门限签名摆脱额外假设并将在线轮数压到 4 轮、跨洲际部署 1 秒内完成，4D SQIsign 验签减负 38–40% 且激进版把签名压到 128 字节（含公钥 212 字节）；硬件与侧信道侧，Falcon-512 内存从 31 kB 压到 11 kB 可跑进智能卡，ESP32-C3 上绕开驱动开销让 SLH-DSA 验签提速最高 7.8 倍（FIPS 205 紧证明也追回最多 18 位经典安全），而针对标准 ML-KEM 的 Hertzbleed 频率侧信道攻破了压缩密文壁垒。</p>
+
+<p style="margin:0 0 18px;">本期为周末刊，arXiv 周六、周日无新批次，核心进展来自 <b>IACR ePrint 12 月 12 日新批准的 22 篇论文与 10 篇当日修订</b>。<b>零知识证明呈现“工程加速”与“原语排雷”并进</b>：<code>FastBool</code> 发现去掉 sumcheck 相等性权重后前 9 轮可在打包比特上直接算汉明距离，在 Apple M4 Max 单核上 <b>80 毫秒证明 2³⁰ 个比特（快 7.8 倍）</b>；另一边，专为查表论证设计的 ZK 友好哈希 <code>Polocolo</code> 在 CICO 攻击下 <b>4 组紧凑参数全部失守 128 位安全</b>，并在 BLS12-381 标量域上给出 3 轮海绵碰撞实测。<b>后量子签名正在全面补齐多签托管、带宽体积与硬件钱包短板</b>：<code>Quorus 2.0</code> 证明 ML-DSA 拒绝转录本可无噪统计模拟，实现任意方数、<b>4 轮在线、跨洲 1 秒内出签</b>的纯模 q 门限签名；4 维 <code>SQIsign</code> 利用 4 阶自同构把 Level-I 签名压至 <b>128 字节</b>；<code>Falcon-512</code> 内存降至 <b>11 kB</b>，<code>SLH-DSA</code> 则同时迎来嵌入式验签 <b>7.8 倍提速</b>与 <b>+18 位无猜想经典安全界</b>；但 <code>ML-KEM</code> 也被构造成“NTT 域稀疏 + 系数域可压缩”的密文，首次在标准压缩参数下触发 Hertzbleed 私钥恢复。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">FastBool 2³⁰ 规模布尔性证明</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">80 ms（7.8×）</div>
+<div style="font-size:12px;color:#6b7280;">M4 Max 单核 SME2 · 峰值内存降 4.4× · Lean 认证</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Polocolo ZK 哈希 CICO 攻击</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">降 9.5–26.7 位</div>
+<div style="font-size:12px;color:#6b7280;">4 组紧凑参数全破 128 位 · BLS12-381 实测碰撞</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">4D SQIsign Level-I 签名体积</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">128 字节</div>
+<div style="font-size:12px;color:#6b7280;">含公钥共 212 B · 验签减负 38–40% · 签名周期减半</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 13 日（星期日）7 时左右。<b>arXiv 周末无新批次</b>，各分类 <code>/new</code> 列表仍停留在 <b>2026 年 12 月 11 日（星期五）批次</b>（上期已处理，下一批预计北京时间 12 月 15 日发布）。IACR ePrint 于 12 月 12 日新批准 <b>22 篇论文（2026/3257—2026/3278）</b>，当日另有 <b>10 条修订记录</b>（其中 2026/3265 为当日新批准并修订，当日合计去重 31 篇）；近 7 天（12 月 6—12 日，含修订）共 120 条更新记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月11日批次，上期已处理）</td><td style="text-align:right;padding:8px 4px;">40</td><td style="text-align:right;padding:8px 4px;">73</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月11日批次，上期已处理）</td><td style="text-align:right;padding:8px 4px;">37</td><td style="text-align:right;padding:8px 4px;">59</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月11日批次，上期已处理）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">16</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月11日批次，上期已处理）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">15</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月11日批次，上期已处理）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">21</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv 周六、周日新批次</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">0</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月12日新批准 / 当日合计去重）</td><td style="text-align:right;padding:8px 4px;">22</td><td style="text-align:right;padding:8px 4px;">31</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（12月6—12日，含修订）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">120</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-04-01 至 2026-12-09</b>（其中 4 篇首次提交于 12 月 8—9 日并于 12 月 12 日新批准，其余 4 篇为 12 月 12 日发布的重要修订版）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期不重复展开最近 7 天（12 月 6—12 日）日报已推荐或顺带提及的论文（12 月 12 日修订的 Hotwire / ePrint 2026/3226 与 RB-EQ-LRS / ePrint 2026/3236 分别已在 12 月 10 日、12 月 12 日日报覆盖，本期不再展开），入选 8 篇均为全新条目。由于没有可靠的引用或下载热度数据，本期不按热度排序，而按“零知识证明加速与哈希密码分析 → 后量子门限/紧凑签名 → 端侧实现、安全紧界与频率侧信道”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. FastBool: Efficient Booleanity Checking via Structured Modular Projections</div>
+<div style="color:#6b7280;font-size:13px;">Quang Dao ｜ IACR ePrint 2026/3264（2026-12-08 提交，12-12 批准）｜ <a href="https://eprint.iacr.org/2026/3264" style="color:#2563eb;">eprint.iacr.org/2026/3264</a></div>
+<p style="margin:6px 0 0;">简洁论证系统（如基于 sumcheck 的 zkVM）常需证明素域上的承诺向量全为比特，标准做法是带随机相等性权重 eq(r, a) 的零检查，但权重逐项不同导致打包比特模式双指数爆炸，证明者仅跑 5 轮就不得不切回高开销的域运算。<code>FastBool</code> 借助 CRYPTO 2022 的整数提升思路去掉相等性权重，改为证明无权重恒等式 ∑ s(a)(s(a)−1) = 0 并辅以结构化模投影排除模特征回绕，使早期 sumcheck 仅依赖切片间的汉明距离，<b>可在打包比特上连续运行 9 轮</b>。在 Apple M4 Max 单核（Arm SME2、64 位素域）上，<b>FastBool 证明 2³⁰ 个比特仅需 80 ms（比优化基线 630 ms 快 7.8 倍）</b>，AMD EPYC AVX-512 快 1.7 倍，最大域表缩小 16 倍（32 MiB 对 512 MiB），峰值内存从 823 MiB 降至 187 MiB（验证从 20 μs 增至 650 μs），作者并在 <b>Lean 中形式化验证</b>了 64/128 位素域下高范数向量的接受概率至多 2⁻¹³⁶。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Algebraic Cryptanalysis of ZK-Friendly Hash Function Polocolo</div>
+<div style="color:#6b7280;font-size:13px;">Bo Xu, Xingwei Ren, Yongqiang Li, Ya Han, Mingsheng Wang ｜ IACR ePrint 2026/3278（2026-12-09 提交，12-12 批准）｜ <a href="https://eprint.iacr.org/2026/3278" style="color:#2563eb;">eprint.iacr.org/2026/3278</a></div>
+<p style="margin:6px 0 0;"><code>Polocolo</code> 是 EUROCRYPT 2025 提出、面向查表论证（lookup arguments）ZK 系统的算术化友好哈希，其 S 盒基于幂剩余构造、代数次数很高。本文挖掘了 Polocolo S 盒的代数结构并给出约束输入输出（CICO）攻击：对状态宽度 3 改进了设计者的正向构造，对宽度 4—8 给出全新的反向构造。结果显示，<b>标准参数集的 CICO 攻击复杂度比设计者声称低 9.53 至 26.67 比特，全部 4 组紧凑参数集的实际攻击复杂度均跌破其宣称的 128 位安全级别</b>；作者还在 BLS12-381 的 255 位标量域上实现了攻击，求出 6 种宽度的 2 轮 CICO 解、全零初态 3 轮（共 6 轮）海绵碰撞与 4 轮半自由起始容量碰撞，警示 ZK 生态在采用新型算术化哈希时需留足轮数余量。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Quorus 2.0: Practical and Scalable Threshold Signature Scheme for NIST-Standardized ML-DSA</div>
+<div style="color:#6b7280;font-size:13px;">Alexander Bienstock, Leo de Castro, Antigoni Polychroniadou, Akash Shah, Akira Takahashi ｜ IACR ePrint 2026/3044（2026-11-25 提交，12-12 修订）｜ <a href="https://eprint.iacr.org/2026/3044" style="color:#2563eb;">eprint.iacr.org/2026/3044</a></div>
+<p style="margin:6px 0 0;">面向机构托管与验证者多签的后量子 ML-DSA（FIPS 204）门限签名长期受限于方数上限、重型门限 FHE 或十余轮在线交互，且为避免在 MPC 内算哈希而公开拒绝转录本时，往往不得不额外加噪或引入非标准假设。本文首先<b>证明 ML-DSA 被拒绝的签名转录本无需加噪、无需额外假设即可统计模拟</b>，输出签名严格服从标准分布；进而构造了仅使用 ML-DSA 原生模 q 算术的 <code>Quorus 2.0</code>。该协议首次同时实现：支持任意方数 n 且容忍 t &lt; n/2 恶意腐蚀、<b>仅 4 轮在线签名（对比 USENIX Security ’26 的 Quorus 需 16 轮）且在线通信量减少 3.3 倍</b>、预处理轮数压至不足 20 轮（原为 81–108 轮），在跨洲际数十方广域网实测中<b>在线出签耗时低于 1 秒</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Improving the Efficiency of 4-Dimensional SQIsign</div>
+<div style="color:#6b7280;font-size:13px;">Dustin Ray, Paulo L. Barreto ｜ IACR ePrint 2026/2906（2026-11-16 提交，12-12 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/2906" style="color:#2563eb;">eprint.iacr.org/2026/2906</a></div>
+<p style="margin:6px 0 0;">同源签名 <code>SQIsignHD</code> 通过验证 4 维同源省去了 2 维 SQIsign 中的辅助曲线，换来极短签名，但验签代价一度高出 6.7 倍。本文发现在 theta 坐标下，验证者的 4 维同源链对任意输入都保持一个固定的 4 阶自同构，因此验证者只需维护 2 个核点而非 4 个，<b>直接削减 38%–40% 验签开销</b>；结合并发发现的另一自同构后仅需计算两条半链之一，同时签名周期减半。在第三轮 SQIsign 素数参数下，Level-I 签名从规范的 200 字节缩至 <b>139 字节</b>、验签降至 2 维方案的 <b>2.3 倍</b>；激进变体以规范核标签替代次数并省略像检查（保持特殊可靠性），<b>将 Level-I 签名进一步压到 128 字节（含公钥共 212 字节）</b>，成为目前在 Wesolowski 攻击后仍成立参数下的最小后量子签名组合，对区块链带宽受限场景极具吸引力。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. A RAM-Efficient Implementation of Falcon</div>
+<div style="color:#6b7280;font-size:13px;">Thomas Pornin ｜ IACR ePrint 2026/1915（2026-09-07 提交，12-12 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/1915" style="color:#2563eb;">eprint.iacr.org/2026/1915</a></div>
+<p style="margin:6px 0 0;"><code>Falcon</code> 凭借较短签名与极快验签被视为区块链后量子迁移的热门候选，但其签名端复杂的浮点运算与约 31 kB 的内存占用一直阻碍其进入硬件钱包安全芯片与智能卡。Falcon 核心设计者 Thomas Pornin 给出全新低内存实现：通过改进 FFT 变体、将部分浮点运算替换为模整数计算、在快速傅里叶采样中延迟输入加法并重构签名拼装流程，<b>移除了超过一半的浮点运算，把 Falcon-512 的 RAM 占用从约 31 kB 压缩至约 11 kB</b>。同时在 Arm Cortex-M4 上签名不降反升，<b>平均签名周期降至 1,345 万周期</b>，使 Falcon 首次具备在小型嵌入式安全元件与硬件钱包中落地的工程条件。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Where the Cycles Go: SLH-DSA Verification on the ESP32-C3 and the Cost of the Hash Driver</div>
+<div style="color:#6b7280;font-size:13px;">Valerii Matkivskyi ｜ IACR ePrint 2026/3265（2026-12-08 提交，12-12 批准并修订）｜ <a href="https://eprint.iacr.org/2026/3265" style="color:#2563eb;">eprint.iacr.org/2026/3265</a></div>
+<p style="margin:6px 0 0;">基于 SHA-256 的无状态哈希签名 <code>SLH-DSA</code>（FIPS 205）常被寄望于借助微控制器硬件哈希引擎加速验签，但此前 ESP32-C6 实测仅获 1.16 倍提速。作者在 RISC-V 架构的 ESP32-C3（160 MHz）上定位出真正瓶颈：SLH-DSA 验签由数千次单块哈希组成，<b>经 mbedTLS 调用厂商驱动的开销高达约 3,000 周期，远超硬件压缩本身的 ≤150 周期</b>。通过在整个验签期间独占外设并直接操作寄存器组装单块输入，<b>SLH-DSA-SHA2-128s 验签从 45.7 ms 降至 12.0 ms（3.8×，仅用文档特性）乃至 5.8 ms（7.8×，复用消息寄存器），栈占用 ≤3,028 字节</b>；作者还给出启动超时解析上界及带 <b>Lean 4 完备性机器证明</b>的验证器，为后量子硬件钱包与轻节点固件提供了直接优化模板。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. A tight security analysis of the FIPS-205 standard (SLH-DSA)</div>
+<div style="color:#6b7280;font-size:13px;">Dai Chi Do, Quoc Toan Nguyen, Phong Quang Trieu, Ba Danh Vu ｜ IACR ePrint 2026/632（2026-04-01 提交，12-12 修订）｜ <a href="https://eprint.iacr.org/2026/632" style="color:#2563eb;">eprint.iacr.org/2026/632</a></div>
+<p style="margin:6px 0 0;">作为 NIST 后量子标准之一，SLH-DSA（SPHINCS+ / FIPS 205）的具体安全评估长期存在两难：要得到紧界就得依赖未经证明的启发式假设（多目标判定性第二原像抗性 SM-DSPR），而完全可证明的界则松散过多。本文通过分析 SM-openPRE 与 SM-PRE 性质并结合精细概率模拟，<b>消除了对 SM-DSPR 猜想的依赖</b>，将多目标紧致性退化严格限制在“实际暴露的最大目标数”而非理论目标总数。应用于 FIPS 205 标准参数集后，<b>该无猜想可证明界比 NIST 松散评估追回最多 18 比特经典安全与 9 比特量子安全</b>，为依赖纯哈希假设的长生命周期链上账户与归档凭证夯实了安全余量。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Survival of the Compressible: Breaking the Compression Barrier in Hertzbleed Analysis of Standardized ML-KEM</div>
+<div style="color:#6b7280;font-size:13px;">Tianrun Yu, Ruoyu Ding, Chi Cheng, Yanbin Pan, Jian Weng ｜ IACR ePrint 2026/3259（2026-12-08 提交，12-12 批准）｜ <a href="https://eprint.iacr.org/2026/3259" style="color:#2563eb;">eprint.iacr.org/2026/3259</a></div>
+<p style="margin:6px 0 0;">CHES 2024/2025 的 Hertzbleed 频率侧信道研究曾利用 NTT 乘法汉明重量差异提取格基 KEM 私钥提示，但此前只能在去掉密文压缩步骤的简化版 ML-KEM 上复现，因为构造的选择密文无法通过标准压缩/解压缩。本文利用格构造同时满足跨双域的冲突约束——<b>在 NTT 域稀疏集中泄漏、在系数域保持可压缩</b>，成功攻破标准化 <code>ML-KEM</code> 的压缩壁垒。结合抵消热漂移的成对测量，作者在标准 <code>Indcpa.Dec</code> 上以 <b>比 CHES 2024 快 4 倍以上</b> 的速度提取模提示并经低维格恢复完整私钥（不过穿过 CCA 安全 <code>ML-KEM.Decaps</code> 中 Fujisaki–Okamoto 重加密稀释信号仍是开放问题），提醒节点通信与后量子钱包实现需持续防范微架构频率侧信道。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>ZK 底层正在进入“微架构级优化 + 机器验证”与“新哈希持续排雷”并行的深水区</b>：FastBool 借 Arm SME2 与无权重整数提升把 2³⁰ 布尔性证明压进 80 毫秒并用 Lean 证死投影可靠性，而 EUROCRYPT 2025 的 Polocolo 在一年多后即被 CICO 代数攻击击穿 4 组紧凑参数，说明新型算术化原语在进入生产 zkVM 前仍需充分密码分析沉淀。二是 <b>后量子签名的选型版图正在向“全链路可部署”收敛</b>：多签托管侧 Quorus 2.0 把标准 ML-DSA 压到 4 轮、跨洲亚秒级；带宽极端敏感侧 4D SQIsign 已逼近 128 字节；硬件钱包与嵌入式侧 Falcon-512 仅需 11 kB 内存、SLH-DSA 绕开驱动层即可 7.8 倍提速并获得 +18 位无猜想经典紧界。三是 <b>标准化不等于实现免疫</b>：ML-KEM 压缩密文下的 Hertzbleed 突破与 SLH-DSA 驱动层 3,000 周期开销共同说明，后量子迁移的真正成败高度取决于底层实现细节与微架构防护。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：arXiv 2612.16254（基于 zkVM 的可验证证书签发标准评估，将发证方确定性审核谓词以零知识证明嵌入证书，验证方无需查看用户隐私证据）；ePrint 2026/3258（ECDSA 单签名代数巧合的公开可利用性二分法，给出否定结论：不存在绕过 ECDLP 的单签名代数捷径，实用攻击仍依赖 nonce 偏差或重用）；arXiv 2607.06166 v4（Haifeng Xu 等人面向中央限价订单簿预测市场给出唯一“恰当下注策略”，并在 Kalshi 实盘测试一个月验证准确度转化为收益的条件）；当日修订的 ePrint 2026/3226（Hotwire）与 2026/3236（RB-EQ-LRS）已在 12 月 10 日、12 月 12 日日报覆盖。</p>
+</div>
+
+</div>
+</body></html>
