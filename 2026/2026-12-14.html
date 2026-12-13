@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 14 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 14 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期一 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：零知识证明与后量子链上栈正在同时进入“深水区排雷”与“全栈工程化”阶段——ZK 侧，针对 Tip5/Tip4/Monolith 等已部署分割查表（S&amp;L）ZK 友好哈希的 104 项实战密码分析把实用攻击再向前推进 1 轮（4.9–16.1 秒即可跑出全摘要碰撞），同时 Akita 格基递归累积方案将 Jolt RISC-V zkVM 验证双 SHA-256 链证明的周期削减 86.17%（加提示后再降 25.13% 至 7.68 亿周期），OneVec 则把无信任设置的纯哈希 SHA3-256 原像证明压到 14.9 KB，Jerry-384 曲线周期让原生 ECDSA P-384 折叠在 GPU 上提速 195 倍；链与支付层侧，Olive 给出完全基于 SLH-DSA（FIPS 205）的比特币抗量子继任链原型，RAI 协议消除无共识支付系统在验证者换届时的快路径停顿、将吞吐提升 3–13 倍；安全与门限原语侧，统一 Rowhammer 单比特翻转攻击首次同时攻破标准 Kyber 与 Dilithium 的共享多项式采样，AsiaCCS ’27 则用类群整数证明把确定性门限随机数原语 eVRF 的证明耗时压到 147 毫秒。</p>
+
+<p style="margin:0 0 18px;">本期成稿于北京时间周一早间，arXiv 周一常规批次尚未释出（仍停留在 12 月 11 日周五列表），核心进展全部来自 <b>IACR ePrint 12 月 13 日集中批准的 70 篇新论文与 6 篇历史修订</b>。<b>零知识证明呈现“密码分析逼近实战边界”与“递归/折叠提速”并行</b>：继昨日 Polocolo 遇袭后，<code>Tip5 / Tip4 / Tip4' / Monolith</code> 全部 7 组官方参数在普通 x86-64 CPU 上出现 <b>104 项实测攻击（推进 1 轮，但满轮尚未攻破）</b>；工程侧，基于 Akita 格基承诺的延迟设置累积把 Jolt zkVM 递归验证周期从 <b>74.21 亿压至 10.26 亿（−86.17%）</b>，<code>OneVec</code> 创下纯哈希 SHA3-256（<b>14,873 B</b>）与 Ascon-Hash256（<b>12,641 B</b>）零知识原像证明最小体积纪录，<code>Jerry-384</code> 曲线使原生 P-384 折叠 <b>GPU 快 195 倍、字典写入 103 ms</b>。<b>协议层与后量子落地同步提速</b>：<code>Olive</code> 以纯 SHA-256 与 SLH-DSA 探索比特币 1:1 抗量子快照迁移与“量子金丝雀”机制；<code>RAI</code> 通过离路径检查点消除 Sui Lutris 式换届停顿并把 <b>p95 延迟压低 5–13 倍</b>；而针对 NIST 标准 <code>ML-KEM / ML-DSA</code> 的 <b>单比特 Rowhammer 完整私钥恢复</b>，再次敲响硬件级故障防护警钟。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">S&amp;L ZK 哈希实战密码分析</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">104 项（+1 轮）</div>
+<div style="font-size:12px;color:#6b7280;">覆盖 Tip5/Tip4/Monolith 7 组参数 · 碰撞 4.9–16.1 s</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Akita 格基递归累积（Jolt）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">−86.17% 周期</div>
+<div style="font-size:12px;color:#6b7280;">74.21 亿 → 10.26 亿 RISC-V 周期 · 加提示至 7.68 亿</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Jerry-384 原生 P-384 折叠</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">GPU 提速 195×</div>
+<div style="font-size:12px;color:#6b7280;">CPU 快 36× · 凭证字典写入 103 ms · 查验 516 µs</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 14 日（星期一）7 时左右。由于美东时间周一常规批次尚未发布，<b>arXiv 各分类 <code>/new</code> 列表仍停留在 2026 年 12 月 11 日（星期五）批次</b>（前两期已处理，下一批预计北京时间 12 月 15 日早间发布）。IACR ePrint 于 12 月 13 日（UTC）集中新批准 <b>70 篇论文（2026/3279—2026/3348，其中 3 篇当日新批准并修订）</b>，另有 <b>6 篇早期论文于当日修订</b>，当日合计去重 <b>76 篇</b>；ePrint 近 7 天列表（<code>days/7</code>）共 94 条记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月11日批次，前期已处理）</td><td style="text-align:right;padding:8px 4px;">40</td><td style="text-align:right;padding:8px 4px;">73</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月11日批次，前期已处理）</td><td style="text-align:right;padding:8px 4px;">37</td><td style="text-align:right;padding:8px 4px;">59</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月11日批次，前期已处理）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">16</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月11日批次，前期已处理）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">15</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月11日批次，前期已处理）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">21</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv 周一美东新批次（截至检索时尚未发布）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">0</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月13日新批准 / 当日合计去重）</td><td style="text-align:right;padding:8px 4px;">70</td><td style="text-align:right;padding:8px 4px;">76</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 7 天（days/7 页面记录）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">94</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-12-05 至 2026-12-12</b>（其中 7 篇于 12 月 13 日首次批准，1 篇于 12 月 13 日发布重大修订）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 7—13 日）日报去重，不重复展开已推荐或顺带提及的论文：12 月 13 日在 ePrint 新批准的 <code>QuHash</code>（ePrint 2026/3285）与 <code>Solana 三明治攻击实证</code>（ePrint 2026/3316）分别已于 12 月 12 日（arXiv 2612.16808）与 12 月 11 日（arXiv 2612.13805）日报覆盖，本期不再重复展开。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“ZK 哈希分析与证明工程 → 抗量子公链与无共识支付协议 → 后量子硬件故障与门限随机数原语”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Practical Cryptanalytic Results on Split-and-Lookup ZK-Friendly Hash Functions: Tip5, Tip4, Tip4′, and Monolith</div>
+<div style="color:#6b7280;font-size:13px;">Muzhou Li, Zhuolong Zhang, Shiyao Chen, Guowei Liu, Chenhao Jia, Yulong Li, Meiqin Wang ｜ IACR ePrint 2026/3327（2026-12-12 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3327" style="color:#2563eb;">eprint.iacr.org/2026/3327</a></div>
+<p style="margin:6px 0 0;">以 <code>Tip5</code>（Triton VM）和 <code>Monolith</code> 为代表的分割查表（Split-and-Lookup, S&amp;L）ZK 友好哈希在 Goldilocks 域（p₆₄ = 2⁶⁴ − 2³² + 1）与 Mersenne 域（p₃₁ = 2³¹ − 1）上被广泛部署，但此前针对其减轮版本的实战密码分析仍相对稀缺。本文报告了覆盖 <code>Monolith、Tip4、Tip4′、Tip5</code> 全部 7 组官方参数集的 <b>104 项实战密码分析结果</b>，全部在普通 x86-64 CPU 上完成并经零依赖参考实现与官方 KAT 独立验证。所有攻击耗时介于毫秒至 10.9 小时之间：<b>全摘要碰撞仅需 4.9–16.1 秒，最难的完整 256 位固定 IV 碰撞与变长碰撞也在 7.1–10.9 小时内完成</b>，在多组主力参数上将实用攻击较此前最好结果<b>推进了 1 轮</b>；尽管满轮实例（Tip 系列 5 轮、Monolith 6 轮）尚未被攻破，但安全边际的收窄对生产级 zkVM 选型具有直接警示意义。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Lattice-based Accumulation Scheme from Akita Polynomial Commitment Scheme</div>
+<div style="color:#6b7280;font-size:13px;">Amirhossein Khajehpour, Mohammadtaghi Badakhshan, Omid Bodaghi, Giuseppe Vitto ｜ IACR ePrint 2026/3289（2026-12-09 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3289" style="color:#2563eb;">eprint.iacr.org/2026/3289</a></div>
+<p style="margin:6px 0 0;">后量子格基多项式承诺 <code>Akita</code> 虽然具备快速验证优势，但在递归证明组合中，外层证明器需反复在电路内重算公共设置值的加权和，成为 zkVM 递归的主要开销。本文提出<b>设置延迟（setup deferral）</b>机制并将其形式化为 Bünz 等人（TCC 2020）框架下的格基累积方案：由聚合证明者直接提供加权和并附带紧凑权重描述，交由最终外层验证器在自身设置检查中一次性核验，在随机预言机模型下证明了经典敌手对应的可靠性与完备性界。在基于 Akita 的生产级 RISC-V zkVM <code>Jolt</code> 中实测，<b>延迟累积将验证两条 SHA-256 链证明的成本削减 86.17%（从 74.21 亿降至 10.26 亿 RISC-V 周期）</b>，结合证明者提示后可再降 <b>25.13% 至约 7.68 亿周期</b>，为后量子 zkVM 递归证明扫清了关键瓶颈。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256</div>
+<div style="color:#6b7280;font-size:13px;">Danilo Gligoroski ｜ IACR ePrint 2026/3220（2026-12-05 提交，12-13 修订）｜ <a href="https://eprint.iacr.org/2026/3220" style="color:#2563eb;">eprint.iacr.org/2026/3220</a></div>
+<p style="margin:6px 0 0;">在不依赖双线性配对与可信设置的纯哈希零知识证明中，对标准海绵哈希（Keccak / Ascon）做原像证明的体积长期偏大。<code>OneVec</code> 将 Keccak 与 Ascon 的每轮置换表示为单个二进制状态向量加一层 AND 门，结合 VOLE-in-the-head、QuickSilver 校验与“前向 3 轮 + 逆非线性层后向 2 轮”折返策略，把 24 轮 Keccak-f[1600] 压成 5 个至多 9 次的约束块，且省略末尾 1,344 位非摘要状态承诺。实测在 GF(2²¹⁶) 下，<b>SHA3-256 原像证明缩至 14,873 B（16 B 秘密）/ 15,017 B（32 B），Ascon-Hash256 缩至 12,641 B</b>，为目前已发表纯哈希无设置方案中的最小体积（Keccak 桥接关系 10.6–16.4 KB）；代价是较高的算力与内存（Apple M5 Max 18 线程下 20 秒证明、17 秒验证、峰值 11.9 GB 内存），适合对链上体积极端敏感的后量子身份与锚定场景。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Credential-Authorized Transparency Dictionaries from Native ECDSA P-384 Folding</div>
+<div style="color:#6b7280;font-size:13px;">Leandro Rometsch, Jonathan Heiss, Dominik Kaaser, Stefan Schulte ｜ IACR ePrint 2026/3334（2026-12-12 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3334" style="color:#2563eb;">eprint.iacr.org/2026/3334</a></div>
+<p style="margin:6px 0 0;">现有的密钥透明字典虽能简洁证明查询正确性与状态一致性，却无法防止恶意运营方将他人身份绑定到攻击者公钥上并照常生成合法证明。本文提出<b>凭证授权透明字典</b>：由外部签发方背书身份绑定、持有者对每次写入签名，并用单个增量可验证计算（IVC）证明认证全部写入历史（验证开销与历史长度无关）。为高效支持欧盟数字身份钱包（EUDI）等采用的 ECDSA P-384 凭证，作者构造了与 Tom-384 配对的新曲线 <code>Jerry-384</code>，在 Nova IVC 中实现原生 P-384 点运算——<b>计入递归开销后，原生 P-384 验签比在 Pallas/Vesta 周期上模拟在 CPU 快 36 倍、GPU 快 195 倍</b>；基于 mdoc 凭证的 GPU 原型仅需 <b>103 ms 完成写入、555 ms 验证检查点、516 µs 完成成员查验</b>，打通了链上/去中心化身份与主流政府数字凭证的零知识互操作路径。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Olive: A Hash-Based Successor Chain for Bitcoin Holders</div>
+<div style="color:#6b7280;font-size:13px;">Yongge Wang ｜ IACR ePrint 2026/3287（2026-12-09 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3287" style="color:#2563eb;">eprint.iacr.org/2026/3287</a></div>
+<p style="margin:6px 0 0;">面对 2026 年量子资源估算持续下探以及结构化格假设的长期不确定性，本文设计并开源实现了比特币抗量子继任链原型 <code>Olive</code>：<b>全链仅使用无状态哈希签名 SLH-DSA-SHA2-128s（FIPS 205），使签名、PoW 与全部承诺均归约到单一 SHA-256 假设</b>。Olive 创世不预挖，而是将快照中所有比特币余额 1:1 预留，支持“提前注册（椭圆曲线被破后仍可安全领取）”或“限时直领（由公开可验证的量子金丝雀提前终止）”，未认领余额转入区块奖励池并与比特币合并挖矿。实测单笔支付占 <b>8,448 weight units（约比特币 Taproot 的 14 倍）</b>，在 1,600 万权重上限下每块可容纳 <b>1,893 笔支付</b>，配合单输入验证预算把满块单核验签压在约 1/3 秒内，并支持通过软分叉升级更紧凑的 SP 800-230 参数集，为价值存储型公链提供了完整的纯哈希迁移蓝图。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Validator Changes and Equivocation Tolerance for Payments</div>
+<div style="color:#6b7280;font-size:13px;">Rui Morais ｜ IACR ePrint 2026/3288（2026-12-09 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3288" style="color:#2563eb;">eprint.iacr.org/2026/3288</a></div>
+<p style="margin:6px 0 0;">FastPay、Nano 等按账户确认的无共识支付协议虽延迟极低，但缺乏安全的验证者换届机制，且一旦发生双花分叉便可能永久锁死账户；Sui Lutris 为防旧委员会投票在换届后凑出确认，不得不在纪元边界暂停快路径并同时丢弃冲突双方支付。本文提出的 <code>RAI</code> 协议彻底移除了换届停顿屏障：卸任验证者在新委员会正常投票的同时离路径共识检查点，并借<b>来源戳锁（origin-stamped locks）</b>让旧证书跨重叠委员会依然有效；检查点保留每个分叉的一侧并在三个正常纪元内敲定，使账户持有人可自动恢复被锁账户。作者给出安全性与终止性证明并完成了 <b>TLA+ 模型检验</b>；跨地域 6 验证者原型实测显示，换届期间 RAI <b>吞吐量是停顿方案的 3–13 倍，p95 延迟降低 5–13 倍</b>，对高并发稳定币与 L1 快路径支付架构极具参考价值。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Flipping CRYSTALS: Generic Key Recovery via Rowhammer in Kyber and Dilithium</div>
+<div style="color:#6b7280;font-size:13px;">Qian Du, Jinnuo Li, Haodong Jiang, Chi Cheng, Jian Weng ｜ IACR ePrint 2026/3328（2026-12-12 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3328" style="color:#2563eb;">eprint.iacr.org/2026/3328</a></div>
+<p style="margin:6px 0 0;">NIST 标准化后量子套件 CRYSTALS——<code>ML-KEM</code>（Kyber, FIPS 203）与 <code>ML-DSA</code>（Dilithium, FIPS 204）——在标准参考实现中共用高度相似的多项式采样逻辑。本文提出首个针对该共享采样模块的<b>统一 Rowhammer 故障注入攻击</b>，证明<b>仅需单比特翻转即可对两种算法实现完整私钥恢复</b>：在 Kyber 密钥生成阶段注入单次故障，可将私钥提取直接归约为数秒内可解的线性方程组；在 Dilithium 签名阶段则发掘出两条独立的故障攻击向量。作者在标准参考实现上完成了端到端 Rowhammer 实机验证并成功提取完整私钥，同时给出针对性缓解措施，提醒验证者节点、多签托管机房与云端 KMS 在部署后量子标准库时不能忽视 DRAM 级故障防护。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Fast Prover Exponent VRFs from Integer Proof Systems</div>
+<div style="color:#6b7280;font-size:13px;">Yashvanth Kondi, Sriram Sridhar ｜ AsiaCCS ’27 / IACR ePrint 2026/3318（2026-12-11 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3318" style="color:#2563eb;">eprint.iacr.org/2026/3318</a></div>
+<p style="margin:6px 0 0;">指数可验证随机函数（<code>eVRF</code>，Boneh 等人 EUROCRYPT ’25 形式化）允许证明者在隐藏离散对数的前提下认证伪随机 nonce 系确定性派生，对门限签名防 nonce 操纵与分布式密钥协议至关重要，但传统方案因同时涉及 PRF 计算与椭圆曲线指数运算而证明缓慢。本文采用输出原生兼容椭圆曲线标量的大输出 LWR（Learning With Rounding）PRF，结合未知阶群（类群）上的整数零知识论证直接把舍入步写成整数关系，彻底绕开通用证明系统的非原生有限域算术开销。实测在保守的 3072 位类群参数下，<b>单线程证明耗时降至 147 ms（附加密钥关系假设的优化版为 132 ms），千笔批量验证分摊 75 ms</b>；12 线程下<b>分摊证明与验证时间进一步压至 70 ms 与 12 ms</b>，显著推进了 eVRF 在生产级门限钱包与分布式签名中的实用性。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>ZK 友好哈希连续两天遭遇系统性密码分析，“算术化极限压缩”正被迫回补安全余量</b>：昨日 Polocolo 的 4 组紧凑参数跌破 128 位安全，今日 Tip5/Tip4/Monolith 又在普通 CPU 上出现 104 项实测攻击并推进 1 轮；这促使工程界一方面给新兴哈希留足轮数缓冲，另一方面继续深耕纯标准哈希证明（如 OneVec 把 SHA3-256 压至 14.9 KB）。二是 <b>后量子与递归证明栈正在从“单算法可行”走向“系统级闭环”</b>：Akita 延迟累积把 Jolt zkVM 递归周期大砍 86.17%，Jerry-384 把主流 ECDSA P-384 凭证原生接进 Nova IVC（GPU 快 195 倍），Olive 与 RAI 则分别回答了比特币纯哈希继任链与无共识支付不停机换届的系统工程命题。三是 <b>标准后量子实现的微架构与硬件攻击面持续扩大</b>：继昨日 ML-KEM 压缩密文 Hertzbleed 侧信道之后，今日统一 Rowhammer 单比特翻转又同时打穿 Kyber 与 Dilithium 参考实现，说明后量子迁移必须将常量时间、ECC 内存与故障检测纳入默认安全基线。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/3346（Gordias：基于亏格 2 超椭圆曲线 Richelot (2,2)-同源链的 VDF，验证复杂度 λ³、预计算后较 De Feo 等人 F_{p²} 版本快约 2 倍，并给出抵御 CRYPTO 2025 KLPT² 捷径攻击的方法）；ePrint 2026/3329（DECaMeL：首个基于模格的后量子可分割离线电子现金，核心为 CRoCoDiLe 可委托受限 PRF，单核取款/支付零知识证明中位耗时均 ≤1 秒）；ePrint 2026/3326（PKC 2027：PC-TAPS 预约束私密可问责门限签名，将追踪者权限限定在预设消息集合且防诬陷）；ePrint 2026/2955（在 EasyCrypt 中对非交互门限签名不可伪造层级 TS-UF-0 至 TS-SUF-4 给出机器认证证明，并证紧 TS-UF-0→TS-UF-1 的组合损失界）；ePrint 2026/3322（Sanjam Garg 等人为可验证标识符与 Trust Spanning Protocol 建立形式化安全基础，分析 did:key / did:peer / did:scid / did:webvh 四类 DID 方法）；ePrint 2026/1624（面向 ML-KEM/ML-DSA/FN-DSA 的 Plantard 归约 NTT 代码生成器与 EasyCrypt 端到端形式化验证，较 formosa-mlkem 快 1.26×–2.19×）。</p>
+</div>
+
+</div>
+</body></html>
