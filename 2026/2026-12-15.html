@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 15 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 15 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期二 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：链上安全正在从“密码学与支付校验通过”全面转向“实现缺陷、资金闭环与经济激励”的真实战场——实证侧，NDSS ’27 对 100 亿条 ECDSA/Schnorr/EdDSA 签名的全网普查因弱 nonce 与跨密钥复用恢复 410,566 把私钥（涉资约 660 万美元，其中 678 把比特币 Taproot 密钥占 98%），AI 代理支付协议 x402 在 28 条路径中暴露 4 类“支付成功但退款/回收失效”的系统漏洞，而 ZOLTRAAK-SC 仅凭保行为字节码变换就在 5 项恶意合约检测任务中的 4 项上以超过 90% 的绕过率击穿 6 个主流 ML 检测器；后量子与预警侧，经济建模显示比特币“花费时量子攻击”在诚实网络上的盈利窗口仅约 3–5.5 小时，QCAP 给出比特币原生无信任“量子金丝雀”预警协议，FALCON/FALCON+ 则正式补齐量子随机预言机模型（QROM）下的可证安全界；隐私与 zkML 侧，XRP Ledger 推出基于 EC-ElGamal 与零知识证明的保密多用途代币方案（支持选择性披露审计），FUSE 通过 FoldBridge 把 Transformer 推理矩阵证明的验证时间从 11.82 秒压至 2.09 秒（响应体积缩小 3.3 倍）。</p>
+
+<p style="margin:0 0 18px;">本期迎来 <b>arXiv 12 月 14 日（星期一）常规新批次</b>与 <b>IACR ePrint 12 月 13—14 日最新批准及修订</b>。<b>第一条主线是“规范完备但落地失守”的链上实证安全</b>：即便 ECDSA、Schnorr 与 EdDSA 已有成熟 nonce 规范，百亿级实测仍挖出 <b>410,566 把可恢复私钥（约 660 万美元）</b>；新兴代理支付协议 <code>x402</code> 的保障止步于链上结算，退款与押金回收在受益人绑定、准备金保护和 Solana 账户关闭路径上频现资金错配；而依赖字节码的恶意合约 ML 检测器在 <b>数十次黑盒查询下即被绕过超 90%</b>。<b>第二条主线是后量子威胁的“经济化、预警化与证明收口”</b>：比特币量子攻击研究开始区分密码学可破与经济可盈利（<b>诚实网络窗口 3–5.5 小时</b>），<code>QCAP</code> 用经济激励构建链上量子能力早期预警，<code>FALCON</code> 补齐了 NIST 标准化后的 <b>QROM 安全证明</b>。<b>第三条主线是机构级链上隐私与 zkML 组合证明</b>：<code>Confidential MPTs</code> 为 XRP Ledger 引入可审计保密余额与转账，<code>FUSE</code> 则消除了 LAMP 矩阵证明与非线性前端电路之间的逐列配对桥接瓶颈。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">百亿签名弱 Nonce 实证（NDSS ’27）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">410,566 把私钥</div>
+<div style="font-size:12px;color:#6b7280;">涉资约 660 万美元 · 678 把 Taproot 密钥占 98% 资金</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">恶意合约 ML 检测对抗绕过</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">&gt;90% 绕过率</div>
+<div style="font-size:12px;color:#6b7280;">ZOLTRAAK-SC 击穿 6 个 SOTA 检测器（4/5 任务）</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">比特币花费时量子攻击盈利窗</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">3–5.5 小时</div>
+<div style="font-size:12px;color:#6b7280;">诚实网络经济盈利上限 · 拆分支付可进一步压缩</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 15 日（星期二）7 时左右。<b>arXiv 最新常规列表已更新至 2026 年 12 月 14 日（星期一）批次</b>；IACR ePrint 于 12 月 14 日（UTC）录得 <b>13 篇历史论文修订</b>（当日无新批准编号），近 3 天（<code>days/3</code>）共 <b>55 条</b>、近 7 天（<code>days/7</code>）共 <b>100 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月14日周一批次）</td><td style="text-align:right;padding:8px 4px;">40</td><td style="text-align:right;padding:8px 4px;">69</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月14日周一批次）</td><td style="text-align:right;padding:8px 4px;">24</td><td style="text-align:right;padding:8px 4px;">50</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月14日周一批次）</td><td style="text-align:right;padding:8px 4px;">3</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月14日周一批次）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">12</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月14日周一批次）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月14日新批准 / 当日修订合计）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">55 / 100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-03-26 至 2026-12-12</b>（其中 4 篇为 arXiv 12 月 14 日首发新投稿、1 篇为 ePrint 12 月 13 日新批准论文、3 篇为 ePrint 12 月 14 日发布最新修订的论文）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 8—14 日）日报去重，不重复展开已推荐或顺带提及的论文：今日批次中出现修订的 <code>Solana 三明治攻击实证</code>（arXiv 2612.13805，12 月 11 日已推荐）、<code>Canonifier</code>（arXiv 2612.08359，12 月 9 日已顺带提及）、<code>Hotwire</code>（ePrint 2026/3226，12 月 10 日已推荐）与 <code>门限签名不可伪造层级机器认证</code>（ePrint 2026/2955，12 月 14 日已顺带提及）均已跳过。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“链上密钥与支付/合约实证安全 → 后量子经济模型、预警与 QROM 证明 → 链上保密资产与 zkML 组合证明”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Samson Umezulike, Fabian Bäumer, Sebastian Strasda, Sebastian Schinzel, Marcus Brinkmann, Fabian Ising ｜ NDSS 2027 / arXiv:2612.18307（2026-12-11 提交，12-14 发布）｜ <a href="https://arxiv.org/abs/2612.18307" style="color:#2563eb;">arxiv.org/abs/2612.18307</a></div>
+<p style="margin:6px 0 0;">椭圆曲线数字签名要求每次签名使用不可预测且唯一的临时随机数（nonce），否则即使签名完全合法也会直接泄露私钥。本文对来自区块链与网络安全协议等 7 个来源的 <b>超 100 亿条 ECDSA、Schnorr 与 EdDSA 签名</b> 开展全网普查——系首次在百亿级规模上系统分析 Schnorr 与 EdDSA 签名——除偏置 nonce 外还揭示了<b>跨密钥 nonce 复用</b>模式：当单一运营方在一次操作中为多把密钥批量签名时，共享 nonce 会一次性暴露全部私钥。研究共恢复 <b>410,566 把私钥，关联资金约 660 万美元，其中仅 678 把比特币 Taproot 密钥所属钱包就占据了 98% 的资金</b>，证明即便标准对确定性/混合 nonce 生成已有明确规定，生产部署中静默且可利用的签名实现缺陷依然普遍存在。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Beyond Payment Checks: A Security Analysis of Fund Recovery in x402</div>
+<div style="color:#6b7280;font-size:13px;">Jianyi Zhang, Jinxu Shi ｜ arXiv:2612.17937（2026-12-11 提交，12-14 发布）｜ <a href="https://arxiv.org/abs/2612.17937" style="color:#2563eb;">arxiv.org/abs/2612.17937</a></div>
+<p style="margin:6px 0 0;">面向 AI 代理的链上网页支付协议 <code>x402</code> 的原生保证止步于支付结算，退款、未用余额退还与商户结算均依赖附加的资金回收机制。作者按金额、受益人与资金来源对每项回收义务建模，综合文档、源码、对照测试与付费调用线上服务，对 <b>9 大机制家族下的 28 条实现与服务路径</b> 进行安全审计，发现 4 类“支付级校验通过但资金回收失效或无法核验”的系统漏洞：含重放保护的有效退款签名被提交者抢领并锁死买家（受益人绑定）、授权提款后资金池缺口小于单笔退款仍导致整额退款失败（准备金保护）、Solana 程序在付款方代币账户关闭后将未用押金转入国库（路径保持），以及状态/API 错报且线上已终结转账无法与批准的退款义务关联（归因缺失）。据此，论文提出收款方绑定凭证、仅限盈余提款、分发前重建账户等 4 项设计准则，为代理商务协议补齐结算后安全闭环。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. ZOLTRAAK-SC: Adversarial Robustness of ML-Based Detection of Malicious Smart Contracts</div>
+<div style="color:#6b7280;font-size:13px;">Samy Bettaieb, Charles-Henry Bertrand Van Ouytsel, Simon Queyrut, Etienne Rivière, Valerio Schiavoni ｜ arXiv:2612.18628（2026-12-11 提交，12-14 发布）｜ <a href="https://arxiv.org/abs/2612.18628" style="color:#2563eb;">arxiv.org/abs/2612.18628</a></div>
+<p style="margin:6px 0 0;">以太坊每月部署数百万份智能合约，基于已部署字节码的机器学习（ML）检测器因低成本、高速度而被广泛用于事前拦截钓鱼、Rug Pull、庞氏与蜜罐合约，但其对抗逃逸鲁棒性缺乏系统评估。本文构建黑盒对抗评估框架 <code>ZOLTRAAK-SC</code>，结合 <b>12 种保行为 EVM 字节码变换</b> 与 <b>4 种仅依赖检测器输出的优化策略</b>，在满足合约体积上限等链上硬约束下生成对抗样本。在 6 个 SOTA 检测器（含 FSE ’25 LookAhead 流水线）与 5 项恶意合约分类任务上，<code>ZOLTRAAK-SC</code> 平均仅需数十次查询即可<b>在 5 项任务中的 4 项上实现超 90% 的全员绕过率（庞氏检测亦达 83–86%）</b>，历史交易回放证实对抗合约行为完全等价且额外 gas 开销有限；即使用对抗训练与检测前字节码归一化防御，部分主流检测器依旧脆弱。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin</div>
+<div style="color:#6b7280;font-size:13px;">Yan Tao, Xiaoran Cai, Yunyu He, Claudio J. Tessone ｜ arXiv:2612.17500（2026-12-10 提交，12-14 发布）｜ <a href="https://arxiv.org/abs/2612.17500" style="color:#2563eb;">arxiv.org/abs/2612.17500</a></div>
+<p style="margin:6px 0 0;">业界常将“量子计算机能够破解椭圆曲线签名”直接等同于比特币的系统性经济崩塌，但密码学可破并不自动意味着攻击在经济上有利可图。本文建立比特币<b>花费时量子攻击（quantum on-spend attack）</b>的经济学模型，联合刻画量子计算成本、交易金额分布与网络确认延迟对攻击收益的约束：结果表明，即使将比特币供给视为潜在奖池，在多组机器成本假设下，诚实网络上的<b>可盈利攻击窗口仍被限制在约 3 至 5.5 小时</b>。模型进一步指出，网络层交易扣留会拉长盈利窗口，而发送方采用支付拆分则可有效压减可盈利攻击机会，为评估比特币后量子迁移紧迫性与缓解策略提供了量化经济基准。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. QCAP: A Quantum Canary Address Generation Protocol</div>
+<div style="color:#6b7280;font-size:13px;">Ghazaleh Keshavarzkalhori, Roger Sala-Mimó, Jordi Herrera-Joancomartí, Cristina Pérez-Solà ｜ ESORICS / IACR ePrint 2026/618（2026-03-30 提交，12-14 最新修订）｜ <a href="https://eprint.iacr.org/2026/618" style="color:#2563eb;">eprint.iacr.org/2026/618</a></div>
+<p style="margin:6px 0 0;">密码学相关量子计算机（CRQC）的真实研发进度高度不透明，公链社区亟需一种不依赖中心化情报机构的能力预警机制。本文提出无信任分布式“量子金丝雀地址”生成协议 <code>QCAP</code>：通过链上经济激励构造公开可审计、难度可调的椭圆曲线离散对数（ECDLP）密码学挑战地址，一旦具备破译能力的量子敌手在经济诱因下提前兑现对应赏金，链上资金移动即可向全网发出不可伪造的早期预警。协议具备去中心化、可验证与原生比特币兼容性，并给出概念验证原型，与近期比特币后量子迁移方案中的“量子金丝雀触发器”形成直接呼应。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Bounding the security of the FALCON signature scheme in the quantum random oracle model</div>
+<div style="color:#6b7280;font-size:13px;">Kelsey A. Jackson, Carl A. Miller ｜ IACR ePrint 2026/3034（2026-11-25 提交，12-14 修订）｜ <a href="https://eprint.iacr.org/2026/3034" style="color:#2563eb;">eprint.iacr.org/2026/3034</a></div>
+<p style="margin:6px 0 0;">NIST 选定为后量子签名标准的 <code>FALCON</code>（FN-DSA）在 2024 年被 Fouque 等人指出原始安全证明存在疏漏，而此前修补工作仅覆盖经典随机预言机模型（ROM），尚未在量子敌手可叠加查询哈希的环境中完成论证。本文借助量子重编程技术，首次为 <code>FALCON</code> 及 <code>FALCON+</code> 给出<b>量子随机预言机模型（QROM）下的完整安全证明</b>，将其不可伪造性规约到 NTRU 学习问题与单目标环非齐次短整数解（RISIS）难题，并推导出满足 NIST 安全等级的具体参数集。这一结果补齐了链上紧凑型后量子签名迁移（如验证者聚合签名与轻节点认证）最核心的理论底座之一。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Confidential Transfers for Multi-Purpose Tokens on the XRP Ledger</div>
+<div style="color:#6b7280;font-size:13px;">Murat Cenk, Aanchal Malhotra, Joseph A. Akinyele ｜ IEEE Access 2026 / IACR ePrint 2026/602（2026-03-26 提交，12-14 修订）｜ <a href="https://eprint.iacr.org/2026/602" style="color:#2563eb;">eprint.iacr.org/2026/602</a></div>
+<p style="margin:6px 0 0;">机构级资产发行需要在隐藏账户余额与转账金额的同时，兼顾公链总量可核验、发行方合规控制与监管审计。本文为 XRP Ledger 的 XLS-33 多用途代币标准提出保密扩展 <code>Confidential MPTs</code>：以 EC-ElGamal 密文替代明文账户余额，并利用非交互零知识证明在不解密的前提下向验证者证明转账正确性、余额充足以及总量守恒不变量（<code>OutstandingAmount ≤ MaxAmount</code>），同时保持发收双方地址公开以兼容 XRPL 账户模型。方案支持公开与保密余额共存、发行方冻结与回收（clawback），并通过多密文余额表示与等式证明提供链上选择性披露审计；作者给出了标准离散对数假设下的安全性分析与开源实现 <code>mpt-crypto</code>，实测证明体积与验证开销满足 XRPL 验证者生产约束。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. FUSE: Linking Proximity-Tested Matrix Proofs to Circuit-Based Proofs of Transformer Inference</div>
+<div style="color:#6b7280;font-size:13px;">Kyeongtae Lee, Jihye Kim, Hyunok Oh ｜ IACR ePrint 2026/3324（2026-12-12 提交，12-13 批准）｜ <a href="https://eprint.iacr.org/2026/3324" style="color:#2563eb;">eprint.iacr.org/2026/3324</a></div>
+<p style="margin:6px 0 0;">在可验证 AI 推理（zkML）中，基于 Reed–Solomon 邻近测试的 <code>LAMP</code> 矩阵乘法证明显著快于纯电路基线，但将其与处理非线性层的前端电路串联时，逐列配对绑定开销随模型深度线性膨胀。本文提出端到端组合框架 <code>FUSE</code>，核心机制 <code>FoldBridge</code> 让前端电路直接基于原始操作数重算 Freivalds 折叠，从而复用后端既有采样检查完成一致性认证——不增加采样次数且验证开销与码字长度无关；同时将 LAMP 推广至矩形矩阵并引入一次性模型权重证书与混合高度树，在 ROM 与 AGM 中证明了带工作量证明 Fiat–Shamir 变换的可靠性与零知识性。在精简 GPT-2 Medium 模块上实测，<b>FoldBridge 将验证耗时从 11.82 秒压至 2.09 秒、响应体积缩小 3.3 倍</b>，推荐配置下在线证明时间较逐乘积 Freivalds 电路减少 <b>24%</b>（较合并方案少 17–40%）。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>“规范正确”与“部署安全”之间的鸿沟在链上生态全面显形</b>：从百亿签名普查中 678 把 Taproot 密钥因弱 nonce 暴露 98% 的涉案资金，到 x402 代理支付“结算成功却退不回钱”的四类系统失效，再到恶意合约 ML 检测器被保行为字节码变换轻易绕过超 90%，都在说明链上安全必须把签名器工程、结算后状态机与对抗鲁棒性纳入端到端审计。二是 <b>后量子研究正在形成“经济边界 + 链上预警 + 量子模型证明”的立体防线</b>：比特币花费时量子攻击被量化为 3–5.5 小时的有限盈利窗，QCAP 用赏金挑战提供去中心化量子能力金丝雀，FALCON 补齐 QROM 安全规约，使公链迁移从焦虑叙事走向可度量的工程路线。三是 <b>零知识证明继续向“合规隐私资产”与“可验证 AI/数值计算”双向外溢</b>：XRPL 保密多用途代币示范了账户制公链兼顾总量守恒与选择性审计的实用范式，而 FUSE 与顺带提及的 Spain（OSDI ’26）则分别在矩阵-电路混合桥接与近似数值约束上打开了 zkML 与科学计算证明的新空间。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/1356（OSDI ’26，12-14 修订，Michael Walfish 等人提出 <code>Spain</code>：针对实数近似数值计算引入“近似可满足性”约束与新简洁证明协议，较自然基线提速多个数量级）；ePrint 2026/1775（ACM PQQS ’26，12-14 重大修订，将 SQIsign 2.0/3.0 承诺最小熵界收紧至 O(2<sup>−2λ</sup>)，可证安全界由 λ/2 位提升至 2λ/3 位，并指出零知识模拟信息论瓶颈）；ePrint 2026/2375（12-14 修订，<code>HQC-PoP</code>：基于 VOLE-in-the-Head 的 NIST 编码后量子 KEM 密钥持有证明，Level 1 体积 5.9–10.0 KB、比 Kyber-VG 短约 5 倍且原生兼容 ACME）；arXiv:2511.04135（12-14 v4 修订，给出 Galois 环上 RS 与折叠 RS 码的确定性多项式时间列表译码算法及最优列表界，夯实环上零知识证明的邻近间隙理论）；arXiv:2607.23952（12-14 v3 修订，博弈建模显示两个非合谋激进量子矿工竞争出块对比特币 51% 攻击门限的实际影响可忽略）。</p>
+</div>
+
+</div>
+</body></html>
