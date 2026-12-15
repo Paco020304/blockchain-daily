@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 16 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 16 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期三 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：公链协议栈正在从“理想假设下的单点最优”全面转向“动态换届、抗女巫博弈与真实链上行为”的硬约束校验——共识与机制侧，FC 2027 证明了出块权分配机制抗女巫攻击的充要条件（κ ≥ 2<sup>1/α</sup> − 1）并指出标准 Tullock 竞赛是唯一兼具无界参与与最小集中度的设计，Torch 首次实现无需提前敲定或委员会重叠的链式 BFT（Fast-HotStuff）无额外轮次换届，而 TLA+/TLAPS 形式化验证在 Polkadot 轻客户端协议 BEEFY 的非正式规范中挖出死锁并证明恶意投票者仍可令轻客户端视角无限滞后；ZK 与后量子侧，ListFold 将通用域折叠多项式承诺的互相关一致界推进至 Johnson 半径（证明最多缩小 3.3 倍、验证提速 1.7 倍），PKC 2027 的 PANCAKE 取消 Plonkish 置换检查并令加法门近乎零成本（32 线程较 HyperPlonk 提速 2.12 倍），PegaRing 则首次在量子随机预言机模型（QROM）下把 1,024 规模后量子环签名压至 21 KB（较此前具体参数方案缩小 114 倍、在线签名 0.011 毫秒）；链上实证侧，跨越 13 年的比特币漏洞披露追踪表明仅在真实盗币发生时持币人才会大规模轮换密钥（2026 Coldcard 事件 30 天超额迁移 114,003 BTC，而无盗币披露几乎无动于衷），以太坊 EIP-7702 混合账户则令 USDT 合约侧日志占比在两种归因规则间剧烈翻转 19.6 个百分点（PYUSD 净流出统计误差近 90%）。</p>
+
+<p style="margin:0 0 18px;">本期迎来 <b>arXiv 12 月 15 日（星期二）常规新批次</b>与 <b>IACR ePrint 12 月 15 日最新修订批次</b>。<b>第一条主线是共识与出块权的“动态边界与形式化排雷”</b>：<code>FC 2027</code> 论文给出无许可出块权分配的抗女巫精确阈值，<code>Torch</code> 解决了链式 BFT 委员会轮换在最终性停滞时的活度瓶颈，而 <code>BEEFY</code> 的机器认证证明揭示了跨链桥与轻客户端在恶意投票者干扰下的滞后风险。<b>第二条主线是 ZK 证明与后量子隐私原语的“参数收紧与工程提速”</b>：<code>ListFold</code> 把折叠式多项式承诺推至 <b>Johnson 半径</b>、查询数从 255 降至 83，<code>PANCAKE</code> 以单次 sumcheck 统一连线与加法约束，<code>PegaRing</code> 打破了后量子环签名在 <b>QROM 严格可证安全</b>与实用性能之间的长期僵局。<b>第三条主线是链上运维与度量的现实盲区</b>：比特币持币人仅在“真丢币”时才被动迁移（且多签金库落后攻击者数日），而 <code>EIP-7702</code> 委托字节码正让大量沿用“有无字节码区分钱包与合约”的稳定币统计失真。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">后量子环签名 QROM 突破（PegaRing）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">21 KB（缩 114 倍）</div>
+<div style="font-size:12px;color:#6b7280;">1,024 环规模 128 位安全 · 在线签名仅 0.011 毫秒</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">折叠式多项式承诺（ListFold）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">证明缩小 3.3 倍</div>
+<div style="font-size:12px;color:#6b7280;">Johnson 半径互相关一致 · 验证提速 1.7 倍（83 vs 255 查询）</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">比特币漏洞披露后密钥轮换实证</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">114,003 BTC 迁移</div>
+<div style="font-size:12px;color:#6b7280;">2026 Coldcard 失窃后 30 天超额转移 · 非失窃漏洞无显著轮换</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 16 日（星期三）7 时左右。<b>arXiv 最新常规列表已更新至 2026 年 12 月 15 日（星期二）批次</b>；IACR ePrint 于 12 月 15 日（UTC）录得 <b>17 篇历史论文修订</b>（当日无新批准编号），近 3 天（<code>days/3</code>）共 <b>49 条</b>、近 7 天（<code>days/7</code>）共 <b>100 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月15日周二批次）</td><td style="text-align:right;padding:8px 4px;">67</td><td style="text-align:right;padding:8px 4px;">154</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月15日周二批次）</td><td style="text-align:right;padding:8px 4px;">35</td><td style="text-align:right;padding:8px 4px;">101</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月15日周二批次）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">20</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月15日周二批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">21</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月15日周二批次）</td><td style="text-align:right;padding:8px 4px;">15</td><td style="text-align:right;padding:8px 4px;">39</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月15日新批准 / 当日修订合计）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">17</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">49 / 100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2025-10-06 至 2026-12-14</b>（其中 6 篇为 arXiv 12 月 15 日首发新投稿/交叉列表，2 篇为 IACR ePrint 12 月 15 日发布最新修订的论文）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 9—15 日）日报去重，不重复展开已推荐或顺带提及的论文：今日 ePrint 修订批次中出现的 <code>4D SQIsign 效率优化</code>（ePrint 2026/2906，12 月 13 日已推荐）已跳过。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“共识、出块权博弈与轻客户端形式化验证 → 零知识证明与后量子密码栈 → 比特币密钥轮换与 EIP-7702 稳定币度量实证”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Sybil-Proof Allocation Mechanisms for Block-Production Rights: Participation, Concentration, and MEV Capture</div>
+<div style="color:#6b7280;font-size:13px;">Yanzhen Li, Zining Wang, John Cartlidge ｜ FC 2027 / arXiv:2612.21054（2026-12-13 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.21054" style="color:#2563eb;">arxiv.org/abs/2612.21054</a></div>
+<p style="margin:6px 0 0;">在无许可的出块权分配市场中，分配与支付规则直接决定参与者规模、算力/权益集中度以及协议对最大可提取价值（MEV）的捕获率，而虚假身份分拆出价（女巫攻击）构成核心设计约束。本文刻画了一类双参数竞赛机制——每个身份的获胜概率与其出价的 α 次方（α ≥ 1）成正比，胜者全额支付、败者支付出价的 κ ∈ [0,1] 比例——严格证明<b>抗女巫性成立当且仅当 κ ≥ 2<sup>1/α</sup> − 1</b>，在此区域内任何多身份拆分出价均弱劣于等价单次出价。论文进一步表明，除标准按比例全付 Tullock 竞赛外，其余抗女巫设计均会引入“块状准入门槛”从而施加有限参与上限，且只有标准 Tullock 能在任意估值分布下同时实现无界参与容量与最小均衡分配集中度，为协议级 MEV 拍卖与出块权市场设计提供了清晰边界。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Pass the Torch: Committee Handoff for Fast-HotStuff (Extended Version)</div>
+<div style="color:#6b7280;font-size:13px;">Andrea Cerone, Ahmed Mujkic, Halil Beglerovic, Edmundo Lopez Bobeda, Ahmed Sagdati, Tobias Vicenti, Michael Zaikin, Hans Walter Behrens ｜ arXiv:2612.22123（2026-12-14 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.22123" style="color:#2563eb;">arxiv.org/abs/2612.22123</a></div>
+<p style="margin:6px 0 0;">链式 BFT 共识以流水线方式认证区块，最终性落后于已认证链头，因此长期运行的系统在周期性更换验证者委员会时，现有方案要么必须先等待决定新委员会的区块完全最终化，要么要求新旧委员会存在成员重叠或联合签名。本文提出面向 <code>Fast-HotStuff</code> 的换届协议 <code>Torch</code>，首次在<b>既不依赖最终性门控也不要求委员会重叠或联合认证</b>的前提下完成换届：协议仅在每块附加 O(log height) 比特元数据，通过派生自快照的“认证过渡尝试”触发换届，确保每个委员会的定义数据在其认证首个自有区块前即已最终化。<code>Torch</code> 在任意多纪元边界上保持异步安全与部分同步活性，换届<b>不增加通信轮次</b>且 O(n²) 额外消息仅限过渡尝试；仿真显示其在长时间最终性停滞期间仍能持续认证交易，并显著缩短恢复阶段的交易最终性延迟。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Formal Modeling and Verification of BEEFY, a Protocol for Supporting Light Clients</div>
+<div style="color:#6b7280;font-size:13px;">Daniel O. Dirdal, Leander Jehl, Bhargav Nagaraja Bhatt, Hein Meling, Nejm Saadallah ｜ arXiv:2612.22346（2026-12-14 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.22346" style="color:#2563eb;">arxiv.org/abs/2612.22346</a></div>
+<p style="margin:6px 0 0;">Polkadot 部署的 <code>BEEFY</code> 协议运行在最终性层之上，为轻客户端与跨链桥生成简洁的已最终化区块认证证明，其正确性直接关乎跨链状态安全。作者使用 TLA+ 形式化建模并用 TLC、Apalache 及 TLA+ 证明系统（TLAPS）完成全参数空间的机器认证证明：建模过程首先在 <b>Polkadot 官方非正式规范中发现了可导致死锁的缺陷</b>（修正规范与实际代码规避了该问题）。安全性与活性证明表明，即使在异步网络下，携带下一轮验证者集合的区块仍会按序获得认证且诚实节点最终必然接受；但普通区块在异步下可能永久得不到认证，且即便在有界延迟的同步网络中，<b>主动投票的恶意验证者仍可令认证进度无限落后于最终化，使轻客户端长期停留在陈旧视图</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. ListFold: Field-Agnostic Polynomial Commitment with Improved Mutual Correlated Agreement</div>
+<div style="color:#6b7280;font-size:13px;">Ignacio Cascudo, Daniele Cozzo, Dario Fiore, Antonio Guimarães, Aoxuan Li ｜ arXiv:2612.20259（2026-12-12 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.20259" style="color:#2563eb;">arxiv.org/abs/2612.20259</a></div>
+<p style="margin:6px 0 0;">基于可折叠线性码的领域无关多项式承诺（如 Basefold）因不依赖特定有限域而在后量子与通用 zkVM 栈中备受关注，但其查询次数与证明体积长期受限于互相关一致（mutual correlated agreement）的可靠性半径。本文提出 <code>ListFold</code>，针对相对最小距离为 Δ 的可折叠线性码，证明了在折叠前满足 3 次随机消息多项式求值的候选者可在<b>高达 Johnson 半径 δ &lt; 1 − √(1 − Δ) 的范围内保持互相关一致</b>，从而大幅收紧折叠协议的查询复杂度。在相同可折叠码与码率 1/16 下与 Basefold 对比，<code>ListFold</code> 在 12 变量时将<b>证明体积最多缩小 3.3 倍</b>，在 22 变量时将一致性查询从 255 次降至 83 次并带来 <b>1.7 倍验证加速</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. PANCAKE: A SNARK with Plonkish Constraints, Almost-Free Additions, No Permutation Check, and a Linear-Time Prover</div>
+<div style="color:#6b7280;font-size:13px;">Yuxi Xue, Peimin Gao, Xingye Lu, Man Ho Au ｜ PKC 2027 / IACR ePrint 2026/212（2026-02-10 提交，12-15 最新修订）｜ <a href="https://eprint.iacr.org/2026/212" style="color:#2563eb;">eprint.iacr.org/2026/212</a></div>
+<p style="margin:6px 0 0;">现有 Plonkish 线性时间 SNARK（如 HyperPlonk）需要为加法门分配显式见证并额外运行置换检查来强制门间连线约束，在算术密集型电路中带来显著证明开销。本文提出带电路特定设置的线性时间 SNARK <code>PANCAKE</code>：将连线约束与加法门约束统一合并为一族通用线性约束，并仅通过<b>单次 sumcheck 协议</b>完成强制校验，从而彻底移除独立置换检查、实现“近乎零成本”的加法门并大幅压缩见证规模，同时保留对高次自定义门的完整支持。在 2<sup>22</sup> 门规模（其中一半为加法门）的基准电路上，<code>PANCAKE</code> 相对 HyperPlonk 取得 <b>1.85 倍（单线程）与 2.12 倍（32 线程）证明加速</b>，同时输出更小证明体积并保持相当的验证耗时。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Fast Post-Quantum Ring Signature from Power Residue PRFs with QROM Security</div>
+<div style="color:#6b7280;font-size:13px;">Xinyu Zhang, Ziyi Li, Ron Steinfeld, Raymond K. Zhao, Joseph K. Liu, Tsz Hon Yuen ｜ IACR ePrint 2025/1841（2025-10-06 提交，12-15 最新修订）｜ <a href="https://eprint.iacr.org/2025/1841" style="color:#2563eb;">eprint.iacr.org/2025/1841</a></div>
+<p style="margin:6px 0 0;">环签名是隐私转账与匿名凭证的核心原语，但现有后量子环签名陷入两难：高效方案多仅在经典随机预言机模型（ROM）下分析，而具备量子随机预言机模型（QROM）证明的方案动辄数兆字节或归约过松无法选出具体参数。本文基于幂剩余伪随机函数构造 <code>PegaRing</code>，首次将实用性能与<b>具体参数化的 QROM 可证安全</b>结合：在 128 位安全等级、环规模 1,024 下，<b>签名仅 21 KB（比此前最小的具体参数 QROM 方案缩小 114 倍）</b>，签名耗时 4.062 毫秒、验证 1.804 毫秒，较仅在经典 ROM 下安全的 SOTA VOLE-in-the-head 环签名分别快 2.82 倍与 6.47 倍；按首个消息相关 Fiat–Shamir 挑战划分离线/在线阶段后，<b>在线签名仅需 0.011 毫秒（提速超 690 倍）</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026</div>
+<div style="color:#6b7280;font-size:13px;">Saurabh Kumar, Marisha Sahay ｜ arXiv:2612.21075（2026-12-13 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.21075" style="color:#2563eb;">arxiv.org/abs/2612.21075</a></div>
+<p style="margin:6px 0 0;">当钱包密钥生成漏洞被披露时，单纯升级软件无法保护已生成的弱密钥，比特币冷存储持有者必须上链迁移资金；但学界此前只统计过弱密钥数量与被盗金额，缺乏对持币人真实轮换行为的计量。作者追踪截至区块 978,255（2026 年 11 月 30 日）的 13 年链上历史，将受影响脚本类型与创建窗口的休眠花费同未受影响对照组及安慰剂日期比对，发现<b>持币人仅在发生真实盗币时才会迅速响应</b>：2013 年 Android 随机数警报首周清扫上升 3.177 倍，2026 年 Coldcard 盗币事件中受影响单签花费激增 4.349 倍、<b>30 天超额迁移达 114,003.48 BTC</b>（半数在第 3 天前完成，而攻击者在当天就拿走了大部分被盗币；2-of-3/3-of-5 P2WSH 多签金库直到第 5–6 天才陆续迁移，但全程零失窃）。相比之下，无已知盗币的 2023 年广谱漏洞 <code>Randstorm</code> 未引发高于检测下限的休眠轮换——这一实证结论对评估未来比特币后量子强制迁移窗口具有直接警示意义。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Measuring Stablecoin Activity Under Hybrid Accounts: Classification, Counting Granularity, and Out-of-Time Stability on Ethereum</div>
+<div style="color:#6b7280;font-size:13px;">Zhang Sheng, Benrui Chen, Shengrong Zhu, Yiran Huang, Shengchen Duan, Shen Wang ｜ arXiv:2612.22128（2026-12-14 提交，12-15 发布）｜ <a href="https://arxiv.org/abs/2612.22128" style="color:#2563eb;">arxiv.org/abs/2612.22128</a></div>
+<p style="margin:6px 0 0;">链上分析长期以“地址是否含字节码”区分普通钱包与智能合约，但以太坊 Pectra 升级（<code>EIP-7702</code>）允许私钥钱包挂载委托字节码，使同一混合地址在不同统计口径下被划入相反阵营。本文在 598 个分层主网区块（91,859 条 USDT/USDC/DAI 日志）重建事件发生时刻状态，结合 8 周预注册样本外验证与 6 款下游数据产品审计，发现仅改变委托钱包归因规则就会<b>将 USDT 合约侧日志占比从 55.94% 翻转至 36.34%</b>；在样本外测试中，常见“过滤 1 美元以下粉尘、按交易加权或看净流量”均非万能保护（被重分类日志占可分类 USDC 交易量的 34.67%，+80 条净转移背后掩盖了 2,072 次进出）；在某下游固定小时级 PYUSD 查询中，仅剔除两个委托地址便使<b>重算总流入骤降 62.74%、净流出幅度萎缩近 90%</b>，据此作者提出面向可审计链上度量的四维审查框架。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>协议设计正把“女巫拆分、换届停滞与恶意投票滞后”纳入一等形式化约束</b>：从 FC 2027 划定抗女巫出块权竞赛的精确阈值，到 Torch 消除链式 BFT 换届的最终性阻塞，再到 BEEFY 形式化证明揪出官方规范死锁与同步下的轻客户端滞后漏洞，底层共识与跨链基础设施正补齐动态运行边界。二是 <b>零知识与后量子密码进入“理论半径收紧 + 硬件/编译器加速”双轮驱动</b>：ListFold（Johnson 半径 3.3 倍体积压缩）、PANCAKE（无置换检查 2.12 倍加速）与 PegaRing（QROM 21 KB 环签名）在算法层刷新纪录，顺带提及的 ALCHEMY 更把格基 SNARK（LaBRADOR）的 GPU 吞吐拉高约 100 倍。三是 <b>链上实证持续提醒协议升级与应急运维的“人因与统计盲区”</b>：比特币 13 年密钥轮换数据表明“无实损的预警难以驱动冷钱包迁移”（这对后量子迁移规划尤为关键），而 EIP-7702 混合账户则已实质性改写了以太坊稳定币与下游看板的度量基准。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/391（12-15 修订，Alessandro Chiesa、Giacomo Fenzi 等提出面向约束交织线性码的零知识 IOPP，在可忽略开销下补齐现有最优编码 IOP 的隐私保护与逐轮直提取可靠性）；arXiv:2612.22348（12-15 发布，<code>ALCHEMY</code>：面向格密码的 MLIR 自动并行 GPU 编译框架，Kyber/Dilithium 端到端超越 NVIDIA cuPQC 1.30×/1.10×，并首次给出格基 SNARK <code>LaBRADOR</code> 的高效 GPU 实现、吞吐达 CPU 的约 100 倍）；arXiv:2612.20927（12-15 发布，<code>RelPay</code>：对 x402、MPP、AP2、ACP、UCP、TAP、Solana Pay 七大 AI 代理支付协议族进行全生命周期关系安全审计，围绕 18 项不变量挖出 22 项安全与互操作缺陷）；arXiv:2612.21747（12-15 发布，<code>ChronosDet</code>：利用历史资金谱系图与代码指纹图实现部署即检测的 Rug Pull 识别，无显式代码风险样本上 F1 达 96.72%，远超竞品均值 34.89%）；arXiv:2410.01107（AsiaCCS ’27 录用、12-15 v4 修订，<code>Count of Monte Crypto</code>：分析跨链桥 2,000 万笔交易，验证“跨链资金流入流出守恒不变量”可在线拦截 2021–2023 年全部已知 26 亿美元桥攻击）；arXiv:2612.20473（12-15 发布，Markku-Juhani O. Saarinen 记录中国新一代商用密码算法 NGCC 首轮 119 个候选算法公开首周即被 AI 代理辅助密码分析挖出 191 项有效问题、含 78 项严重漏洞）。</p>
+</div>
+
+</div>
+</body></html>
