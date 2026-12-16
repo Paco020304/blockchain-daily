@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 17 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 17 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期四 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：公链隐私、后量子底座与形式化验证正在同步突破“理论假定与工程落地”的关键临界点——隐私与共识侧，以太坊 L2 Miden 以“持久化账户 + 异步票据 + 客户端证明”的混合状态模型将隐私账户验证开销从 O(N) 压至 O(log N)，FC 2027 推翻经典最优自私挖矿上界截断证明并给出确定性平稳最优策略，微软 CCF 借助 Lean + AI 代理证明与 CI 轨迹验证在生产代码中挖出 7 个漏网漏洞；后量子侧，Ghoshal、Yuval Ishai 等人首次给出覆盖全部 NIST Classic McEliece 参数集的经典准多项式时间 n<sup>O(log n)</sup> 区分器并延展至启发式密钥恢复，比特币实证研究显示 716 万枚（36%）公钥暴露 BTC 在 6 次量子风险事件后几乎零预防性迁移（增幅低于 0.11 个百分点），PKC 2027 则落地首批纯哈希/对称原语盲（多）签名；ZK 隐私与底软验证侧，zk-BAN 将离线移动端匿名黑名单非撤销证明压至 4.69 秒（较 SNARKBlock/ALPACA 提速 872 倍与 61,000 倍），而 Lean 4 从 Sail ISA 到 ELF 字节的端到端证明揪出 GCC 14.2.0 在 RV64IM 上向 OpenSSL/libsodium 无分支密码代码注入的秘密相关分支。</p>
+
+<p style="margin:0 0 18px;">本期基于 <b>arXiv 12 月 16 日（星期三）常规新批次</b>与 <b>IACR ePrint 12 月 16 日最新修订批次</b>。<b>第一条主线是隐私执行层与共识工程的“复杂度降维与持续排雷”</b>：<code>Miden</code> 打破“隐私账户必须全局 O(N) 扫描、UTXO 难以账户编程”的二分法，<code>FC 2027</code> 论文修正了自私挖矿经典截断模型的边界奖励漏洞，<code>CCF</code> 则把“AI 生成 Lean 证明 + CI 轨迹校验”变成生产共识代码的常规防线。<b>第二条主线是后量子体系的“密码分析冲击与迁移冷现实”</b>：历史上最古老的后量子加密方案 <code>Classic McEliece</code> 遭遇首个经典 <b>n<sup>O(log n)</sup> 准多项式区分攻击</b>，<code>PKC 2027</code> 补齐最保守对称假设下的纯哈希盲多签，而比特币全网数据印证 <b>36% 公钥暴露币量在宏观量子预警下几乎纹丝不动</b>（与昨日 Coldcard 盗币迁移实证形成鲜明互证）。<b>第三条主线是匿名凭证与底层密码库的“端侧可验证化”</b>：<code>zk-BAN</code> 让手机端离线非撤销证明提速最高 <b>61,000 倍</b>，<code>RV64IM X25519</code> 端到端机器证明则直指编译器优化破坏常时间保证的隐蔽风险。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">比特币公钥暴露与量子预警实证</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">716 万 BTC（36%）</div>
+<div style="font-size:12px;color:#6b7280;">6 次量子事件迁移增幅 &lt;0.11% · 特定钱包漏洞披露增至 ~3 倍</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">匿名黑名单非撤销证明（zk-BAN）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">提速 61,000 倍</div>
+<div style="font-size:12px;color:#6b7280;">离线移动端 4.69 秒出证 · 较 SNARKBlock 快 872 倍 / ALPACA 61,000 倍</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Classic McEliece 准多项式密码分析</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">n<sup>O(log n)</sup> 区分器</div>
+<div style="font-size:12px;color:#6b7280;">首个经典准多项式攻击 · 覆盖全部 NIST 参数集并延展至密钥恢复</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 17 日（星期四）7 时左右。<b>arXiv 最新常规列表已更新至 2026 年 12 月 16 日（星期三）批次</b>；IACR ePrint 于 12 月 16 日（UTC）录得 <b>15 篇历史论文修订</b>（当日无新批准编号），近 3 天（<code>days/3</code>）共 <b>45 条</b>、近 7 天（<code>days/7</code>）共 <b>100 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月16日周三批次）</td><td style="text-align:right;padding:8px 4px;">39</td><td style="text-align:right;padding:8px 4px;">74</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月16日周三批次）</td><td style="text-align:right;padding:8px 4px;">27</td><td style="text-align:right;padding:8px 4px;">49</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月16日周三批次）</td><td style="text-align:right;padding:8px 4px;">5</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月16日周三批次）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">11</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月16日周三批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">25</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月16日新批准 / 当日修订合计）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">15</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">45 / 100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2025-11-14 至 2026-12-15</b>（其中 3 篇为 arXiv 12 月 16 日首发新投稿/交叉列表，5 篇为 IACR ePrint 12 月 16 日发布最新修订的论文）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 10—16 日）日报去重，不重复展开已推荐或顺带提及的论文：今日 arXiv 修订批次中出现的 <code>FALCON QROM 安全界</code>（arXiv:2611.33666，其 ePrint 版本已于 12 月 15 日推荐）已跳过。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“隐私执行层、共识博弈与持续形式化验证 → 后量子密码分析、抗量子原语与比特币迁移实证 → 零知识匿名撤销与底软常时间机器验证”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Private Accounts Without O(N) Work Through a Hybrid State Model</div>
+<div style="color:#6b7280;font-size:13px;">Philipp Gackstatter, François Garillot, Marti Górny, Adrian Hamelink, Al Kindi, Philippe Laferrière, Robin Salen, Brian Seong, Bobbin Threadbare ｜ IACR ePrint 2026/2709（2026-10-31 提交，12-16 最新修订）｜ <a href="https://eprint.iacr.org/2026/2709" style="color:#2563eb;">eprint.iacr.org/2026/2709</a></div>
+<p style="margin:6px 0 0;">隐私智能合约长期受困于扩展性两难：传统账户余额向量设计为隐藏被修改的账户，每笔隐私转账都需对全局状态执行不可区分更新，导致验证者承担与账户总数成线性关系的 O(N) 工作量；而 UTXO 系统虽通过局部花费验证避免该瓶颈，却难以提供账户式可编程模型。本文指出“账户 vs. UTXO”的常见对立混淆了“状态表示”与“执行模型”两个正交维度，并以以太坊 Layer 2 <code>Miden</code> 为蓝本将其解耦：使用持久化账户承载状态与可编程性、异步票据（notes）完成价值传递、客户端本地生成零知识执行证明。验证者无需重放交易或触碰无关账户状态，只需验证证明并更新状态承诺，从而在支持隐私转账与隐私计算的同时，将<b>每笔交易的验证者工作量压缩至账户规模的对数级 O(log N)</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Revisiting Optimal Selfish Mining: Revenue Bounds and Optimal Stationary Policies</div>
+<div style="color:#6b7280;font-size:13px;">Suhyeon Lee ｜ FC 2027 / arXiv:2612.24760（2026-12-15 提交，12-16 发布）｜ <a href="https://arxiv.org/abs/2612.24760" style="color:#2563eb;">arxiv.org/abs/2612.24760</a></div>
+<p style="margin:6px 0 0;">Sapirshtein 等人将比特币最优自私挖矿建模为无限状态马尔可夫决策过程，并用仅在截断边界奖励不同的两个有限截断模型逼近其收益上下界，成为 PoW 激励分析的经典基石。本文构造反例指出，原研究的<b>上界截断模型实际上可能低估未来收益</b>——因为其证明隐含假设攻击者采用公链并开启新周期的平均时间为有限值，而模型本身并未施加该约束。作者修正了边界奖励并严格证明：原策略类中任何无限平均周期策略的相对收益均为零，界定了两类截断模型最优平均收益的差距并确认原报告上界在重检案例中依然有效，同时<b>认证了更紧的收益界并证明存在确定性平稳策略可达到最优</b>，还借助经典随机游走停时问题解释了为何该策略难以写出简洁闭式公式。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework</div>
+<div style="color:#6b7280;font-size:13px;">Heidi Howard, Chris Jensen, Amaury Chamayou, Edward Ashton ｜ arXiv:2612.24719（2026-12-15 提交，12-16 发布）｜ <a href="https://arxiv.org/abs/2612.24719" style="color:#2563eb;">arxiv.org/abs/2612.24719</a></div>
+<p style="margin:6px 0 0;">传统形式化方法因极高的人力与专家门槛，往往难以跟上生产级分布式共识系统的持续迭代。微软开源联盟链/机密计算平台 <code>Confidential Consortium Framework（CCF）</code> 团队提出“轻巧形式化验证（smart casual verification）”工作流：用 <code>Lean</code> 编写分布式协议规范，利用 <b>AI 代理在数小时内生成协议正确性的机器验证证明（代码演进后证明修复仅需数分钟）</b>，并通过轨迹验证（trace validation）把 Lean 规范直接锚定到生产代码。该流程已完整接入 CCF 的持续集成（CI）流水线，确保任何实质性变更合并前都与已验证性质保持一致，并已<b>在真实代码库中挖出 7 个此前验证手段未能发现的实现漏洞</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Quasipolynomial Cryptanalysis of the McEliece Cryptosystem (or: PIR Meets McEliece)</div>
+<div style="color:#6b7280;font-size:13px;">Ashrujit Ghoshal, Yuval Ishai, Aayush Jain, Nuozhou Sun ｜ IACR ePrint 2026/1630（2026-08-07 提交，12-16 最新修订）｜ <a href="https://eprint.iacr.org/2026/1630" style="color:#2563eb;">eprint.iacr.org/2026/1630</a></div>
+<p style="margin:6px 0 0;">基于二元 Goppa 码的 McEliece 公钥加密诞生近半个世纪，一直是抗量子密码中最具保守声誉的候选体系之一。本文给出首个面向标准 <code>Classic McEliece</code> 渐近区间（码长 n、扩域次数 m=Θ(log n)、Goppa 次数 t=Θ(n/log n)）的<b>经典准多项式时间 n<sup>O(log n)</sup> 公钥区分器</b>，以 1−o(1) 的压倒性优势将其公钥与均匀随机矩阵区分开来；该区分器直接适用于 <b>NIST 标准化进程中的所有 Classic McEliece 参数集</b>，并大幅改进了具体攻击复杂度估计。作者由代数局部可解码码构造双高效 PIR 的失败尝试切入，进一步将可证区分器扩展为启发式 <b>n<sup>O(log n)</sup> 密文解密与等价密钥恢复攻击</b>——其中密钥恢复复杂度更逼近区分器，可能对 NIST 安全等级评估产生实质影响。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Public warnings elicit little precaution against Bitcoin's quantum vulnerability</div>
+<div style="color:#6b7280;font-size:13px;">Yulin Liu ｜ arXiv:2612.23015（2026-10-07 提交，12-16 交叉列表发布）｜ <a href="https://arxiv.org/abs/2612.23015" style="color:#2563eb;">arxiv.org/abs/2612.23015</a></div>
+<p style="margin:6px 0 0;">一旦量子计算机攻破椭圆曲线签名，比特币账本上已暴露公钥的币将面临直接盗取风险；截至 2026 年 9 月，全网约有 <b>716 万枚 BTC（占总供应量 36%）</b>处于暴露状态，其中约 60% 存在近期活跃控制的链上迹象，迁至新地址仅需一笔普通手续费且区块空间并非瓶颈。作者以 2024—2026 年间六次量子风险事件（含两次引发强烈公众关注的事件）为自然实验，发现<b>无论高关注度还是常规量子预警均未引发任何可检测的预防性迁移，合并六次事件可排除超过 0.11 个百分点的迁移效应</b>。与之形成鲜明对比的是，当漏洞披露具体到持币人可确认自家钱包受影响时，相关密钥群的迁移率跃升至同期反事实基线的<b>约 3 倍</b>——这为公链后量子治理与强制迁移时间表敲响了现实警钟。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Hash-Based Blind (Multi)Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Diego de Estrada, Javier Herranz, Hugo Louiso ｜ PKC 2027 / IACR ePrint 2025/2097（2025-11-14 提交，12-16 最新修订）｜ <a href="https://eprint.iacr.org/2025/2097" style="color:#2563eb;">eprint.iacr.org/2025/2097</a></div>
+<p style="margin:6px 0 0;">纯哈希签名仅依赖哈希函数与伪随机函数等久经考验的对称原语，在所有后量子签名路线中具备最保守的安全假设，但将其扩展到匿名支付与电子现金所需的盲签名乃至盲多签一直缺乏成熟方案。本文实例化 Fischlin 通用盲签名构造，在可编程随机预言机模型（PROM）下完成严格安全证明，并进一步扩展为<b>盲多签（blind multisignatures）</b>，给出首批<b>完全基于对称密码/哈希原语的盲（多）签名方案</b>。作者实现了三组概念验证原型并评估开销，为不愿押注结构化格或编码假设的后量子隐私支付与匿名代币发行提供了底层原语选项。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. zk-BAN: An Anonymous Blocklisting System with Efficient Non-Revocation Proving</div>
+<div style="color:#6b7280;font-size:13px;">Kosei Akama, Yoshimichi Nakatsuka, Koichi Moriyama, Keisuke Uehara ｜ IACR ePrint 2026/2274（2026-09-30 提交，12-16 最新修订）｜ <a href="https://eprint.iacr.org/2026/2274" style="color:#2563eb;">eprint.iacr.org/2026/2274</a></div>
+<p style="margin:6px 0 0;">在链上匿名凭证与抗女巫合规系统中，匿名黑名单允许服务端拉黑作恶者而不破坏诚实用户隐私，但现有方案在离线用户重连或移动端设备上证明“未被撤销”的开销极高，制约了大规模落地。本文提出 <code>zk-BAN</code>，通过精细过滤撤销列表与部分统一哈希标签消除重复零知识计算，将<b>非撤销证明的计算瓶颈从新增黑名单条目数 δ<sub>L</sub> 降至服务发现滥用的周期数与每周期最大会话数之积 T × K</b>。在包含真实移动应用与服务端的原型实现中，<code>zk-BAN</code> 在大规模仿真负载下仅需 <b>4.69 秒</b>即可完成证明，对离线用户的证明速度<b>较 SNARKBlock 快 872 倍、较 ALPACA 快 61,000 倍</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. From Sail Bytes to ELF Bytes: End-to-End Constant-Time X25519 on RV64IM</div>
+<div style="color:#6b7280;font-size:13px;">Keiya Komine ｜ IACR ePrint 2026/3295（2026-12-10 提交，12-16 最新修订）｜ <a href="https://eprint.iacr.org/2026/3295" style="color:#2563eb;">eprint.iacr.org/2026/3295</a></div>
+<p style="margin:6px 0 0;">在缺乏条件移动指令的 RISC-V（<code>RV64IM</code>）处理器上（广泛用于硬件钱包与 RISC-V 证明执行环境），使用 GCC 14.2.0 <code>-O3</code> 编译所谓“无分支”C 密码代码竟会向 <code>OpenSSL 3.0.13</code> 与 <code>libsodium 1.0.22</code> 注入秘密相关分支——其中 OpenSSL 密钥生成在总退休指令数完全一致的伪装下，跨越 30 个分肢菱形分支泄漏秘密。作者仅依赖 Lean 4 的三条标准公理，构建了 <b>7,776 字节位置无关 RV64IM X25519 二进制库</b>，以内核内 Sail 字节验证器把官方 <code>sail-riscv</code> ISA 规范一直打通到最终 ELF 字节的统一冯·诺依曼常时间执行，并经三个独立 Lean 4 内核离线重放验证；实测变量基点标量乘退休指令数<b>比四组 C 基线少 7.3%–48.6%，代码体积较 OpenSSL 与 libsodium 分别缩小 6.1 倍与 6.3 倍</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>“架构解耦 + AI 辅助机器验证”正在重塑公链与密码工程的成本曲线</b>：Miden 用混合状态模型把隐私账户验证从 O(N) 降到 O(log N)，微软 CCF 用“Lean 规范 + AI 代理数小时出证 + CI 轨迹校验”抓出 7 个生产共识漏洞，而 RV64IM X25519 端到端证明则把常时间保障直接钉死在 ELF 机器码上，避免被编译器优化暗中击穿。二是 <b>后量子迁移同时面临“密码分析加速”与“持币人惯性”双重夹击</b>：一边是 Classic McEliece 遭遇首个经典 n<sup>O(log n)</sup> 区分攻击、提醒业界不宜把任何单一后量子假设视为绝对保险（纯哈希盲多签因此更具保守价值），另一边是比特币 716 万枚暴露币量在 6 次量子警报下几乎零迁移，说明未来 L1 后量子升级绝不能只靠用户自觉。三是 <b>零知识隐私正加速向真实端侧与合规场景收敛</b>：zk-BAN 让离线手机端非撤销证明跨入秒级（4.69 秒），与顺带提及的 AMM 价格带执行、Solidity 批量结算聚合一道，把前沿密码学与机制设计进一步推向生产可用。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/2938（12-16 修订，Shafik Nassar、Brent Waters 基于多项式安全 iO 与 Key-Accumulative PRFs，首次在 Ring-LWE / DDH / 群作用等静态后量子假设下构造自适应安全多方非交互密钥交换 NIKE）；ePrint 2024/1769（EUROCRYPT 2026 重大修订、12-16 更新，Pierre-Alain Fouque、Eike Kiltz 等用 Rényi 散度补齐 Falcon 在经典 ROM 下的首个形式化安全证明，并指出 Falcon-512 仅勉强达到 120 位安全）；ePrint 2026/1745（PKC 2027、12-16 修订，给出面向超抢跑敌手的轮数保持计算安全 MPC 编译器）；arXiv:2612.23034（12-16 交叉发布，证明完整价格带在 AMM 执行调度中对已实现成本观测具有严格 Fisher 信息优势，降低最优执行校准复杂度）；arXiv:2612.23000（12-16 交叉发布，提出保持批量授权与逐条审计语义的收款人聚合执行变换，在 1,024 笔/102 收款人场景下将 Solidity 生命周期 gas 降低 44.93%–54.33%）；arXiv:2612.24596（12-16 发布，<code>ZK-HMC</code> 将零知识硬件验证从组合等价拓展到时序模型检测，支持最高 43,270 个 AND 门电路的无界安全零知识认证）；arXiv:2512.12989（ASSURE-AI 2027 / IEEE SANER 2027、12-16 v4，评测编程代理将 Go 签名器从 RSA 迁移至 ML-DSA-44 的互操作风险，揭示本地自签自验通过但外部验证失败的常见陷阱）。</p>
+</div>
+
+</div>
+</body></html>
