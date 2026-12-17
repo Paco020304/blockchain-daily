@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 18 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 18 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期五 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子迁移正从“宏观口号与单点算法”进入“链上巨鲸行动、硬件二阶攻防与跨链协议落地”的实战深水区——比特币 17 年密钥级实证显示，在 12 项历史里程碑均无显著迁移后，2026 年 12 月上旬美国政府预警叠加开发者表态在两周内触发了 878,277 BTC 的暴露币量急降（92.2% 来自 ≥100 BTC 大额与复用地址，而 98.8% 的早期 P2PK 依然沉睡）；密码学与硬件侧，PKC 2027 的 GATOR 首次用 MPC-in-the-Head 给出通用群作用后量子适配器签名（LESS/MEDS/ALTEQ 预签名约 25 KiB、&lt;100 毫秒，CSI-FiSh 仅约 4 KiB），CELeReS 借规范提升绕开已被攻破的密钥复用机制实现可抗量子的对数级可链接环签名，而统一 ML-KEM/ML-DSA 一阶掩码 FPGA 在零一阶泄漏下仍被同周期份更新的二阶侧信道以 900 万条功耗迹恢复完整 ML-KEM-768 私钥；共识与 AI 基础设施侧，7 个异步拜占庭秘密共享（AVSS/ACSS）协议的统一 Rust 评测揭示乐观/投诉路径故障恢复可吞噬超 40% 峰值吞吐，OPODIS ’26 刻画了认证拜占庭通信中统计信息存活的精确信息论边界，而 AuTHENA 与以太坊基金会参与的算力审计模型则分别以无长效密钥 ZK 授权令牌与 GPU 内存/链路耗尽挑战为 AI 代理与去中心化算力补上可验证信任底座。</p>
+
+<p style="margin:0 0 18px;">本期基于 <b>arXiv 12 月 17 日（星期四）常规新批次</b>与 <b>IACR ePrint 12 月 17 日最新修订批次</b>。<b>第一条主线是后量子链上生态的“现实分层与协议补齐”</b>：最新 <code>BIP 362</code> 密钥级追踪直接续写了昨日的比特币量子迁移故事——截至 11 月底暴露币量仍攀升至 <b>724 万 BTC（35.96%）</b>，但在 12 月初官方预警后骤降 <b>878,277 BTC</b>，证明大户停用地址复用可迅速压缩风险，却动摇不了近三分之一沉睡币的结构性难题；与此同时，<code>GATOR</code> 为跨链原子交换与支付通道补齐后量子适配器签名，<code>CELeReS</code> 修复了格/编码群作用可链接环签名的历史安全裂口，而 <b>ML-KEM/ML-DSA 掩码 FPGA 的二阶功耗攻击</b>则再次敲响硬件实现警钟。<b>第二条主线是拜占庭底层原语的“系统代价与信息论极限”</b>：<code>AVSS/ACSS</code> 七协议同台评测表明仅看消息复杂度无法预测真实延迟，<code>OPODIS ’26</code> 则从信息论上精确界定了“签名只认证发言者而不认证诚实性”的容错边界。<b>第三条主线是 Web3 × AI 的“密码学授权与可验证算力”</b>：摩根大通 AlgoCRYPT 团队的 <code>AuTHENA</code> 用短效 OAuth+DPoP 范围令牌与零知识证明替代交出主密钥，以太坊基金会等研究者则首次给出 GPU 内存/链路耗尽审计的严格误报/漏报界并在 <code>H100</code> 上检出低至 <b>1% 的显存卸载</b>。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">比特币量子暴露币量 12 月急降</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">-878,277 BTC</div>
+<div style="font-size:12px;color:#6b7280;">12 月 1–13 日由 724 万枚降至 636 万枚 · ≥100 BTC 占 92.2% / P2PK 98.8% 未动</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">后量子群作用适配器签名（GATOR）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">~25 KiB / &lt;100 ms</div>
+<div style="font-size:12px;color:#6b7280;">LESS/MEDS/ALTEQ 预签名 &lt;100 毫秒 · CSI-FiSh 仅 ~4 KiB（支持跨链原子交换）</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">ML-KEM/ML-DSA 掩码 FPGA 侧信道</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">900 万条功耗迹</div>
+<div style="font-size:12px;color:#6b7280;">一阶零泄漏下借同周期份更新二阶恢复完整 ML-KEM-768 私钥 · 附验证修复</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 18 日（星期五）7 时左右。<b>arXiv 最新常规列表已更新至 2026 年 12 月 17 日（星期四）批次</b>；IACR ePrint 于 12 月 17 日（UTC）录得 <b>13 篇历史论文修订</b>（当日无新批准编号），近 3 天（<code>days/3</code>）共 <b>43 条</b>、近 7 天（<code>days/7</code>）共 <b>100 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月17日周四批次）</td><td style="text-align:right;padding:8px 4px;">46</td><td style="text-align:right;padding:8px 4px;">85</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月17日周四批次）</td><td style="text-align:right;padding:8px 4px;">25</td><td style="text-align:right;padding:8px 4px;">51</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月17日周四批次）</td><td style="text-align:right;padding:8px 4px;">1</td><td style="text-align:right;padding:8px 4px;">6</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月17日周四批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">8</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月17日周四批次）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">18</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月17日新批准 / 当日修订合计）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">43 / 100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-05-27 至 2026-12-16</b>（其中 3 篇为 arXiv 12 月 17 日首发新投稿，2 篇为 arXiv 12 月 17 日修订版，3 篇为 IACR ePrint 12 月 17 日发布最新修订的论文）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 11—17 日）日报去重，不重复展开已推荐或顺带提及的论文：今日 IACR ePrint 修订批次中出现的 <code>Ring-Bound Linkable Ring Signatures with Constant Online Cost</code>（ePrint 2026/3236，已于 12 月 12 日顺带提及）已跳过。入选 8 篇均为全新条目（其中比特币量子暴露实证 <code>arXiv:2612.26891</code> 为不同研究团队的独立长周期流量追踪，与昨日 <code>arXiv:2612.23015</code> 形成互补与 12 月最新进展衔接）；由于缺乏可靠热度数据，本期按“比特币量子暴露与后量子协议/硬件攻防 → 异步与认证拜占庭底层原语 → AI 代理密码学授权与去中心化算力验证”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009-2026</div>
+<div style="color:#6b7280;font-size:13px;">Saurabh Kumar, Marisha Sahay ｜ arXiv:2612.26891（2026-12-16 提交，12-17 发布）｜ <a href="https://arxiv.org/abs/2612.26891" style="color:#2563eb;">arxiv.org/abs/2612.26891</a></div>
+<p style="margin:6px 0 0;">既有比特币量子风险统计多停留在静态快照或地址级曲线，未能拆解暴露存量的流入与流出。本文依据草案标准 <code>BIP 362</code> 按公钥而非地址为每一笔输出标注暴露高度，逐月追踪 2009 年至 2026 年 11 月的暴露存量（与独立密钥级统计误差在 0.009% 以内）：截至 2026 年 11 月 30 日，暴露币量从 2021 年 1 月的 29.0% 攀升至 <b>724 万 BTC（占总供应量 35.96%）</b>，主要集中在因同密钥其他花费而被原地暴露的复用 SegWit 输出，且 2024—2026 年间 12 项预注册量子里程碑事件均未产生通过多重检验校正的迁移增幅。但在 12 月 1—13 日的补充追踪中，继美国政府预警与开发者表态后，<b>暴露存量急降 878,277 BTC 至 636 万 BTC（31.59%）</b>，其中 ≥100 BTC 大额输出与复用哈希格式分别贡献了 <b>92.2%</b> 的降幅，而早期 P2PK 仍有 <b>98.8%</b> 未被花费——说明仅靠停止地址复用即可在不软分叉的前提下大幅压缩活跃风险，但约三分之一供应量仍沉淀在沉睡币中。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. GATOR: Group Action AdapTOR Signatures via MPC-in-the-Head</div>
+<div style="color:#6b7280;font-size:13px;">Nico Döttling, Manar Mohamed, Riccardo Zanotto ｜ PKC 2027（重大修订）/ IACR ePrint 2026/1067（2026-05-27 提交，12-17 最新修订）｜ <a href="https://eprint.iacr.org/2026/1067" style="color:#2563eb;">eprint.iacr.org/2026/1067</a></div>
+<p style="margin:6px 0 0;">适配器签名（adaptor signatures）是无脚本原子交换、支付通道与链上公平交易的核心原语，允许买方把预签名绑定到公开陈述，卖方补全有效签名上链收款的同时自动向买方暴露对应见证；然而现有实用构造几乎全部绑定在 ECDSA 与 Schnorr 等离散对数签名上，面临后量子迁移断层。本文提出通用框架 <code>GATOR</code>，在高效 <code>MPC-in-the-Head</code> 群作用签名基础上仅作轻量改造即可赋予任意密码学群作用以适配器功能，并支持直接交易群作用离散对数（在特定参数下即底层签名私钥）。作者在多族后量子群作用上完成模块化概念验证：<code>LESS</code>、<code>MEDS</code> 与 <code>ALTEQ</code> 实例实现了<b>约 25 KiB 预签名与低于 100 毫秒的预签名耗时</b>，<code>CSI-FiSh</code> 则在约 4.6 秒预签名耗时下将<b>预签名压缩至约 4 KiB</b>，为后量子跨链与 L2 支付通道补齐了关键公平交换组件。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation</div>
+<div style="color:#6b7280;font-size:13px;">Peio Urrutibeaskoa, Diego Munuera, Patrik Dobias, Lukas Malina, Unai Rioja ｜ arXiv:2612.26575（2026-12-16 提交，12-17 发布）｜ <a href="https://arxiv.org/abs/2612.26575" style="color:#2563eb;">arxiv.org/abs/2612.26575</a></div>
+<p style="margin:6px 0 0;">随着 NIST FIPS 203（<code>ML-KEM</code>）与 FIPS 204（<code>ML-DSA</code>）硬件加速器进入钱包与安全模块部署阶段，一阶布尔掩码（first-order masking）常被用作抵御功耗侧信道的标准防线。本文审计了一款近期提出的统一一阶掩码 ML-DSA/ML-KEM FPGA 架构：尽管未检出可利用的一阶泄漏，但在 ML-KEM 解封装的 Fujisaki-Okamoto 重加密阶段，掩码 <code>Keccak</code> 吸收步骤会在同一时钟周期内同步更新两个秘密份，导致二阶依赖坍缩进单个单变量采样点，并在功耗方差中暴露未掩码消息的汉明重量。作者构造将每个消息比特约化为单个私钥系数的选择密文，仅凭<b>单变量二阶 CPA（900 万条功耗迹）加密钥枚举即恢复完整 ML-KEM-768 私钥</b>，同时提出并实验验证了一种无需改动掩码方案、仅随机化吸收前状态的低成本防护对策，证明对后量子硬件而言“一阶掩码只是必要而非充分条件”。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. On Canonical Liftings, Group Actions, and Linkable Ring Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Alessandro Budroni, Giuseppe D'Alconzo, Leonardo Errati, Edoardo Persichetti ｜ IACR ePrint 2026/1348（2026-06-30 提交，12-17 最新修订）｜ <a href="https://eprint.iacr.org/2026/1348" style="color:#2563eb;">eprint.iacr.org/2026/1348</a></div>
+<p style="margin:6px 0 0;">可链接环签名（linkable ring signatures）是隐私支付防双花与匿名治理的核心原语，但此前主流群作用构造所依赖的 Beullens 等人（ASIACRYPT ’20）密钥复用链接机制已被相继证明在线性码等价（ASIACRYPT ’24）与格同构（CiC ’25）群作用上不安全。本文抽象出群作用的<b>规范提升（canonical lifting）</b>框架，推广了 LESS 签名中压缩体积的规范形式技术，并在此之上构造出无需密钥复用机制的 Sigma 协议与<b>对数级签名体积的可链接环签名</b>，且在抽象框架层完成统一安全证明。作者基于线性码等价群作用实例化出 <code>CELeReS</code> 方案并给出 AVX2 优化 C 实现，在签名体积与实用性能上均与当前前沿后量子环签名保持竞争力，为后量子隐私链扫清了一项关键结构性隐患。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Asynchronous Verifiable and Complete Secret Sharing: From Design Patterns to System-Level Trade-offs</div>
+<div style="color:#6b7280;font-size:13px;">Joachim Bruneau-Queyreix, Martin Zivojinovic, Leo Mendiboure, Tom Claudel, Laurent Réveillère ｜ arXiv:2610.37234（2026-10-27 提交，12-16 v2 / 12-17 发布）｜ <a href="https://arxiv.org/abs/2610.37234" style="color:#2563eb;">arxiv.org/abs/2610.37234</a></div>
+<p style="margin:6px 0 0;">异步可验证与完备秘密共享（<code>AVSS/ACSS</code>）是异步分布式密钥生成（DKG）、抗 MEV 门限加密内存池与 BFT 随机信标的核心基石，但不同论文在分发、验证、批处理与恢复路径上的设计差异令真实系统成本难以横向比较。本文建立系统化设计筛，挑选 <b>7 个代表性异步秘密共享协议并在统一 Rust 框架中实现</b>，于 <code>Grid'5000</code> 集群上对诚实分发者与故障分发者高压场景进行了延迟、吞吐、消息数、带宽与总 CPU 耗时的全面评测。实验表明，<b>仅靠渐近消息复杂度完全无法可靠预测实际延迟</b>，基于乐观执行与投诉恢复的路径在故障触发时可能<b>损失超过 40% 的峰值吞吐</b>，而批处理/打包只有在多个秘密真正共享通信与验证开销时才显著奏效，为链上异步门限基础设施的工程选型提供了直接标尺。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. What Information Survives Authenticated Byzantine Communication?</div>
+<div style="color:#6b7280;font-size:13px;">Arnab Mallick, Indraveni Chebolu ｜ OPODIS ’26（完整版）/ arXiv:2611.30473（2026-11-23 提交，12-16 v2 / 12-17 发布）｜ <a href="https://arxiv.org/abs/2611.30473" style="color:#2563eb;">arxiv.org/abs/2611.30473</a></div>
+<p style="margin:6px 0 0;">在带数字签名的拜占庭分布式网络（如去中心化预言机与共识监控节点）中，诚实节点即便收到大量已认证消息，仍可能无法判断哪些统计事实为真——因为“签名只认证发言者身份，而不认证其诚实性”。本文研究最多 <i>f</i> 个静态拜占庭节点下的同步认证分布式二元假设检验，通过为任意两候选故障集 <i>F</i><sub>0</sub>, <i>F</i><sub>1</sub> 构造<b>认证配对图（authenticated pair graph）</b>，证明了目标节点最优最坏错误概率指数衰减率的精确刻画 <b>E<sub>v</sub><sup>*</sup> = min<sub>|F<sub>0</sub>|,|F<sub>1</sub>|≤f</sub> C<sub>S<sub>v</sub>(F<sub>0</sub>,F<sub>1</sub>)</sub></b>（即剩余连通分量中共用诚实源的 Chernoff 信息）。作者借助跨世界因果路径认证引理证明：即便配对图路径的不同边在不同候选世界中被认证，单份不可篡改的签名记录仍能暴露真实因果链，使同一图论对象同时精确支配不可达性与可达性。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. AuTHENA: Verifiable Identity, Delegation, and Mandates for Autonomous AI Agents</div>
+<div style="color:#6b7280;font-size:13px;">Yue Guo, Harish Karthikeyan, Leo de Castro, Antigoni Polychroniadou, Larry Ray Voss, Jeremy Wimmer, Brenden Lane, Zack Anderson, Sumitra Ganesh ｜ IACR ePrint 2026/3349（2026-12-13 提交，12-17 最新修订）｜ <a href="https://eprint.iacr.org/2026/3349" style="color:#2563eb;">eprint.iacr.org/2026/3349</a></div>
+<p style="margin:6px 0 0;">随着 AI 代理开始代用户操作账户、发起支付并派生子代理，现行部署往往直接交出用户完整凭证，既无法区分人与代理的操作，也难以证明高风险交易经过人类授权（现有 Amazon AgentCore 与 Sierra AI/Meta 的 PAP 方案仍存在缺口）。摩根大通 AlgoCRYPT 团队提出四步可信代理执行框架 <code>AuTHENA</code>：<b>代理本身不持有任何长效密码学密钥</b>，而是凭绑定用户与代理运营方的短效范围令牌（扩展 OAuth 2.0 承载细粒度机器可读授权范围）行动，并在涉及敏感意图数据时结合<b>零知识证明</b>，让验证方确认某笔操作落在授权范围内而无需获知具体敏感参数。团队完成了形式化安全证明与端到端实现（基于 OAuth 2.0 RAR、JWT 与 DPoP 及自然语言转授权范围解释器），可直接兼容现有认证服务器与网关，为链上/链下代理支付与委托风控提供落地范式。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Resource Accounting for AI Verification: A Model of Memory and Link Exhaustion</div>
+<div style="color:#6b7280;font-size:13px;">Luca Zanolini, Pascal Berrang, Wayne Tee, Davide Crapis ｜ arXiv:2612.25954（2026-12-16 提交，12-17 发布）｜ <a href="https://arxiv.org/abs/2612.25954" style="color:#2563eb;">arxiv.org/abs/2612.25954</a></div>
+<p style="margin:6px 0 0;">去中心化 AI 算力网络与算力合约需要验证 GPU 运营方确实只运行了所声明的工作负载，此前提出的纯软件“内存耗尽”与“链路耗尽”挑战却一直缺乏严格的误报率与漏报率分析。以太坊基金会等研究者构建了涵盖两类检验的通用定时内存挑战模型，针对敌手将显存卸载至慢速存储、压缩或按需重算等作弊策略给出正确应答时间下界，并证明：在已知延迟界下，简单截止时间检验既不误拒诚实节点又对最坏敌手最优，而不可预测时间发起挑战可将检测扩展至间歇作弊。在 <code>H100</code> 服务器实测中，<b>GPU 端计时可检出低至 1% 的显存卸载至主机内存</b>，但跨机远程计时可靠性明显下降，且低成本可重算数据可能绕过检测——为去中心化算力市场的防作弊机制划清了硬件与数据前提。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>后量子迁移的“真实行为曲线”与“硬件/协议双短板”正在同步显影</b>：比特币 17 年密钥级数据表明，常规学术预警几乎无法撼动暴露存量，但 2026 年 12 月初官方预警叠加开发者表态在两周内促使大户迁走 878,277 BTC（与此同时顺带提及的 Pre-Q-Day Watch 也追踪到 3,307 个站点仍挂在浏览器即将不信任的 P-256 CA 链上）；在技术侧，GATOR 与 CELeReS 补齐了跨链原子交换与隐私环签名的后量子关键拼图，但统一 ML-KEM/ML-DSA FPGA 的二阶侧信道与 VDOO / HPPK 的新密码分析再次证明，从标准算法到安全硬件与新候选方案仍处处暗藏陷阱。二是 <b>拜占庭基础设施正在把“纸面复杂度”还原为“系统与信息论硬边界”</b>：7 个异步 AVSS/ACSS 协议的 Rust 同台评测揭示故障恢复可吃掉超四成吞吐，OPODIS ’26 则给出了带签名拜占庭通信中统计信息存活的精确充要界。三是 <b>“密码学 × AI 代理 / 去中心化算力”正走向无长效密钥与硬件物理锚定</b>：AuTHENA 用短效范围令牌 + ZK 证明取代裸交私钥，而 H100 显存耗尽模型则把去中心化 AI 算力审计拉回到严格的误报/漏报边界与硬件延迟极限。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：arXiv:2612.26065（12-17 发布，提出带稀疏点修正的位精确 INT8 重量化认证方案，匹配 ONNX Runtime MobileNetV2 全部 15.8 亿输出码并使匹配标量电路与完整数字分类器 ZK 约束分别减少 20.2% 与 18.8%，但未观测到 Groth16 中位证明耗时下降）；ePrint 2026/3298（12-17 修订，给出超奇异椭圆曲线 OneEnd 问题的无条件经典拉斯维加斯算法，期望比特时间 O(p<sup>1/3</sup>L<sup>1+δ/6+o(1)</sup>)、峰值空间 O(p<sup>1/3</sup>L<sup>δ/6</sup>) 比特）；ePrint 2026/2178（12-17 修订，通过修正 Simple/Rectangular MinRank 与混合 Simple–Padded MinRank 攻击证伪 Rainbow 类多变量签名 VDOO 的全部 NIST 参数集）；arXiv:2612.25659（12-17 发布，提出多对数复杂度的格重构攻击 LRA，在普通笔记本上 1 秒内以确定性实验成功率恢复后量子候选 HPPK KEM 私钥）；ePrint 2026/1605（IEEE CSF 2027、12-17 修订，用范畴论与弦图为 Canetti 通用可组合性 UC 建立严格图形化证明框架，可推广至量子计算与 DSL 等非交互式图灵机模型）；ePrint 2025/041（CIC 2025 修订、12-17 更新，借助 SP-MAC-EQ 与无配对同态 MAC 消除密钥验证匿名凭证 KVAC 展示阶段的零知识证明，实现 5 个/2 个群元素的常数级展示体积）；arXiv:2612.25886（12-17 发布，<code>Pre-Q-Day Watch</code> 每日追踪 15,103 个网站的经典密钥交换与 P-256 CA 证书链双暴露——截至 12 月 14 日仍有 32.3% 可达网站停留在经典密钥交换、3,307 个站点位于浏览器 2027 年 3 月 15 日即将不信任的 P-256 CA 链上，首周仅减少 4 个）。</p>
+</div>
+
+</div>
+</body></html>
