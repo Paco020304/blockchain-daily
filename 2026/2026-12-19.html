@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 19 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 19 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期六 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：公链后量子迁移、零知识证明安全与 BFT 共识底座正在同步进入“全网实测算账、原位组合认证与解耦式吞吐跃迁”的工程深水区——后量子侧，首次跨 26 个 AWS 区域、1,000 个节点的 Bitcoin Core 实网评测量化出格签名 HAWK-512 会将 10 分钟出块目标下的链上吞吐从 11.9 TPS 压低至 3.3 TPS（单块交易数降至 0.275 倍、体积增至 2.10 倍），而两项 PKC 2027 重大修订则分别在哈希签名与 VOLE 签名侧双向减负：SPHINCS-PE 借预备周期把在线哈希签名较 FIPS 205 压缩 24%–70%，统一初等向量建模把 SD/PKP 签名加公钥压至 3,341–3,544 字节并构造出 2^20 成员仅 3,673 字节的后量子环签名；ZK 侧，AGM 下首个模块化框架证明未经修改的 Plonk 与 Marlin 原生具备通用可组合（UC）安全且零额外开销，精确雅可比矩阵诊断在 90 秒内判定 Picus 基准 66 个电路中的 61 个（14 秒从普通见证复现 gnark 漏洞并证通 165 万约束 MiMC 链）；共识与抗 MEV 侧，Hyperledger Fabric 继任架构 Chaguar 的 BFT 排序协议 Arma 通过解耦验证/传播与元数据共识在 4 分片 UTXO-CBDC 负载下跑出近 400K TPS，Taj 用上下文多臂老虎机在拜占庭环境下动态切换换主策略实现 LAN 吞吐提升 21%–288%、WAN 延迟减半，VOBE/VOBTE 则以标准模型可验证外包批量门限解密破解加密内存池的算力瓶颈。</p>
+
+<p style="margin:0 0 18px;">本期基于 <b>arXiv 12 月 18 日（星期五）常规新批次</b>（周末无新常规列表）与 <b>IACR ePrint 12 月 18 日最新修订批次</b>。<b>第一条主线是后量子签名的“实网吞吐代价与体积压榨”</b>：KU Leuven 等研究者首次把 <code>HAWK-512</code> 接入 <code>Bitcoin Core</code> 并在千节点跨洲网络实测，证实区块容量衰减是迁移的最大直接成本；与之呼应，PKC 2027 两篇大修分别从纯哈希（<code>SPHINCS-PE</code> 缓存上层证书后在线体积再降 24%–70%）与编码/PKP VOLE 签名（<code>3,341–3,544 B</code> 及 <code>2^20</code> 环签名 <code>3,673 B</code>）持续削薄签名开销。<b>第二条主线是零知识证明的“无痛组合安全与代数排雷”</b>：<code>ePrint 2026/399</code> 直接为已大规模部署的原生 <code>Plonk</code> 与 <code>Marlin</code> 补齐 UC 安全认证，<code>ePrint 2026/1852</code> 则用雅可比线性代数与 Dulmage-Mendelsohn 分块行列式把欠约束电路诊断从“整系统求解器 64 GiB 爆内存”拉回秒级。<b>第三条主线是共识排序与抗 MEV 的“解耦扩容、自适应换主与外包解密”</b>：<code>Arma</code> 将许可链 BFT 排序推上近 <b>400K TPS</b>，<code>Taj</code> 让副本在无中心协调者下自主适配领导者轮换策略，<code>VOBE/VOBTE</code> 则为抗 MEV 加密内存池卸下批量门限解密的本地算力重担。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Bitcoin Core 后量子吞吐实测（HAWK-512）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">11.9 → 3.3 TPS</div>
+<div style="font-size:12px;color:#6b7280;">1,000 节点跨 26 个 AWS 区域 · 单块交易数降至 0.275×、区块体积增至 2.10×</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">Chaguar BFT 排序服务（Arma）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">~400K TPS</div>
+<div style="font-size:12px;color:#6b7280;">7 组织 2 分片超 250K TPS、4 分片近 400K TPS · 较旧版 Fabric 高近两个数量级</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">欠约束 ZK 电路雅可比诊断</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">61 / 66 (90s)</div>
+<div style="font-size:12px;color:#6b7280;">Picus 基准超 Picus(52)/ConsCS(55) · 14 秒复现 gnark 漏洞、证通 165 万约束 MiMC</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 19 日（星期六）7 时左右。因周末无常规新批次，<b>arXiv 最新常规列表停留在 2026 年 12 月 18 日（星期五）批次</b>；IACR ePrint 于 12 月 18 日（UTC）录得 <b>18 篇历史论文修订</b>（当日无新批准编号），近 3 天（<code>days/3</code>）共 <b>43 条</b>、近 7 天（<code>days/7</code>）共 <b>100 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月18日周五批次）</td><td style="text-align:right;padding:8px 4px;">41</td><td style="text-align:right;padding:8px 4px;">90</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月18日周五批次）</td><td style="text-align:right;padding:8px 4px;">21</td><td style="text-align:right;padding:8px 4px;">44</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月18日周五批次）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">12</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月18日周五批次）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月18日周五批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">23</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月18日新批准 / 当日修订合计）</td><td style="text-align:right;padding:8px 4px;">0</td><td style="text-align:right;padding:8px 4px;">18</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">43 / 100</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-02-26 至 2026-12-17</b>（其中 3 篇为 arXiv 12 月 18 日首发新投稿，5 篇为 IACR ePrint 12 月 18 日发布最新修订的论文，含 2 篇 PKC 2027 重大修订）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 12—18 日）日报去重，不重复展开已推荐或顺带提及的论文：今日批次中再次出现的 <code>From Sail Bytes to ELF Bytes: End-to-End Constant-Time X25519 on RV64IM</code>（ePrint 2026/3295，已于 12 月 17 日推荐）、<code>AuTHENA</code>（arXiv:2612.19981，已于 12 月 18 日经 ePrint 2026/3349 推荐）及 <code>UC, Categorically</code>（arXiv:2608.04521，已于 12 月 18 日经 ePrint 2026/1605 顺带提及）均已跳过。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“后量子签名实网评测与体积压缩 → 零知识证明组合安全与电路诊断 → BFT 共识扩容、自适应换主与抗 MEV 加密内存池”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core</div>
+<div style="color:#6b7280;font-size:13px;">Vincent Cautaerts, Kevin Bogner, Varesh Mishra, Tom Van Cutsem, Bart Preneel ｜ arXiv:2612.28210（2026-12-17 提交，12-18 发布）｜ <a href="https://arxiv.org/abs/2612.28210" style="color:#2563eb;">arxiv.org/abs/2612.28210</a></div>
+<p style="margin:6px 0 0;">后量子公钥与签名体积远大于 ECDSA，但其在真实地理分布式 <code>Bitcoin Core</code> 网络中的系统代价此前缺乏实测数据。本文把格签名 <code>HAWK-512</code> 作为新的见证输出类型集成进 Bitcoin Core，并在跨越 <b>26 个 AWS 区域、含 1,000 个节点</b>的私有比特币网络（采用实证拓扑，每方案运行 30 个区块）上与 ECDSA 对照测试。实测表明，满载 HAWK-512 区块容纳的交易数仅为 ECDSA 的 <b>0.275 倍</b>、区块字节体积达 <b>2.10 倍</b>（与比特币权重计费预测吻合），将 10 分钟出块目标下的容量从 <b>11.9 TPS 压降至 3.3 TPS</b>，而单笔交易连接验签耗时反略低（0.88 倍）；作者同时注明 HAWK 已于 2026 年 7 月因密钥恢复攻击退出 NIST 标准化，但该实测框架首次为比特币后量子迁移确立了“区块容量衰减为主导成本”的工程基线。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Prepared Episodes for Short Online Hash Based Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Chongxu Ren, Kaiyi Zhang, Haorui Cui, Hongbo Yu ｜ PKC 2027（重大修订）/ IACR ePrint 2026/1708（2026-08-17 提交，12-18 最新修订）｜ <a href="https://eprint.iacr.org/2026/1708" style="color:#2563eb;">eprint.iacr.org/2026/1708</a></div>
+<p style="margin:6px 0 0;">标准纯哈希后量子签名 <code>SPHINCS+ / FIPS 205 (SLH-DSA)</code> 具备无状态签名与自包含验证优势，但每条签名都必须重复携带 FORS 签名及完整的 WOTS+/Merkle 认证链至长期根，导致链上与带宽开销高昂。本文提出“预备周期签名（prepared-episode signatures）”方案 <code>SPHINCS-PE</code>，在已知消息上界的周期边界处将全局超树切分为上层树与下层树：预备阶段用更少、更高的层级认证边界根并剔除完整签名中的 WOTS+ 块，在线签名仅需沿下层树回溯至边界根，同时保留完整签名的自包含性并允许高频验证方缓存上层证书。与匹配安全级别的 FIPS 205 参数相比，<code>SPHINCS-PE</code> 将完整签名缩小 <b>3%–12%（短签名档）与 25%–40%（快签名档）</b>，缓存上层证书后在线签名更是压缩 <b>24%–48% 与 56%–70%</b>，为区块提议者与通道高频签发等场景提供了更轻量的纯哈希抗量子选项。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Elementary-Vector Modeling for Shorter VOLE-Based Signatures from SD and PKP</div>
+<div style="color:#6b7280;font-size:13px;">Boyuan Gao, Zongyang Zhang, Weihan Li, Jianwei Liu, Jianting Ning ｜ PKC 2027（重大修订）/ IACR ePrint 2026/1722（2026-08-18 提交，12-18 最新修订）｜ <a href="https://eprint.iacr.org/2026/1722" style="color:#2563eb;">eprint.iacr.org/2026/1722</a></div>
+<p style="margin:6px 0 0;">基于 VOLE-in-the-Head 的零知识证明已成为 NIST 额外后量子签名轮次中极具竞争力的构造路线，其中伴随式译码（SD）与置换核问题（PKP）虽依托不同单向函数，却共享“将初等向量压缩为短见证再以低次多项式重构”的建模范式。本文抽象出统一的初等向量编码与重构框架（将既有 SD 与 PKP 建模统摄为特例），并给出更紧的优化编码以削减扩展见证长度与最终签名体积。在 NIST Level-I 安全下，新方案的“签名 + 公钥”总长度分别降至 <b>3,544 字节（SD）与 3,341 字节（PKP）</b>，优于 <code>SDitH v3.0</code>（3,791 B）与 <code>PERK v2.2</code>（3,577 B）；此外，作者还据此构造出支持 <b>2<sup>20</sup> 成员的 3,673 字节后量子环签名</b>，较 CCS ’25（Chiang 等人）缩小 <b>27%</b>、较 ASIACRYPT ’22 的 BLOOM 缩小超 <b>70%</b>，显著推进了抗量子隐私交易的实用性。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. What a Wonderful World: zkSNARKs in the Algebraic Group Model are Universally Composable</div>
+<div style="color:#6b7280;font-size:13px;">Gaspard Anthoine, Dario Fiore, Mahak Pancholi ｜ IACR ePrint 2026/399（2026-02-26 提交，12-18 最新修订）｜ <a href="https://eprint.iacr.org/2026/399" style="color:#2563eb;">eprint.iacr.org/2026/399</a></div>
+<p style="margin:6px 0 0;">真实链上系统中的 <code>zkSNARK</code> 从不孤立运行，而是与跨链桥、隐私池和 Rollup 等协议并发组合，因此需要在通用可组合（UC）框架下严格分析安全性；但此前针对“未经修改的现成 zkSNARK”的 UC 研究要么缺乏模块化、需逐个重证，要么局限于随机预言机模型（ROM）下的对数体积 IOP 方案，漏掉了大量基于代数群模型（AGM + ROM）的常数体积主流系统。本文依托 Jaeger 与 Mohan（CRYPTO ’24）对 AGM 的严格形式化，提炼出一组简洁且接近标准的底层 zkSNARK 性质，证明满足这些性质即可模块化推出原生 UC 安全性。借此框架，作者直接证明<b>已广泛审计和部署的 Plonk 与 Marlin 无需任何改动或额外开销即具备 UC 安全</b>，为依赖这两类证明系统的链上协议省去了昂贵的 UC 编译器改造。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Jacobian Diagnostics for Under-Constrained Zero-Knowledge Circuits</div>
+<div style="color:#6b7280;font-size:13px;">Vijaykumar Singh ｜ IACR ePrint 2026/1852（2026-09-01 提交，12-18 最新修订）｜ <a href="https://eprint.iacr.org/2026/1852" style="color:#2563eb;">eprint.iacr.org/2026/1852</a></div>
+<p style="margin:6px 0 0;">欠约束算术电路允许恶意证明者在同一公开陈述下为关键导线赋予多个合法取值，是 ZK 应用最致命的可靠性漏洞来源，但传统关系型 SMT 求解器常在大型电路上超时或耗尽内存。本文系统研究精确雅可比（Jacobian）线性代数诊断方法，厘清有限域唯一性、不可约分量上的代数相关性与见证局部一阶刚性三者的不等价关系，并证明一旦雅可比矩阵在单个诚实见证处非奇异，其 <b>Dulmage-Mendelsohn 分块行列式</b>即可覆盖所有分量上可能降秩的连续缺陷见证（配合单块双副本查询可补全离散缺陷）。在 Picus 基准集（66 个电路）上，该方法在 <b>90 秒内判定 61 个电路</b>（优于 Picus 的 52 个与 ConsCS 的 55 个）、在求解器超时的 11 个电路中找出 7 个反例且对全部 44 个安全电路零误报（剩余 5 个电路亦在 140 秒内全部判定），并能<b>在 14 秒内从普通见证复现一则 gnark 安全通告的退化输入（单次求解仅 0.02 秒，而整系统求解器耗尽 64 GiB 内存）</b>，甚至证明了含 <b>165 万约束</b>的直链 MiMC 电路全局唯一。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Arma: a high-performance BFT ordering service for Chaguar</div>
+<div style="color:#6b7280;font-size:13px;">Yoav Tock, Hagar Meir, Dor Katzelnick, May Rosenbaum, Natalie Morad, Yacov Manevich ｜ arXiv:2612.27544（2026-12-16 提交，12-18 发布）｜ <a href="https://arxiv.org/abs/2612.27544" style="color:#2563eb;">arxiv.org/abs/2612.27544</a></div>
+<p style="margin:6px 0 0;"><code>Chaguar</code>（原 Fabric-X）是面向高频数字资产交易与 CBDC 场景对 Hyperledger Fabric 的底层重构，其核心瓶颈在于传统排序服务把交易验证、全量传播与共识耦合在同一路径上。本文提出并开源了 <code>Arma</code> 拜占庭容错排序协议（归属 Linux Foundation Decentralized Trust）：将交易验证与数据传播从共识层剥离、使共识仅排序紧凑元数据，结合四阶段流水线与跨独立硬件的分片批处理，并消除旧版 Fabric 每笔交易重复附带多份证书的带宽与存储冗余。在贴近真实 UTXO-CBDC 负载的评测中，<b>7 组织（参与方）+ 2 分片配置即可稳定突破 250K TPS，扩展至 4 分片时吞吐逼近 400K TPS</b>，较既有 Hyperledger Fabric 部署提升最高近两个数量级，为机构级与央行数字货币账本给出了清晰的水平扩容范式。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Who Leads Next, and When? Adaptive Leader Management in BFT Data Management Systems</div>
+<div style="color:#6b7280;font-size:13px;">Muhammad Hamza Khawaja, Arman Babaei, Gautam Sardana, Chenyuan Wu, Mohammad Javad Amiri ｜ arXiv:2612.27553（2026-12-16 提交，12-18 发布）｜ <a href="https://arxiv.org/abs/2612.27553" style="color:#2563eb;">arxiv.org/abs/2612.27553</a></div>
+<p style="margin:6px 0 0;">主流领导者型 BFT 共识协议的实际性能高度依赖两项策略决策——“何时更换领导者”与“由哪个副本接任”，而实验表明没有任何固定策略组合能在不同故障模式与网络部署下始终最优。本文设计了自适应领导者管理层 <code>Taj</code>，通过窄接口将领导者管理与底层复制协议解耦，使同一模块可无修改适配多种 BFT 协议；每个副本基于各节点已达成共识的运行观测指标运行<b>上下文多臂老虎机（contextual multi-armed bandit）</b>学习代理，从而在无需中心协调者、且存在拜占庭副本谎报指标的情况下让所有诚实副本收敛到同一切换决策并保持安全性。实测结果显示，<code>Taj</code> 在局域网（LAN）中较固定策略组合<b>多提交 21% 至 288% 的交易</b>，而在吞吐接近的广域网（WAN）中将<b>最优固定组合的延迟降低 50%</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. VOBE: Verifiable Outsourced Batched Encryption for Secure Delegation of Batched Decryption</div>
+<div style="color:#6b7280;font-size:13px;">Kwangsu Lee ｜ IACR ePrint 2026/1197（2026-06-08 提交，12-18 最新修订）｜ <a href="https://eprint.iacr.org/2026/1197" style="color:#2563eb;">eprint.iacr.org/2026/1197</a></div>
+<p style="margin:6px 0 0;">批量加密（BE）与批量门限加密（BTE）可通过一次性解密整批 <i>B</i> 条密文兼顾内存池隐私、密文完整性与通信效率，是当前抗 MEV 加密内存池的核心密码学路线，但节点本地执行批量解密的计算开销依然沉重。本文提出将繁重的批量解密计算委托给不可信云服务器、同时提供指定可验证性的新框架：先构造外包批量身份加密 <code>O-BIBE</code> 并组合出标准模型下可证安全的可验证外包批量加密 <code>VOBE</code>，随后进一步消除单点故障，扩展出外包门限批量身份加密 <code>O-TBIBE</code> 与<b>可验证外包批量门限加密 <code>VOBTE</code></b>。该方案首次在抗 MEV 加密内存池场景下同时保证内存池隐私、密文完整性、去中心化门限容错与低本地解密开销，为轻量化验证者节点参与加密排序扫清了算力障碍。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>后量子迁移开始在“真实客户端实测”与“签名原语减负”之间双向对表</b>：<code>Bitcoin Core</code> 千节点跨 26 个 AWS 区域的实测直接把格签名对区块容量的冲击量化为 11.9 → 3.3 TPS，反过来也凸显了 PKC 2027 上 <code>SPHINCS-PE</code>（缓存后在线哈希签名减重最多 70%）与初等向量 VOLE 签名（3.3–3.5 KB 及 2<sup>20</sup> 成员 3.67 KB 环签名）以及硬件侧无浮点 Falcon 采样器 <code>FixSampZ</code> 的紧迫工程价值。二是 <b>零知识证明栈正同时补齐“原生组合安全”与“大型电路自动化排雷”</b>：一方面 <code>ePrint 2026/399</code> 证明原生 Plonk 与 Marlin 在 AGM 下零开销即满足 UC 安全，另一方面精确雅可比矩阵诊断让 165 万约束电路的唯一性证明与 gnark 级漏洞复现迈入秒级。三是 <b>BFT 基础设施与抗 MEV 密码学走向“解耦、自适应与可验证外包”</b>：<code>Arma</code> 用元数据共识加分片流水线把许可链排序推向 400K TPS，<code>Taj</code> 用共识化多臂老虎机把换主策略变成自适应控制回路，<code>VOBE/VOBTE</code> 则把加密内存池最耗算力的批量门限解密安全卸给不可信云端。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/2731（12-18 修订，<code>FixSampZ</code> 提出面向 Falcon 签名的全定点无浮点离散高斯采样器硬件架构，UltraScale+ FPGA 精确匹配全部 1,024 组官方测试向量，LUT/FF/DSP 分别节省 38%/21%/36%、周期减 21%，改用 Ascon-XOF128 后资源再省 2–3 倍）；ePrint 2026/1731（PKC 2027 修订、12-18 更新，在量子随机预言机模型 QROM 下形式化带中止 Fiat-Shamir 与带重试 Hash-and-Sign 的通用 AOS 环签名变换并分析 ML-DSA 增广公钥的密钥暴露模拟边界）；ePrint 2026/3351（12-18 修订，仅由单向函数构造全门限多方分布式点函数 DPF，首次打破平方根密钥体积壁垒，将单比特输出密钥压至 O(λ log N) 比特）；arXiv:2608.19629（12-18 v2，Ittai Abraham 等人给出 Fast BFT SMR 所需副本因子的紧上下界，并构造揭示副本因子与恢复效率权衡的协议）；arXiv:2609.18512（12-18 v3，<code>PatchyBFT</code> 利用 LLM 自动多样化 PBFT、HotStuff 与 Raft 参考实现，平均多样化 86.1% 代码库以缓解同源实现共因故障风险）；arXiv:2612.28785（12-18 发布，<code>UCFX</code> 用带类型效应处理器语言精确表达通用可组合性 UC 的协作控制流与敌手交互并证明类型安全）；arXiv:2612.28856（12-18 发布，<code>ZK-Bind</code> 基于 BN254 与 Poseidon2 对偶子空间构造抗窃取零知识大模型水印，GPU 上 0.25 秒生成 128 字节 Groth16 归属/免责证明、验证仅 1.82 毫秒）。</p>
+</div>
+
+</div>
+</body></html>
