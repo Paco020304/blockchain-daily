@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 20 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 20 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期日 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子密码底座的“隐藏单点与理论边界”、Layer 2 支付通道的“费用安全极限”与链上隐私查询/匿名的“亚秒与常数级开销”正在同步被重新校准——后量子侧，首个覆盖 NIST 标准内部的混合密码“假设割集”分析揭示：在 Shor 算法生效后，所有基于 ML-KEM 与 HQC 的经典-后量子混合 KEM 仍共享单一证明单点 Keccak（且 SHA-2 与 Keccak 同时失效将击穿全部在册签名组合），而两项格密码新攻防则在理论端画出清晰红线：One-More ISIS（CCS ’22）遭多项式时间攻破而其随机化变体被证明等价于标准 LWE，Anthropic 准多项式量子 RLWE 攻击则被推广至任意光滑次数分圆域子域，工程端 SOLMAE-1024 全整数签名实现将平均签名耗时压低 57.87%（至 557.29 ms）；支付通道侧，Zeus 证明公链上“强费用安全”归约至公平秘密交换而不可实现，并给出首个比特币兼容的 k-费用安全多跳支付协议（最差流动性损失降 ~72%，≤$10 一次性链上质押即可达 k=0.2）；隐私基础设施侧，BevoDB 在 32 台普通 CPU 上实现 16 TB 数据库 952 ms 无提示亚秒 PIR（256 GB 透明日志双查询 &lt;120 ms），模形式双高效多服务器 PIR 将服务端存储压至仅多 1 比特（n+1 bits），RB-EQ-LRS 则把固定成员集可链接环签名压至常数 320 字节与 1.4 ms 在线签名（1,024 环较 DualDory 提速超千倍）。</p>
+
+<p style="margin:0 0 18px;">本期基于 <b>IACR ePrint 12 月 19 日最新批准与修订批次</b>（含近 3 天高价值新条目）与 <b>arXiv 12 月 18 日（星期五）常规新批次</b>（周末无新常规列表）。<b>第一条主线是后量子密码的“共同失效排查、格假设重定与无浮点落地”</b>：<code>ePrint 2026/3352</code> 用可机检的最小割集指出混合后量子标准并非真正独立冗余（<code>Keccak</code> 是共同单点）；<code>ePrint 2026/3355</code> 一边以多项式时间攻破 <code>One-More ISIS</code>，一边为随机化变体补上标准 <code>LWE</code> 归约；<code>ePrint 2026/3208</code> 将准多项式量子 RLWE 攻击扩至更广分圆子域；<code>ePrint 2026/3323</code> 则通过纯整数后端把 <code>SOLMAE-1024</code> 签名提速 <b>57.87%</b> 且输出字节完全一致。<b>第二条主线是比特币 Layer 2 支付通道的“费用安全边界”</b>：<code>Zeus</code>（<code>ePrint 2025/1070</code>）证伪了公链多跳支付的强费用安全，以可量化 <code>k</code>-费用安全与极低链上质押遏制窃费与恶意锁仓（griefing）。<b>第三条主线是隐私查询与匿名签名的“工程极限”</b>：<code>BevoDB</code>（单服务器/分布式普通 CPU，<b>16 TB · 952 ms</b>）与 <code>ePrint 2026/2836</code>（信息论多服务器仅 <b>n+1 比特</b>存储）双线突破 PIR 瓶颈，<code>RB-EQ-LRS</code>（<code>ePrint 2026/3236</code>）则让 <b>320 字节</b>固定长度可链接环签名在线开销彻底脱离环规模增长。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">比特币兼容多跳支付通道（Zeus）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">~72% / ≤$10</div>
+<div style="font-size:12px;color:#6b7280;">最差流动性损失降 ~72%（及 ~25%）· ≤$10 一次性链上质押即达 k=0.2 费用安全</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">多 TB 无提示分布式 PIR（BevoDB）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">952 ms · 16 TB</div>
+<div style="font-size:12px;color:#6b7280;">32 台普通 CPU 零 GPU/零提示 · 通信 914 KB，256 GB 日志双查询 &lt;120 ms</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">常数在线可链接环签名（RB-EQ-LRS）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">320 B · &gt;1,000×</div>
+<div style="font-size:12px;color:#6b7280;">BN254 固定 320 B、在线签名 1.4 ms · 1,024 环较 DualDory 提速超千倍</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 20 日（星期日）7 时左右。因周末无常规新批次，<b>arXiv 最新常规列表仍停留在 2026 年 12 月 18 日（星期五）批次</b>；IACR ePrint 于 12 月 19 日（UTC）录得 <b>1 篇新批准编号（<code>2026/3355</code>）与 7 篇历史论文修订</b>（合计 8 条），近 3 天（<code>days/3</code>）共 <b>37 条</b>、近 7 天（<code>days/7</code>）共 <b>99 条</b>记录。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月19日新批准 / 当日新批及修订合计）</td><td style="text-align:right;padding:8px 4px;">1</td><td style="text-align:right;padding:8px 4px;">8</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 3 天 / 近 7 天（days/3 · days/7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">37 / 99</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月18日周五批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">41</td><td style="text-align:right;padding:8px 4px;">90</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月18日周五批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">21</td><td style="text-align:right;padding:8px 4px;">44</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月18日周五批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">4</td><td style="text-align:right;padding:8px 4px;">12</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月18日周五批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">6</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月18日周五批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">23</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2025-06-07 至 2026-12-17</b>（其中 5 篇为 IACR ePrint 12 月 19 日新批准或最新修订，2 篇为 IACR ePrint 12 月 17 日批准/修订，1 篇为 arXiv 12 月 18 日首发新投稿）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 13—19 日）日报去重，不重复展开已推荐或顺带提及的论文：近 3 天 ePrint 列表中已于 12 月 19 日覆盖的 <code>SPHINCS-PE</code>（2026/1708）、<code>Plonk/Marlin UC</code>（2026/399）、<code>VOLE 初等向量签名</code>（2026/1722）、<code>雅可比欠约束诊断</code>（2026/1852）、<code>VOBE/VOBTE</code>（2026/1197）以及 arXiv 12 月 18 日批次中的 <code>HAWK-512 Bitcoin Core</code>（2612.28210）、<code>Arma</code>（2612.27544）、<code>Taj</code>（2612.27553）均已跳过。入选 8 篇均为全新条目；由于缺乏可靠热度数据，本期按“Layer 2 支付通道安全 → 后量子混合假设、格密码攻防与工程实现 → 隐私信息检索（PIR）与常数开销可链接环签名”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Zeus: Demystifying Fee Security in Multi-Hop Payment</div>
+<div style="color:#6b7280;font-size:13px;">Jingyu Liu, Yingjie Xue, Di Wu, Jian Liu, Xuechao Wang ｜ IACR ePrint 2025/1070（2025-06-07 提交，2026-12-19 第 4 次修订）｜ <a href="https://eprint.iacr.org/2025/1070" style="color:#2563eb;">eprint.iacr.org/2025/1070</a></div>
+<p style="margin:6px 0 0;">在闪电网络等支付通道网络（PCN）中，中继节点通过锁仓流动性转发多跳支付（MHP）并收取手续费，却长期面临“窃费（fee-stealing）”与“恶意锁仓（griefing）”攻击，导致诚实中继拿不到应得补偿。本文首先将“强费用安全（只要提供流动性就必获补偿）”归约到公平秘密交换（FSE），严格证明<b>强费用安全在公有区块链上不可实现</b>；随后提出统一的细粒度 <code>k</code>-费用安全框架（保证攻击造成的流动性损失不超过攻击者自身代价的 <i>k</i> 倍，<i>k</i> ∈ (0, 1]），并构造出首个比特币兼容的 <code>k</code>-费用安全多跳支付协议 <code>Zeus</code>，在全局通用可组合（GUC）框架与博弈模型下完成形式化证明。实测评测显示，<code>Zeus</code> 相比两项前沿 MHP 方案分别将<b>最差情形流动性损失削减约 72% 与 25%</b>，在典型参数下仅需 <b>≤ $10 的一次性链上质押</b>即可实现 <i>k</i> = 0.2 的实用安全系数。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards</div>
+<div style="color:#6b7280;font-size:13px;">Rafael Souza ｜ IACR ePrint 2026/3352（2026-12-13 提交，2026-12-17 批准）｜ <a href="https://eprint.iacr.org/2026/3352" style="color:#2563eb;">eprint.iacr.org/2026/3352</a></div>
+<p style="margin:6px 0 0;">链上与网络协议向后量子过渡时普遍采用“经典 + 后量子”混合组合，常默认“只要任一组件安全即整体安全”，但这一判断忽略了 NIST 标准内部共享的底层原语与实现依赖（例如 SHA-2 同时嵌入 Ed25519 与 SLH-DSA-SHA2，Keccak 同时嵌入 ML-DSA、SLH-DSA-SHAKE、ML-KEM、HQC 以及 X-Wing 与复合 KEM 的 SHA3-256 组合器）。本文提出基于单调布尔公式与“最小割集（minimal cut sets）”的可机检依赖分析框架（含“布尔影子”可靠性引理与可执行算法，并用 <code>ProVerif</code> 核验了 9 种签名构造的符号依赖）。将其应用于现行标准目录后，研究给出两项尖锐结论：<b>在 Shor 算法生效后，所有 NIST 选定后量子 KEM（ML-KEM、HQC）与经典密钥交换的混合方案都在证明覆盖中保留同一个单点失效割集——Keccak</b>（叠加 HQC 只能对冲格难题被破，无法消除这一共因）；且在目录粒度下，一旦 SHA-2 与 Keccak 同时失效，没有任何在册签名组合仍保有安全论证。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Randomizing One-More ISIS: From Polynomial-Time Attacks to LWE Hardness</div>
+<div style="color:#6b7280;font-size:13px;">Xukun Wang, Hu Tan ｜ IACR ePrint 2026/3355（2026-12-14 提交，2026-12-19 批准）｜ <a href="https://eprint.iacr.org/2026/3355" style="color:#2563eb;">eprint.iacr.org/2026/3355</a></div>
+<p style="margin:6px 0 0;">格基盲签名与隐私凭证常依赖“多一原像（One-More ISIS）”交互式困难假设，但该假设本身的安全性边界此前并不明朗。本文首先对 Agrawal 等人（CCS ’22）提出的原始 <code>One-More ISIS</code> 给出<b>多项式时间攻击</b>：利用单个短原像的二进制分解让每次回复同时贡献两个解，仅需 <i>a</i> − 1 次非自适应查询即可高概率攻破 <i>a</i> = ⌈log<sub>2</sub> <i>q</i>⌉ 个独立随机挑战；紧接着，作者证明 Baldimtsi 等人（ASIACRYPT ’24）的随机化变体（预言机在收到目标 <i>t</i> 后再抽取随机符号向量 <i>u</i> 并返回 <i>Cz</i> = <i>t</i> − <i>Bu</i> mod <i>q</i> 的短解）在相同参数与验证半径下<b>对任意多项式次自适应查询均至少等价于单秘密判定 LWE</b>。借此归约，作者将非交互式格基盲签名不可伪造性证明中的非标准 One-More 假设直接替换为标准 <code>LWE</code>，为后量子匿名支付与盲签原语夯实了基础。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields</div>
+<div style="color:#6b7280;font-size:13px;">Jaehyung Kim ｜ IACR ePrint 2026/3208（2026-12-04 提交，2026-12-19 修订）｜ <a href="https://eprint.iacr.org/2026/3208" style="color:#2563eb;">eprint.iacr.org/2026/3208</a></div>
+<p style="margin:6px 0 0;">结构化格难题 <code>Ring-LWE</code> 是众多后量子密码方案、同态加密与格基 ZK 系统的核心假设，近期 Anthropic 针对 2 的幂次分圆环提出的准多项式时间量子搜索攻击引发了社区对非标准参数安全性的高度关注。本文将该量子算法从 2 的幂次分圆环系统推广至<b>任意满足次数 <i>φ</i>(<i>M</i>) 光滑（所有素因子受限于 log(2<i>M</i>) 的固定幂次）的分圆域 ℚ(<i>ζ<sub>M</sub></i>) 的所有子域整数环</b>，同时覆盖光滑分圆指标 <i>M</i> 以及 <i>p</i> − 1 光滑的素数指标 <i>M</i> = <i>p</i>。在给定两个有界系数误差的标量样本与足够大的素模数条件下，算法结合量子高斯采样器与沿子域塔的经典递归计算单一规范滤过，以常数概率恢复秘密，进一步划清了格参数选型中“大模数 + 光滑子域结构”的雷区。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. From Floating-Point to Full-Integer Signing in SOLMAE-512 and SOLMAE-1024</div>
+<div style="color:#6b7280;font-size:13px;">Kwangjo Kim ｜ IACR ePrint 2026/3323（2026-12-12 提交，2026-12-19 修订）｜ <a href="https://eprint.iacr.org/2026/3323" style="color:#2563eb;">eprint.iacr.org/2026/3323</a></div>
+<p style="margin:6px 0 0;">基于 NTRU 格的紧凑后量子签名（如 Falcon 及其继任框架 <code>SOLMAE</code>）在链上极具体积优势，但传统签名实现依赖高精度浮点运算，在硬件钱包、智能合约运行时与跨平台确定性验证中极易引入舍入偏差与侧信道隐患。本文将 <code>SOLMAE-512</code> 的 Type-2 定点全整数签名路线扩展至 <b><code>SOLMAE-1024</code></b>，并将“完整签名路径对比”与“仅替换严格整数签名器算术后端”的对照实验解耦。在同密钥 100 对配对消息测试中，两种后端产出<b>逐字节完全一致的签名</b>并消耗完全相同的随机字节数（200 条签名全部验签通过），同时将 <code>SOLMAE-1024</code> 的平均签名耗时从 <b>1,322.94 ms 压降至 557.29 ms（降幅 57.87%）</b>（此前 <code>SOLMAE-512</code> 亦从 424.47 ms 降至 326.75 ms），并经 74,096 次算术比对与 28,672 次标量抽样核验实现一致性。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints</div>
+<div style="color:#6b7280;font-size:13px;">Nitin Mathai, Talia Q. Chen, David J. Wu, Vijay Chidambaram ｜ arXiv:2612.27817（2026-12-17 提交，12-18 发布，cs.DC）｜ <a href="https://arxiv.org/abs/2612.27817" style="color:#2563eb;">arxiv.org/abs/2612.27817</a></div>
+<p style="margin:6px 0 0;">区块链轻客户端、钱包 RPC 与公开证书透明日志长期受困于“查询即暴露地址与访问意图”的元数据泄漏，而现有多 TB 级私有信息检索（PIR）往往依赖昂贵 GPU、庞大的客户端预处理提示（hints）或“多服务器不共谋”假设。本文提出面向通用 CPU 集群的分布式单信任域 PIR 系统 <code>BevoDB</code> 及其底层协议 <code>BevoPIR</code>，将带宽高效数据库扫描、密文打包与对数深度折叠结合，使各 CPU 工作节点在本地完成中间结果折叠后再执行密文聚合，从而在控制噪声增长的同时免除客户端提示与不共谋假设。在 <b>32 台普通 CPU 服务器承载的 16 TB 数据库</b>上，<code>BevoDB</code> 实现 <b>952 ms 端到端延迟与 914 KB 通信量</b>；在 <b>256 GB</b> 公开安全透明日志上的两次隐私查询更在 <b>120 ms 内</b>完成，为公链全状态隐私 RPC 与轻节点查询提供了可直接落地的工程标杆。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Doubly-Efficient Private Information Retrieval from Modular Forms</div>
+<div style="color:#6b7280;font-size:13px;">Alexandra Henzinger, Seyoon Ragavan ｜ IACR ePrint 2026/2836（2026-11-09 提交，2026-12-19 修订）｜ <a href="https://eprint.iacr.org/2026/2836" style="color:#2563eb;">eprint.iacr.org/2026/2836</a></div>
+<p style="margin:6px 0 0;">与单服务器计算型 PIR 相对，信息论多服务器双高效 PIR（DE-PIR）允许服务器在预处理后以亚线性时间响应隐私查询，却一直受限于额外存储膨胀与多服务器扩展效率。本文基于匹配向量技术与新抽象“傅里叶稀疏锥-δ 函数”，并借助<b>模形式（modular forms）与复分析中的价公式（valence formula）</b>给出全新信息论 <i>s</i>-服务器 DE-PIR 构造：对于 <i>n</i> 比特数据库，每台服务器仅需存储 <b><i>n</i> + 1 比特</b>（即全库之外仅多 1 比特额外空间，且可丢弃原库）。在两服务器场景下，其查询时间 <i>T</i><sub>2</sub> = <i>n</i><sup>0.82</sup> 追平 Henzinger–Ragavan（EUROCRYPT ’26）最优时间的同时把存储从 <i>O</i>(<i>n</i>√log <i>n</i>) 压至 <i>n</i> + 1 比特；在 <i>s</i> ≥ 3 服务器下进一步刷新全部近线性存储方案纪录（<i>T</i><sub>3</sub> = <i>n</i><sup>0.74</sup>、<i>T</i><sub>10</sub> = <i>n</i><sup>0.61</sup>，原为 <i>n</i><sup>0.79</sup> 与 <i>n</i><sup>0.75</sup>），并将达到同一工作指数所需服务器数从 <i>s</i><sup>3.9</sup> 骤降至 <i>s</i>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Ring-Bound Linkable Ring Signatures with Constant Online Cost</div>
+<div style="color:#6b7280;font-size:13px;">Yuanshao Liang ｜ IACR ePrint 2026/3236（2026-12-07 提交，2026-12-17 第 2 次修订）｜ <a href="https://eprint.iacr.org/2026/3236" style="color:#2563eb;">eprint.iacr.org/2026/3236</a></div>
+<p style="margin:6px 0 0;">可链接环签名（LRS）广泛用于隐私支付防双花、匿名投票与机构白名单治理，但几乎所有现有方案的签名生成或签名体积都会随环规模 <i>N</i> 增长，难以在低延迟或弱带宽客户端上支撑大匿名集。本文提出面向固定成员环的 <code>RB-EQ-LRS</code>：通过等价类结构保持签名（SPS-EQ）将每个公钥与环标识绑定认证以杜绝跨环复用，并利用批量验证让签名者在一次性 <i>O</i>(<i>N</i>) 预处理后（每环仅需一次配对乘积校验），在线签名阶段仅重随机化证书与消息向量并附带单个离散对数相等零知识证明，从而在经典随机预言机模型下同时实现 <b><i>O</i>(1) 签名体积、<i>O</i>(1) 在线签名与 <i>O</i>(1) 验签</b>。在 BN254 曲线上，其签名恒为 <b>320 字节</b>、在线签名约 <b>1.4 ms</b>、验签约 <b>4.5 ms</b>；在 <b>1,024 环规模</b>下较 DualDory 与 Balla–Chaidos 实现<b>在线签名提速超 1,000 倍、验签提速 40–49 倍、体积缩小 147–169 倍</b>，且计入一次性预处理后到第 4 次复环使用即反超 KZG-LRS 累计耗时。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>后量子迁移开始排查“深层共因依赖”与“精确困难边界”</b>：<code>ePrint 2026/3352</code> 提醒协议设计者，简单的“经典 + 后量子”拼接并不能消除 <code>Keccak / SHA-2</code> 这种底层哈希单点；与此同时，<code>One-More ISIS</code> 的多项式时间攻破与随机化 LWE 补证（<code>2026/3355</code>）、光滑分圆子域上的量子 RLWE 攻击延展（<code>2026/3208</code>），以及 <code>SOLMAE-1024</code> 提速 57.87% 的纯整数签名实现（<code>2026/3323</code>），从理论与实现两端同步收紧了后量子原语的选型标准。二是 <b>支付通道的激励安全迈向“可量化底线”</b>：<code>Zeus</code> 明确划出公链上强费用安全不可达的理论红线，再用 <i>k</i>-费用安全与 ≤ $10 质押给出了兼顾比特币兼容性与抗 griefing 能力的务实解。三是 <b>隐私访问与匿名凭证走向“零提示亚秒级”与“常数在线开销”</b>：无论是 <code>BevoDB</code> 在 16 TB 数据库上跑出 952 ms 无提示普通 CPU PIR、模形式 DE-PIR 把额外存储压到极限 1 比特，还是 <code>RB-EQ-LRS</code> 将 1,024 环签名固定在 320 字节与 1.4 ms，都标志着链上隐私基础设施正从“能用”跨入“高并发低延迟可用”。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/3290（12-19 修订，针对偶模数已知协方差 Ring/Module-LWE 给出增广奇偶一致性区分攻击，秩 1 优势达 1/4、三阶非线性一致性测试在均匀比特模型下优势达 11/32，属判定层部分奇偶泄漏）；ePrint 2025/1641（PKC 2027 小修、12-18 修订，在平均解密错误设定下给出 Fujisaki-Okamoto 变体 <code>FOAC<sub>0</sub>/FOAC</code> 于 ROM/QROM 的更紧 IND-CCA 证明，移除 γ-spread 要求、补齐 BAT（CHES ’22）证明缺口并将 QROM 损失因子由 <i>q</i><sup>2</sup> 降至 <i>q</i>）；ePrint 2026/3353（12-17 批准，借 ABE 思想给出三种公共 CRS 配对非交互 VOLE：SXDH 下通信与 CRS 均为 <i>O</i>(√<i>n</i>) 群元素，<i>n</i>-DBDHE 下仅需交换 3 个群元素配线性 CRS）；ePrint 2026/817（12-17 修订，<code>SOLMAE</code> 基于 NTRU 格与混合高斯采样的轻量级后量子签名原框架）。</p>
+</div>
+
+</div>
+</body></html>
