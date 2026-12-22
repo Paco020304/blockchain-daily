@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>区块链前沿论文日报｜2026 年 12 月 23 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 23 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期三 · 北京时间 · 最新研究精选</div>
+
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：经典配对/托管假设的“安全边界重估”、后量子签名的“聚合与链上极致减负”以及 ZK 与共识/跨链底座的“低开销隐私、流式内存与稀疏元数据”正在同步刷新行业基线——密码学底座与托管侧，ePrint 2026/3546 给出无条件立方根 Õ(r<sup>1/3</sup>) 配对目标群离散对数攻击（BLS12-381 单位成本 RAM 复杂度压至 ~2<sup>85</sup> 对比 Pollard ρ/STNFS ~2<sup>126</sup>，现实仍受 Ω(r<sup>1/3</sup>) 内存墙保护），Gil Segev 证伪广泛部署的 DKLs23 多方 ECDSA“统计 UC 安全”宣称并给出单群元素轻量修复方案（兼消长期成对存储）；后量子签名侧，a16z 与 Justin Thaler 团队的 Dovetail 在 Apple M5 Max 上以每秒 27,000 笔的速率将 32,768 笔 ML-DSA-44 签名压缩为 114 KB（缩小 700×、较前作小 14×），Winter Solstice 针对单次花费 UTXO 账本给出仅 198/227 字节的常和 Winternitz 一次性签名；ZK 与基础设施侧，Whiteout 以 7–13 KiB 证明与 7–10 ms 验证增量（较 LaZer 验证便宜 40× 以上）为 Akita/Jolt 等格基 SNARK 补齐统计零知识，IEEE S&amp;P ’27 的 Sluice 用流式读写将 Groth16 证明期工作内存压至 O(log N)（8 GB 内存帽即可跑通 N=2<sup>23</sup>），FC ’27 的 Bluestreak 将 400 验证者无认证 DAG-BFT 块元数据从 Mysticeti 的 13 KB 压至 ~320 字节，而跨链桥 NEAT 凭按应用隔离验证与纪元乱序执行在 6 条主网 30 组链对上较 CCIP v1/Axelar/LayerZero v2 最高提速 33.6×。</p>
+
+<p style="margin:0 0 18px;">本期覆盖 <b>arXiv 12 月 22 日（星期二）最新常规批次</b>与 <b>IACR ePrint 12 月 22 日（UTC）大批量新批准及修订批次</b>（单日录得 30 篇新批准与 17 篇修订）。<b>第一条主线是经典密码与机构托管的“深度审计”</b>：<code>ePrint 2026/3546</code> 用轨道批处理（orbit-batching）突破配对目标群平方根壁垒，将 BLS12/BN/BLS24 等主流曲线的理论 RAM 复杂度大幅前推并在 GPU 上攻破 118 位配对挑战；<code>ePrint 2026/929</code> 则对标杆多方 ECDSA 协议 <code>DKLs23</code> 给出“分裂视图”攻击并补齐无长期存储的统计 UC 修复。<b>第二条主线是后量子签名的“规模聚合与 UTXO 瘦身”</b>：<code>Dovetail</code>（<code>ePrint 2026/3543</code>）用单一比特级格承诺统一证明 SHAKE256 与素域模运算，把 3.2 万笔标准 ML-DSA 签名压到 <b>114 KB</b>；<code>Winter Solstice</code>（<code>arXiv:2612.35465</code>）则沿用比特币单次地址范式把纯哈希一次性签名压至 <b>198–227 字节</b>。<b>第三条主线是 ZK 实用化与链间/链内通信降本</b>：<code>Whiteout</code>（<code>ePrint 2026/3534</code>）与 <code>Sluice</code>（<code>ePrint 2026/1758</code>）分别解决格基 SNARK 缺零知识与 Groth16 吃内存两大工程痛点；<code>Bluestreak</code>（<code>ePrint 2026/898</code>）和 <code>NEAT</code>（<code>arXiv:2612.32360</code>）则在 DAG 共识元数据与跨链桥延迟两端交出数量级优化。</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px 26px;">
+<tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">配对目标群离散对数攻击（ePrint 2026/3546）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">2<sup>85</sup> vs 2<sup>126</sup></div>
+<div style="font-size:12px;color:#6b7280;">BLS12-381 单位成本 RAM 复杂度压至 Õ(r<sup>1/3</sup>) ≈ 2<sup>85</sup>（对比 Pollard ρ/STNFS ~2<sup>126</sup>），现实仍受 Ω(r<sup>1/3</sup>) 内存墙保护</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">ML-DSA 后量子签名聚合（Dovetail）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">114 KB · 700×</div>
+<div style="font-size:12px;color:#6b7280;">32,768 笔 ML-DSA-44 签名压缩 700 倍（较前作小 14×），M5 Max 聚合速率约 27,000 笔/秒</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;">
+<div style="font-size:12px;color:#6b7280;">无认证 DAG 共识元数据（Bluestreak · FC ’27）</div>
+<div style="font-size:24px;font-weight:700;margin:2px 0;">320 B · ~40×</div>
+<div style="font-size:12px;color:#6b7280;">400 验证者 10 区域广域网平均块元数据从 Mysticeti 13 KB 压至 ~320 字节，延迟持平或更优</div></td>
+</tr></table>
+
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 23 日（星期三）7 时左右（对应美东时间周二 18 时）。<b>arXiv 最新常规列表为 2026 年 12 月 22 日（星期二）批次</b>（已正常发布）；IACR ePrint 于 12 月 22 日（UTC）录得 <b>30 篇新批准编号</b>（<code>2026/3521</code>–<code>2026/3550</code>）与 <b>17 篇历史论文修订</b>（<code>days/1</code> 合计 47 条），近 3 天（<code>days/3</code>）与近 7 天（<code>days/7</code>）列表均已触及单页展示上限（各显示 100 条）。</p>
+
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;">
+<th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12月22日新批准 / 当日更新合计）</td><td style="text-align:right;padding:8px 4px;">30</td><td style="text-align:right;padding:8px 4px;">47</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint 近 1 天 / 3 天 / 7 天（days/1 · 3 · 7）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">47 / 100+ / 100+</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12月22日周二批次）</td><td style="text-align:right;padding:8px 4px;">76</td><td style="text-align:right;padding:8px 4px;">158</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12月22日周二批次）</td><td style="text-align:right;padding:8px 4px;">43</td><td style="text-align:right;padding:8px 4px;">103</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12月22日周二批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">22</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12月22日周二批次）</td><td style="text-align:right;padding:8px 4px;">8</td><td style="text-align:right;padding:8px 4px;">22</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（12月22日周二批次）</td><td style="text-align:right;padding:8px 4px;">15</td><td style="text-align:right;padding:8px 4px;">37</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类之间存在交叉列表，各行数字不能相加。本期入选的 8 篇论文首次提交日期区间为 <b>2026-05-07 至 2026-12-22</b>（其中 3 篇为 IACR ePrint 12 月 22 日首发新批准，2 篇为 arXiv 12 月 22 日首发新投稿，3 篇为 IACR ePrint 12 月 22 日最新修订）。</p>
+
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">本期仅与最近 7 天（12 月 16—22 日）日报去重，不重复展开已推荐或顺带提及的论文；入选 8 篇均为全新条目，与过去 7 天无任何重叠。由于缺乏可靠热度数据，本期不按热度排序，而是按“密码学底座与托管安全 → 后量子签名聚合与轻量化 → 零知识证明隐私与内存突破 → 共识与跨链基础设施”的主题顺序编排。</p>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. A General Cube-Root Discrete Logarithm Attack on Pairing-Based Cryptography</div>
+<div style="color:#6b7280;font-size:13px;">Gautam Botrel ｜ IACR ePrint 2026/3546（2026-12-22 提交并批准）｜ <a href="https://eprint.iacr.org/2026/3546" style="color:#2563eb;">eprint.iacr.org/2026/3546</a></div>
+<p style="margin:6px 0 0;">配对友好曲线（如 BLS12-381、BN254）是当前以太坊共识签名聚合、KZG 承诺与主流 zk-SNARK 的核心基石，其目标群离散对数此前在通用群下长期受制于 Pollard <i>ρ</i> 的平方根下界。本文回答了 Gallant（2010）关于集合轨道区分器的公开问题，提出<b>轨道批处理（orbit-batching）</b>算法：只要素数阶 <i>r</i> 满足 <i>r</i> − 1 存在合适因子，便可通过域加法将乘法陪集压缩为 Frobenius 不变的高斯周期，并用单个有理生成函数在算术级数上以均摊 <i>Õ</i>(1) 步完成求值，从而在任意特征与嵌入度下实现无条件的<b>立方根 <i>Õ</i>(<i>r</i><sup>1/3</sup>) 离散对数攻击</b>（配合 <i>Õ</i>(<i>r</i><sup>1/2</sup>) 预计算更可将在线时间压至 <i>Õ</i>(<i>r</i><sup>1/4</sup>)）。由于配对曲线族以多项式参数化 <i>r</i>，<i>r</i> − 1 天然自带代数因子，作者在 BLS12/BN/BLS24 上给出无平滑性依赖的 <i>Õ</i>(<i>r</i><sup>1/4</sup>) 在线攻击（无预计算 <i>Õ</i>(<i>r</i><sup>3/8</sup>)），在 BW13/BW14/BLS18/KSS18 上给出无预计算 <i>Õ</i>(<i>r</i><sup>1/3</sup>) 攻击，并在 GPU 上实际攻破 118 位配对挑战 <code>CP3-240</code>；对已部署的 255 位 <b>BLS12-381</b>，该方法将单位成本 RAM 复杂度从 ~2<sup>126</sup> 压至约 <b>2<sup>85</sup> 次运算与存储</b>（但实际部署目前仍受 <i>Ω</i>(<i>r</i><sup>1/3</sup>) 巨大内存墙保护）。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. On the Statistical vs. Computational Security of the DKLs23 Multiparty ECDSA Protocol</div>
+<div style="color:#6b7280;font-size:13px;">Gil Segev ｜ IACR ePrint 2026/929（2026-05-11 提交，2026-12-22 修订）｜ <a href="https://eprint.iacr.org/2026/929" style="color:#2563eb;">eprint.iacr.org/2026/929</a></div>
+<p style="margin:6px 0 0;"><code>DKLs23</code>（IEEE S&amp;P ’24）凭借极简架构、高效率与原论文宣称的“统计通用可组合（UC）安全”，已被众多加密托管钱包与机构 MPC 基础设施广泛采用。本文对其进行了全面重审：首先在原分析所使用的混合模型内构造出一个计算无界的<b>“分裂视图（split-view）”敌手</b>，可诱导两个以上诚实参与方对同一消息输出<b>携带独立随机数 nonce 的不同有效签名</b>，直接证伪了原论文的统计 UC 安全性；随后证明，在 ECDSA 满足“模符号强不可伪造性（strong unforgeability up to sign）”的计算假设下，该协议仍具备<b>计算 UC 安全性</b>。在此基础上，作者定位漏洞根因并给出极轻量的修复方案——仅在第三轮消息中让各方附带<b>单个群元素</b>做一致性校验，同时提出可由并行一轮协议无条件实现的松弛零共享功能，搭配兼容的 VOLE（如 Paillier-VOLE）后可恢复完整的统计 UC 安全并<b>彻底消除整个签名流程对长期安全成对存储的依赖</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Dovetail: Efficient Aggregation of ML-DSA Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Alberto Centelles, Quang Dao, Justin Thaler ｜ IACR ePrint 2026/3543（2026-12-22 提交并批准）｜ <a href="https://eprint.iacr.org/2026/3543" style="color:#2563eb;">eprint.iacr.org/2026/3543</a></div>
+<p style="margin:6px 0 0;">NIST 首选后量子签名标准 <code>ML-DSA</code> 单笔签名至少 2,420 字节（约为椭圆曲线签名的 38 倍），公链共识投票与区块交易聚合亟需高效的零知识压缩方案，但验证 <code>ML-DSA</code> 同时涉及适合二元域证明的 <code>SHAKE256</code> 哈希与适合素域证明的模算术运算，传统双域割裂会造成高昂承诺开销。本文提出覆盖 <code>ML-DSA</code> 全部三个安全级别的格基 SNARK 聚合方案 <code>Dovetail</code>：分别在二元域证明 <code>SHAKE256</code>、在素域证明模算术，却将所有见证值<b>以比特形式仅用单一格承诺方案承诺一次</b>，通过单次联合打开同时服务两端验证，并在经典随机预言机模型下基于 <code>Module-SIS</code> 证明了知识可靠性。在 Apple M5 Max 笔记本上的实测显示，<code>Dovetail</code> 每秒可聚合约 <b>27,000 笔 ML-DSA-44 签名</b>，可将 <b>32,768 笔签名压缩为约 114 KB 证明</b>（较原始签名缩小约 <b>700 倍</b>、较近期 Zhang &amp; Zhang 方案小 <b>14 倍</b>），且批次翻倍时证明体积仅增约 1 KB，大批量下验证开销低于逐笔直接验签。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains</div>
+<div style="color:#6b7280;font-size:13px;">Markus Jakobsson, Chanathip Namprempre, Keir Finlow-Bates ｜ arXiv:2612.35465（2026-12-21 提交，12-22 发布，cs.CR / cs.ET）｜ <a href="https://arxiv.org/abs/2612.35465" style="color:#2563eb;">arxiv.org/abs/2612.35465</a></div>
+<p style="margin:6px 0 0;">将比特币等 UTXO 公链迁移至通用 NIST 后量子签名通常意味着数 KB 级交易膨胀与区块吞吐骤降，但通用标准默认了“长期公开公钥与重复签名”的威胁模型，远超单次花费代币转账的实际安全需求。本文提出面向区块链的常和 Winternitz 一次性签名方案 <code>Winter Solstice</code>：遵循比特币白皮书“每对密钥仅用于一笔交易”且<b>仅在花费广播时才披露公钥</b>的机制，使抗伪造窗口只需保守覆盖“交易进入内存池至最慢网络确认上链”的周期，并借截断 <code>SHA-256</code> 输出与常和编码大幅压缩链长与签名体积。作者给出两组具体配置：面对算力达 <b>1 ZettaHash/s</b>（已超越当前全网总算力）的敌手，<b>198 字节签名</b>配置需超过 <b>1.42 年</b>才可被攻破，而 <b>227 字节版本</b>的安全抗性则长达 <b>335 年</b>，在保持纯哈希后量子根基的同时，把链上签名体积与验证成本拉近至传统 ECDSA 同一量级。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Whiteout: Low-Overhead Statistical Zero Knowledge for Lattice-Based Succinct Arguments</div>
+<div style="color:#6b7280;font-size:13px;">Quang Dao, Markos Georghiades, Amirhossein Khajehpour, Alberto Centelles, Omid Bodaghi, Giuseppe Vitto, Mohammadtaghi Badakhshan, Fengrun Liu, Jiapeng Zhang, Justin Thaler ｜ IACR ePrint 2026/3534（2026-12-22 提交并批准）｜ <a href="https://eprint.iacr.org/2026/3534" style="color:#2563eb;">eprint.iacr.org/2026/3534</a></div>
+<p style="margin:6px 0 0;">基于格多项式承诺（如 <code>Akita</code>）的后量子 zkVM（如 <code>Jolt</code>）已能在约 100 KB 证明与数十毫秒验证下跑通 2<sup>30</sup> 周期 RISC-V 执行，但它们本身并不具备零知识性，而既有格基零知识方案往往面临证明膨胀、验证缓慢或仅达计算隐私的局限。本文提出编译器 <code>Whiteout</code>，将椭圆曲线领域的 <code>BlindFold</code>（S&amp;P ’26）思路移植到格体系，仅在数轮 <code>Akita</code> 折叠后剩余的短见证上通过 <code>LNP22</code> 风格 Σ 协议做随机化，并结合结构化投影精确校验掩码范数与 Gärtner 迭代拒绝采样收窄掩码，从而在保持 <code>Module-SIS</code> 可靠性的同时为任意 <code>Akita</code> 和校验论证赋予<b>统计零知识性</b>且开销几乎不随语句规模增长。实测表明：在 <b>2<sup>20</sup>–2<sup>24</sup> 周期 Jolt 执行迹</b>上，<code>Whiteout</code> 仅增加 <b>7–13 KiB</b> 证明与 <b>7–10 ms</b> 验证耗时（单线程证明耗时增 2.2%–25%）；在 32,768 笔 Falcon-512 签名的 <code>Aerie</code> 聚合中仅增 <b>12.4 KiB（0.9%）</b>与 0.17 s（16 线程），验证端较最接近的 <code>LaZer</code> 工具包<b>便宜 40 倍以上</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Sluice: Prove-Phase Bounded-Memory Groth16 via Read-Write Streaming</div>
+<div style="color:#6b7280;font-size:13px;">Kyeongtae Lee, Jihye Kim, Hyunok Oh ｜ IACR ePrint 2026/1758（IEEE S&amp;P 2027，2026-08-21 提交，2026-12-22 修订）｜ <a href="https://eprint.iacr.org/2026/1758" style="color:#2563eb;">eprint.iacr.org/2026/1758</a></div>
+<p style="margin:6px 0 0;"><code>Groth16</code> 凭借 3 个群元素的极短证明与 3 次配对的链上低 Gas 验签仍是 Rollup 与隐私协议的终极包装层，但大规模电路证明期需要 <i>O</i>(<i>N</i>) 级随机访问内存，导致普通消费级硬件或受限容器极易因 OOM 崩溃。本文提出读写流式 Groth16 证明器 <code>Sluice</code>：当 CRS、QAP 与见证以私有流形式落盘后，通过核心算法<b>分裂-蝶形-归并（<code>SBM</code>）</b>实现 <i>O</i>(log <i>N</i>) 内存、<i>O</i>(<i>N</i> log <i>N</i>) 总 I/O 与 <i>O</i>(log <i>N</i>) 顺序扫描的流式 NTT，并结合流式稀疏 R1CS 求值与分块 Pippenger MSM，将证明期工作内存从 <i>O</i>(<i>N</i>) 压降至 <b><i>O</i>(log <i>N</i>)</b>，同时完全兼容标准 <b>128 字节 BN-254 证明</b>与既有链上验证合约。实测显示，<code>Sluice</code> 可直接证明高达 <b><i>N</i> = 2<sup>25</sup></b> 规模电路；在 <b><i>N</i> = 2<sup>23</sup></b> 同规模对比中，<code>Sluice</code> 在 <b>8 GB Linux cgroup 内存上限</b>下稳定通过，而标准内存证明器在 8 GB 与 12 GB 上限下均被系统杀死、需 16 GB 才能完成，为去中心化客户端与低配证明节点打开了“以顺序磁盘换内存”的实用通道。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Bluestreak: Uncertified DAG BFT with Sparse Metadata</div>
+<div style="color:#6b7280;font-size:13px;">Nikita Polyanskii, Ilya Vorobyev, Sebastian Müller ｜ IACR ePrint 2026/898（Financial Cryptography 2027，2026-05-07 提交，2026-12-22 修订）｜ <a href="https://eprint.iacr.org/2026/898" style="color:#2563eb;">eprint.iacr.org/2026/898</a></div>
+<p style="margin:6px 0 0;">以 <code>Mysticeti</code> 为代表的无认证 DAG-BFT 共识通过跳过逐块认证换取极低确认延迟，但现有仅依赖哈希与标准签名的部分同步轮次 DAG 要求每个区块都引用上一轮法定人数（2<i>f</i>+1）个区块，导致单块元数据随委员会规模线性增长、每轮正常路径元数据通信呈<b>立方级 <i>O</i>(<i>n</i><sup>3</sup>) 膨胀</b>，严重制约百人级以上验证者扩展。本文提出稀疏元数据无认证 DAG-BFT 协议 <code>Bluestreak</code>：非主节点区块最多仅携带 <b>2 条引用</b>（自身前块与上一轮主节点作为投票，外加对两轮前主节点已获 2<i>f</i>+1 票的轻量声明），仅每轮唯一的主节点区块汇总引用各验证者最新区块以全序化各链，辅以拉取式 pacemaker 与历史声明前置验证，在不引入门限签名的前提下将均摊单块元数据压至常数、每轮通信降至<b>二次级 <i>O</i>(<i>n</i><sup>2</sup>)</b>，且理想端到端延迟与 <code>Mysticeti</code> 持平（4.5 次消息延迟），本次 FC ’27 修订还补齐了活性证明并新增简化执行的 <b>Lean 形式化证明</b>。在 10 区域广域网仿真测试中，<b>400 验证者</b>规模下 <code>Bluestreak</code> 将平均块元数据从 <code>Mysticeti</code> 的 <b>13 KB 压低至约 320 字节（缩小 ~40 倍）</b>，且在 10 至 400 验证者的全区间内中位端到端延迟均持平或优于后者。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. NEAT: A Decentralized High-Performance Cross-Chain Bridge</div>
+<div style="color:#6b7280;font-size:13px;">Liangrong Chen, Ru Cheng, Maofan Yin, Lizan Zhou, Chenyuan Wu ｜ arXiv:2612.32360（2026-12-19 提交，12-22 发布，cs.DC）｜ <a href="https://arxiv.org/abs/2612.32360" style="color:#2563eb;">arxiv.org/abs/2612.32360</a></div>
+<p style="margin:6px 0 0;">跨链桥承载着多链生态的核心资产与消息流转，但本文剖析四套主流生产级跨链桥后发现两大结构性瓶颈：一是全局刚性的统一认证模型限制了上层应用按自身安全/延迟偏好动态定制与升级验证规则；二是将普通跨链消息路径与治理配置路径强耦合，导致要么牺牲吞吐延迟、要么弱化跨链同步保证。为此，作者设计并实现了去中心化高性能跨链桥 <code>NEAT</code>：将验证逻辑隔离为<b>按应用独立的自治理实例</b>（允许应用自主更新验证规则），将<b>链下消息认证与链上治理协调彻底解耦</b>，并支持同一纪元（epoch）内的<b>消息乱序并发执行</b>与跨纪元边界重放保护状态回收，在保持有界链上存储的同时显著释放并发度。在覆盖 <b>6 条主网、30 组源-目标链对</b>的大规模实测中，<code>NEAT</code> 性能超越 <b>Chainlink CCIP v1 达 4.9×–33.6×</b>、超越 <b>Axelar 达 3.2×–24.2×</b>，并且领先新一代 <b>LayerZero v2 与 CCIP v2 达 1.2×–14.3×</b>。</p>
+</div>
+
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;">一是 <b>经典椭圆曲线与配对基石的安全余量与实现细节正在接受新一轮“硬核体检”</b>：<code>ePrint 2026/3546</code> 用轨道批处理将配对目标群离散对数理论复杂度推进至立方根 <i>Õ</i>(<i>r</i><sup>1/3</sup>)（BLS12-381 单位成本 RAM 降至 ~2<sup>85</sup>），虽因 <i>Ω</i>(<i>r</i><sup>1/3</sup>) 内存墙尚未直接威胁现实部署，却为长周期主网参数选型与后量子迁移再敲警钟；Gil Segev 对 <code>DKLs23</code> 的重审则提醒机构托管方，哪怕顶会标杆协议在混合模型下的统计 UC 声明也需逐行推敲，好在单群元素校验即可无痛堵漏。二是 <b>后量子与格基 ZK 工具链正在跨越“性能达标、功能补齐”的临门一脚</b>：Justin Thaler 团队同日落子 <code>Dovetail</code> 与 <code>Whiteout</code>，一举把 3.2 万笔 ML-DSA 签名压到 114 KB 并以 &lt;1% 体积增量给格基 zkVM/聚合器补上统计零知识，配合 <code>Winter Solstice</code> 的 198 字节比特币一次性签名，后量子链上带宽与隐私瓶颈正被快速拆解。三是 <b>系统层“解耦与流式化”成为扩容与去中心化的共同解法</b>：<code>Sluice</code> 用 <i>O</i>(log <i>N</i>) 流式内存让 8 GB 机器也能跑通大规模 Groth16，<code>Bluestreak</code> 把无认证 DAG-BFT 块元数据压掉 40 倍，<code>NEAT</code> 借验证隔离与乱序执行全面领跑主流跨链桥，共同表明在底层密码学之外，精巧的系统数据结构与路径解耦依然蕴含数量级红利。</p>
+<p style="margin:0;color:#6b7280;font-size:13px;">顺带提及：ePrint 2026/3538（12-22 批准，给出完整 256 位输出 40 步 SHA-256 首个实用半自由起始碰撞，较 EUROCRYPT 2024 的 39 步纪录再推进 1 步）；ePrint 2026/3544（12-22 批准，上海交大给出超越 Johnson 半径的有限长 RS 列表译码界并构造透明多元线性承诺 <code>Sift</code>，Goldilocks 域 <i>m</i>=24 证明 135.90 KiB、验证 2.60 ms）；ePrint 2026/1784（12-22 修订，LayerZero Labs 提出直接基于 LCH 多项式基的无求逆 FRI 折叠与算术，使二元域后量子 Aurora 证明器较 <code>libiop</code> 提速 2.80×–3.63×）；ePrint 2026/3549（12-22 批准，CWI 解决自 1996 年以来悬而未决的量子随机预言机模型 QROM 分叉引理）；arXiv:2612.32281（12-22 发布，量化目标恢复 QTR 将 200 字节 SQIsign 零额外字节嵌入格签名，557 字节双假设后量子签名较压缩 Falcon+SQIsign 缩小 34.9%）；arXiv:2612.34329（12-22 发布，量化共识中 PoW 搜索与 VDF 序列的专用硬件优势：PoW 下达 ~10<sup>6</sup>×，VDF 下仅 2–8×）；arXiv:2612.33561（12-22 发布，提出内生参与下的双曲共享奖励调度并应用于比特币后量子迁移遗留资产认领，4 年模型达最优储备资金的 97.93%）。</p>
+</div>
+
+</div>
+</body></html>
