@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>区块链前沿论文日报｜2026 年 12 月 27 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 27 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期日 · 北京时间 · 最新研究精选</div>
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：以太坊底层曲线的安全余量与证明效率正在同一天被双向改写——BN254 的一次性预计算成本已被压低至 67.8 位，迫使生态加速向 BLS12-381 与透明抗量子栈迁移；与此同时，NADIR 把 BLS12-381 上 zk-SNARK 证明压至 128 字节且仅需两次配对，Binius64+1 补齐了二进制域证明在 QROM 下的零知识与直线提取，而比特币生态 Cashu 电子现金则暴露了跨造币厂中继 DLEQ 证明的盲区。</p>
+<p style="margin:0 0 18px;">曲线安全与 ZK 证明方面，一篇重磅密码分析通过挖掘 BN254 的 12 倍代数对称性，<b>把这条支撑以太坊大量 Rollup 与隐私池的配对曲线一次性预计算成本压低至 67.8 位（基准校准 66.2 位）</b>，一旦国家级算力建表完成（仅占 30 TB SSD），租用 GPU 即可在数小时至数天内伪造七类协议证明；紧随其后，NADIR 在 BLS12-381 上给出<b>仅 128 字节、2 次配对即可验证的最小 zk-SNARK 证明</b>（BN254 为 96 字节），链上 Gas 较 PARI 再省 14%；Binius64+1 则首次为二进制域透明证明 Binius64 补齐 QROM 零知识与直线模拟提取证明，并在后量子钱包场景下把证明缩小 35%–61%。后量子与门限密码方面，NIST 第三轮候选签名 SQIsign 变体首次获得 QROM 安全性证明，而 Brent Waters 等人构造出首个支持任意指数级权重的自适应安全加权门限加密。隐私基础设施与链上实证方面，单服务器 PIR 协议 SPAE 在 <b>64 TiB 数据库中仅用 19 KiB 在线通信完成单条检索</b>；对 Cashu 电子现金 58 个造币厂的审计揭示“恢复接口可原样中继 DLEQ 证明”从而绕过强制校验；对 Arbitrum 18 个月全链数据的测绘则首次量化出 <b>477 个高频换币（HFS）地址贡献超 1,000 亿美元名义成交量</b>的 L2 微观市场结构。</p>
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 0 26px;"><tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">BN254 一次性预计算成本</div><div style="font-size:24px;font-weight:700;margin:2px 0;">67.8 位</div><div style="font-size:12px;color:#6b7280;">12 倍对称性令矩阵求解降 144×；基准校准 66.2 位，成表可装入单块 30 TB SSD</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">BLS12-381 最小 SNARK 证明</div><div style="font-size:24px;font-weight:700;margin:2px 0;">128 字节</div><div style="font-size:12px;color:#6b7280;">NADIR：2 个 G₁ 元素 + 1 个域元素、仅 2 次配对（&lt;1 ms），比 Groth16 小 1/3</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">Arbitrum 高频换币名义量</div><div style="font-size:24px;font-weight:700;margin:2px 0;">&gt;1,000 亿美元</div><div style="font-size:12px;color:#6b7280;">18 个月全链识别 477 个 HFS 地址，累计发起近 3,000 万笔单跳兑换</div></td>
+</tr></table>
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 27 日（星期日）7 时左右。<b>arXiv 最新常规列表仍为 2026 年 12 月 25 日（星期五）批次</b>，周末没有新批次；IACR ePrint 12 月 26 日批次新增编号 2026/3590–2026/3622（共 33 篇，其中 32 篇于 12 月 26 日批准或修订，1 篇于 12 月 25 日批准）。</p>
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;"><th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（12 月 26 日批次新编号 / 近 1 天页面）</td><td style="text-align:right;padding:8px 4px;">33</td><td style="text-align:right;padding:8px 4px;">13</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（近 3 天页面）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">65</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12 月 25 日批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">37</td><td style="text-align:right;padding:8px 4px;">72</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12 月 25 日批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">20</td><td style="text-align:right;padding:8px 4px;">38</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12 月 25 日批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">6</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12 月 25 日批次，周末无更新）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（补充检索，12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">13</td><td style="text-align:right;padding:8px 4px;">26</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类有交叉，各行不能相加。ePrint 的“近 1 天 / 近 3 天”页面按最后更新日期统计，部分 12 月 26 日批准的新投稿按提交日期归入更早日期，因此新编号数大于近 1 天页面记录数。入选 8 篇的首次提交日期为 2026-09-13 至 2026-12-24，其中 6 篇为 12 月 26 日新批准论文，2 篇（ePrint 2026/2174、arXiv:2609.14481）为近期重大修订。摘要依据官方摘要页撰写。</p>
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">与最近 7 天（12 月 20—26 日）的日报对照，入选 8 篇均未推荐过，已推荐的论文不再重复展开（同批次中的 ePrint 2026/3605 为昨日推荐的 arXiv:2612.40414《Sugar QUASI》同源稿件，ePrint 2026/3510 修订稿已于 12 月 24 日推荐，均已跳过）。没有可靠的热度数据，按主题顺序排列：曲线安全与 ZK 证明、后量子与门限密码、隐私基础设施与 L2/支付安全。</p>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. BN254 Below 68 Bits</div>
+<div style="color:#6b7280;font-size:13px;">Raullen Chai, Xinxin Fan ｜ IACR ePrint 2026/3598（2026-12-23 提交，12-26 批准） ｜ <a href="https://eprint.iacr.org/2026/3598" style="color:#2563eb;">eprint.iacr.org/2026/3598</a></div>
+<p style="margin:6px 0 0;">配对曲线 BN254 支撑着以太坊上大量 Rollup 状态根桥、Groth16 隐私池、KZG 数据可用性层与聚合签名。本文利用 BN254 的 12 倍代数对称性将线性代数矩阵缩小 12 倍（二次求解工作量直降 144 倍），并实现无大整数乘法的稀疏线性代数，<b>将全曲线一次性预计算成本压低至 67.8 位椭圆曲线工作量（基准校准下为 66.2 位）</b>。7nm 硬件综合评估显示，构建该共享查找表仍需约 2 亿至 3.6 亿美元的定制 3nm ASIC（或数十亿美元商用 GPU），因此主网合约当下仍安全；但一旦表建成，仅需单块 30 TB SSD 即可保存，并允许租用 GPU 在数小时至数天内攻破七类 BN254 协议，作者同时通过真实 GPU 破译与以太坊配对合约测试验证了整条流水线。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. NADIR: Practical Two-Pairing zk-SNARKs with Proofs of Two 𝔾₁ Elements and One Field Element</div>
+<div style="color:#6b7280;font-size:13px;">Peimin Gao, Yuxi Xue, Man Ho Au ｜ IACR ePrint 2026/3611（2026-12-24 提交，12-26 批准） ｜ <a href="https://eprint.iacr.org/2026/3611" style="color:#2563eb;">eprint.iacr.org/2026/3611</a></div>
+<p style="margin:6px 0 0;">本文提出面向平方 R1CS（SR1CS）的公开可验证 zk-SNARK 方案 NADIR，通过将商项与见证多项式合并并复用承诺密钥，把证明压缩至仅含 2 个 𝔾₁ 元素与 1 个域元素，且验证只需 2 次配对。<b>在 BLS12-381 上证明仅 128 字节（Groth16 为 192 字节、PARI 为 160 字节），在 BN254 上仅 96 字节</b>，并在非对称 Type-III 配对 SNARK 类别下证明达到了理论最小证明体积。Rust 实测单核证明比 Groth16 快 34%–38%、比 PARI 快 10%–15%，验证耗时低于 1 毫秒，以太坊上 BLS12-381 验证合约 Gas 较 PARI 再降 14%，为以太坊从 BN254 迁移至 BLS12-381 提供了更省气的新选择。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Binius64+1: Zero Knowledge and Straight-Line Extraction in the QROM, with Smaller Proofs</div>
+<div style="color:#6b7280;font-size:13px;">Vincenzo Botta, Emanuele Ragnoli ｜ IACR ePrint 2026/3591（2026-12-23 提交，12-26 修订） ｜ <a href="https://eprint.iacr.org/2026/3591" style="color:#2563eb;">eprint.iacr.org/2026/3591</a></div>
+<p style="margin:6px 0 0;">近期多项后量子钱包认证方案把二进制域透明证明 Binius64 用作 NIZK，但此前无人证明其在量子随机预言机模型（QROM）下的统计零知识性与直线真模拟可提取性。本文通过对 Binius64 增加 q+1 坐标填充、关系标签与转录本流扩展，<b>首次在 ROM 与 QROM 下给出带显式界限的完整安全证明</b>，并结合规范 Merkle 多重证明、8 位肢整数查表与按序列化成本选定的折叠调度大幅优化效率。在 10 个示例电路上证明缩小 25%–59%，而在 ZKPoSP（ePrint 2026/1508）后量子钱包关系上，<b>证明缩小 35%–61%，证明与验证耗时同步减少 68%–88%</b>。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. A QROM security proof of (a variant of) SQIsign</div>
+<div style="color:#6b7280;font-size:13px;">Marius A. Aardal, Andrea Basso, Luca De Feo, Aparna Gupte, Sikhar Patranabis ｜ IACR ePrint 2026/3614（2026-12-24 提交，12-26 批准） ｜ <a href="https://eprint.iacr.org/2026/3614" style="color:#2563eb;">eprint.iacr.org/2026/3614</a></div>
+<p style="margin:6px 0 0;">SQIsign 是 NIST 附加签名标准第三轮中体积最紧凑的同源后量子签名，但此前仅在经典模型下靠回卷 2-可靠性证安，量子敌手无法回卷且协议未知是否满足“坍缩性（collapsing）”。本文通过仅接受不可回溯的奇数次响应同源并在循环挑战核集合中均匀采样，<b>在细粒度 OneEnd 假设下首次为 SQIsign 变体补齐了 QROM 安全性证明</b>，并将坍缩性定理改造为只需约束规范化简响应的个数。这一改造对“快速验证版 SQIsign”尤为关键，因为其辅助响应同源原本会让完整表示数量呈指数级增长。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Adaptively-Secure Weighted Threshold Encryption</div>
+<div style="color:#6b7280;font-size:13px;">Zachary Cheslock, Shafik Nassar, Brent Waters, David J. Wu ｜ IACR ePrint 2026/3617（2026-12-24 提交，12-26 批准） ｜ <a href="https://eprint.iacr.org/2026/3617" style="color:#2563eb;">eprint.iacr.org/2026/3617</a></div>
+<p style="margin:6px 0 0;">权益证明（PoS）加密内存池与多签治理常需“加权门限加密”——按质押权重聚合非交互式解密份额且密文长度与节点数无关，但现有方案要么只支持多项式级小权重，要么仅满足静态安全。本文借助私有可编程伪随机函数（privately-programmable PRF），<b>首次构造出支持任意指数级（λ 位）权重、所有参数尺寸均与权重无关的自适应安全加权门限加密方案</b>。尽管目前依赖次指数安全见证加密与普通 LWE 假设、属于理论奠基性突破，但它正式打通了“大跨度质押权重 + 自适应腐化防御”的密码学可行性壁垒。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. SPAE: Communication-Efficient Single-Server PIR with Sublinear Computation</div>
+<div style="color:#6b7280;font-size:13px;">Xukun Wang, Hu Tan, Ying Zhang ｜ IACR ePrint 2026/3619（2026-12-24 提交，12-26 批准） ｜ <a href="https://eprint.iacr.org/2026/3619" style="color:#2563eb;">eprint.iacr.org/2026/3619</a></div>
+<p style="margin:6px 0 0;">隐私 RPC 与轻客户端状态查询需要单服务器私有信息检索（PIR）同时做到低通信与次线性服务端计算，而现有基于提示（hint）的方案要么需周期性重跑昂贵预处理，要么在线刷新通信过大。SPAE 通过双和提示构造与新型随机 RGSW 生成器消除周期性预处理，<b>从 64 TiB 数据库（8 KiB 记录）检索一条记录仅需 19 KiB 在线通信，计入提示刷新后摊销 43.94 KiB/次（较 ESCAPE 降 771.39 倍）</b>，离线预处理也避开了全库下载（仅 6.25 TiB）。这为钱包隐藏查询地址与余额提供了面向超大规模链上状态的新基线。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. Blind Spots in Blind Signatures: A Security Analysis of Keyset-Claim Attacks in Deployed Chaumian Ecash</div>
+<div style="color:#6b7280;font-size:13px;">Yuchang Zhang, Yu Cheng ｜ IACR ePrint 2026/2174（2026-09-23 提交，12-26 修订） ｜ <a href="https://eprint.iacr.org/2026/2174" style="color:#2563eb;">eprint.iacr.org/2026/2174</a></div>
+<p style="margin:6px 0 0;">Cashu 是比特币生态中基于盲签名的 Chaumian 电子现金系统，但其安全性不仅取决于教科书盲签名原语，还高度依赖密钥集 ID、未认证的签名恢复接口与跨造币厂交互。本文证明系统级“多一不可伪造性”并不足以防盗币，并复现了 2026 年 1 月披露的密钥集 ID 碰撞攻击；更关键的是新发现：<b>两个参考实现的恢复接口都会附带新生成的 DLEQ 证明，恶意造币厂只要原样照搬目标公钥并转发恢复响应，就能直接绕过强制 DLEQ 校验甚至中继密钥持有证明</b>。作者对 58 个已索引造币厂普查发现 29 个可达节点中有 28 个开启了恢复接口、全部支持 DLEQ，说明中继攻击在现网完全可行，并给出了无需破坏正常流程的组合修复矩阵。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. Quantifying Observable High-Frequency Swapping on Arbitrum</div>
+<div style="color:#6b7280;font-size:13px;">Shijian Chen, Ya Chen, Jing Cai, Catherine Liu ｜ arXiv:2609.14481（cs.CR / cs.CE，2026-09-13 提交，12-24 修订 v2） ｜ <a href="https://arxiv.org/abs/2609.14481" style="color:#2563eb;">arxiv.org/abs/2609.14481</a></div>
+<p style="margin:6px 0 0;">Layer 2 Rollup 用确定性排序、亚秒出块与极低 Gas 压制了传统公开内存池 MEV，却催生了以机器节奏连续发起单跳兑换的“高频换币（HFS）”新形态。本文基于 Arbitrum 18 个月全链数据构建了可复现的地址级归因与到达间隔分类流水线，<b>识别出 477 个高频换币地址，合计执行近 3,000 万笔兑换、名义成交额超过 1,000 亿美元（10¹¹ USD）</b>。研究还系统刻画了稳定币套利、CEX-DEX 执行差与短周期往返交易的结构特征，为 L2 排序器机制设计与去中心化市场微观结构研究补齐了大规模实证基线。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;"><b>BN254 退场进入倒计时，BLS12-381 与透明栈同日接棒。</b>预计算成本跌破 68 位意味着 BN254 已不再适合长期高价值资产，而 NADIR 把 BLS12-381 证明压到 128 字节、Binius64+1 补齐二进制域抗量子 NIZK 证明，正好分别承接“短期低 Gas 迁移”与“长期后量子替代”两条路线。</p>
+<p style="margin:0 0 10px;"><b>协议边界之外的胶水层仍是最大失血点。</b>无论是 Cashu 恢复接口把原本用于防欺诈的 DLEQ 证明变成可中继凭据，还是 Arbitrum 取消公开内存池后流出的千亿美元高频换币，都表明安全与博弈风险常从外围接口和排序规则处重新冒头。</p>
+<p style="margin:0 0 10px;"><b>后量子与隐私底座正同步补齐“理论证明 + 规模基线”。</b>SQIsign 变体拿到 QROM 证明、加权门限加密突破自适应腐化、SPAE 把 64 TiB 级单服务器 PIR 在线通信压到 19 KiB，推动链上密码栈向“可证安全且可大规模部署”收敛。</p>
+<div style="color:#6b7280;font-size:13px;">顺带提及：<ul style="margin:4px 0 0;padding-left:20px;"><li><a href="https://eprint.iacr.org/2026/3620" style="color:#2563eb;">eprint.iacr.org/2026/3620</a>：zk8：面向字节电路（覆盖 FP8、AES、正则与整数运算）的 sum-check 零知识证明协议，吞吐较基线提升数个数量级</li><li><a href="https://eprint.iacr.org/2026/3603" style="color:#2563eb;">eprint.iacr.org/2026/3603</a>：VAMOS：仅依赖标准 VOLEitH 假设的混合算术零知识证明，避开昂贵切分选择与专用低次 PRG 启发式</li><li><a href="https://eprint.iacr.org/2026/3615" style="color:#2563eb;">eprint.iacr.org/2026/3615</a>：实测处理器睿频让持续求解攻击者在 VDF 与 Equi-X PoW 谜题上相对冷启动客户端获得最高 1.86× 单核优势</li><li><a href="https://eprint.iacr.org/2026/3618" style="color:#2563eb;">eprint.iacr.org/2026/3618</a>：无环结构的普通 LWE 全同态加密误差刷新：Nvidia H200 上 2 位消息 7.2 ms、8 位消息 14 ms</li><li><a href="https://eprint.iacr.org/2026/3622" style="color:#2563eb;">eprint.iacr.org/2026/3622</a>：BORA：首个可在单次摊销扫描中对 GB 级语料完成 3.88 万条工业级正则零知识合规/无恶意软件证明的系统</li><li><a href="https://eprint.iacr.org/2026/3595" style="color:#2563eb;">eprint.iacr.org/2026/3595</a>：首次给出 37 步与 38 步标准初始值 SHA-512 实用碰撞（复杂度压至 2<sup>52.39</sup> 与 2<sup>53.58</sup> 次压缩）</li><li><a href="https://eprint.iacr.org/2026/1640" style="color:#2563eb;">eprint.iacr.org/2026/1640</a>：Qlapoti+（PKC 2027 修订）：加速同源签名 SQIsign 与 PRISM，签名提速 1.23×–1.90×</li><li><a href="https://arxiv.org/abs/2611.39610" style="color:#2563eb;">arxiv.org/abs/2611.39610</a>：审计 901 份 DeFi 漏洞利用 PoC 中的 Gas、闪电贷溢价与滑点费用归因规则（12-23 修订 v2）</li></ul></div>
+</div>
+</div>
+</body></html>
