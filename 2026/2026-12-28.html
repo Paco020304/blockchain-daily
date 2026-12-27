@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>区块链前沿论文日报｜2026 年 12 月 28 日</title></head>
+<body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif;color:#1f2328;line-height:1.75;font-size:15px;">
+<div style="max-width:820px;margin:0 auto;">
+<h1 style="font-size:26px;margin:0 0 4px;font-weight:700;">区块链前沿论文日报｜2026 年 12 月 28 日</h1>
+<div style="color:#6b7280;font-size:13px;margin-bottom:20px;">星期一 · 北京时间 · 最新研究精选</div>
+<p style="font-weight:700;margin:0 0 14px;">今日核心判断：后量子密码底座与链上金融微观结构正同步迈向“可证边界与实证算账”——理论端首次将公钥加密归约到 NP 完全的 n^(1/2−ε)-GapSVP 次指数最坏情形困难性，工程端 LPMGen 自动生成的格密码 NTT 代码在 ML-DSA 上比手写汇编与形式化基线再省最高 20.4% 周期；DeFi 与链上资产侧，PropAMM 的 LVR 被严格刻画为随信息延迟缩短而下降的窗口费用，1,000 个高频以太坊钱包实证显示 76.3% 稳定币资金在 24 小时内流出，链上永续合约 736 万笔交易则在传统休市窗口展现本地价格发现；协议与审计侧，Sui 团队以纯哈希与 Lean 4 机检证明落地抗量子链上多奖抽奖，而 AI 合约审计复盘暴露出“发现阶段识别、复核阶段误杀”的隐蔽漏报机制。</p>
+<p style="margin:0 0 18px;">后量子密码方面，Amit Sahai 等人提出基于指数模数 Regev 方案的新归约，<b>首次把公钥加密安全性建立在 NP 完全问题 n<sup>1/2−ε</sup>-GapSVP 的次指数最坏情形困难性之上</b>；工程落地侧，LPMGen 面向 AVX2/AVX-512 自动联合优化格密码 NTT 系数布局与模约简，<b>在 ML-DSA 上相对 pq-crystals 手写汇编少用 5.6% 周期、在 Jasmin 后端较 formosa-mldsa 少用 20.4% 周期</b>。链上金融与 DeFi 方面，一篇理论研究用局部时测度统一比较 CFMM 与专有做市商（PropAMM）的再平衡损失（LVR），指出<b>缩短出块时间无法降低 CFMM 的 σ²/8 损失，却能通过缩短信息延迟直接压低 PropAMM 成本</b>（以太坊构建者排序下在等延迟条件可达零毛 LVR）；实证端，对 1,000 个高频以太坊钱包 2020–2024 年数据的追踪显示 <b>76.3% 的流入稳定币在 24 小时内离开钱包</b>，对 736 万笔外汇与黄金链上永续合约的测绘则表明休市期溢价扩大 2–6 倍但周末本地走势与外部开盘跳空同向。链上协议与审计方面，Sui 团队构造出<b>仅依赖哈希、在 ROM/QROM 下公平误差低于 2<sup>−186</sup> 且经 Lean 4 机检的多奖链上锦标赛抽奖协议</b>，SILMARILS 给出了面向账本场景的 QROM 信息论三方签名框架，而一篇 AI 智能合约审计个案追踪则揭示真正拖累检出率的往往不是“没发现”，而是复核与批量裁剪中的误排除。</p>
+<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 0 26px;"><tr>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">活跃以太坊钱包稳定币 24h 流出比</div><div style="font-size:24px;font-weight:700;margin:2px 0;">76.3%</div><div style="font-size:12px;color:#6b7280;">1,000 个高频钱包 5 年追踪：70.2% 活跃周收支近似平衡，结算属性远强于储值</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">ML-DSA 自动生成 NTT 周期降幅</div><div style="font-size:24px;font-weight:700;margin:2px 0;">-20.4%</div><div style="font-size:12px;color:#6b7280;">LPMGen Jasmin 后端较 formosa-mldsa 省 20.4% 周期，C 后端亦胜过手写汇编</div></td>
+<td style="width:33%;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;vertical-align:top;"><div style="font-size:12px;color:#6b7280;">纯哈希链上多奖抽奖公平误差</div><div style="font-size:24px;font-weight:700;margin:2px 0;">&lt; 2<sup>−186</sup></div><div style="font-size:12px;color:#6b7280;">Sui 团队构造：512 位承诺在 2<sup>64</sup> 次查询下证安（ROM/QROM），Lean 4 机检并链上实测</div></td>
+</tr></table>
+<h2 style="font-size:20px;margin:0 0 10px;">今日检索说明</h2>
+<p style="margin:0 0 12px;">检索时间为北京时间 12 月 28 日（星期一）7 时左右。<b>arXiv 最新常规列表仍为 2026 年 12 月 25 日（星期五）批次</b>（周一常规批次将于美东时间周日晚 20:00 / 北京时间周一 9:00 后放出）；<b>IACR ePrint 源站在本检索时段持续返回 Cloudflare HTTP 521 错误暂不可达</b>，因此本期基于 arXiv 12 月 25 日最新批次并按规则向前回溯近 7 天（12 月 21–25 日）常规列表补充遴选，涵盖 cs.CR、cs.DC、cs.ET、econ.GN 及补充检索的 cs.GT、q-fin.GN、q-fin.TR 分类。</p>
+<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;">
+<tr style="border-bottom:1px solid #d1d5db;"><th style="text-align:left;padding:8px 4px;">来源 / 分类</th><th style="text-align:right;padding:8px 4px;">新投稿数</th><th style="text-align:right;padding:8px 4px;">全部记录数（含交叉列表及更新）</th></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">IACR ePrint（检索时段源站 HTTP 521 暂不可达）</td><td style="text-align:right;padding:8px 4px;">—</td><td style="text-align:right;padding:8px 4px;">—</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.CR（12 月 25 日批次，周一批次未发布）</td><td style="text-align:right;padding:8px 4px;">37</td><td style="text-align:right;padding:8px 4px;">72</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.DC（12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">20</td><td style="text-align:right;padding:8px 4px;">38</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.ET（12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">2</td><td style="text-align:right;padding:8px 4px;">6</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv econ.GN（12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">7</td><td style="text-align:right;padding:8px 4px;">10</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv cs.GT（补充检索，12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">13</td><td style="text-align:right;padding:8px 4px;">26</td></tr>
+<tr style="border-bottom:1px solid #eef0f2;"><td style="padding:8px 4px;">arXiv q-fin.GN / q-fin.TR（补充检索，12 月 25 日批次）</td><td style="text-align:right;padding:8px 4px;">1 / 0</td><td style="text-align:right;padding:8px 4px;">2 / 2</td></tr>
+</table>
+<p style="margin:0 0 18px;color:#6b7280;font-size:13px;">注：arXiv 分类存在交叉，各行数字不能相加。为弥补 ePrint 宕机与周一早间批次未更新，另向前回溯了 cs.CR、cs.DC、cs.GT、q-fin.GN 与 q-fin.TR 的近 5 个发布日（12 月 21–25 日）列表。入选 8 篇的首次提交日期为 2026-05-04 至 2026-12-24，其中 6 篇为 12 月 20–24 日新提交论文，2 篇（arXiv:2612.34649、arXiv:2605.03230）为 12 月 22–23 日近期修订稿。摘要依据官方摘要页撰写。</p>
+<h2 style="font-size:20px;margin:0 0 10px;">与往期去重</h2>
+<p style="margin:0 0 18px;">与最近 7 天（12 月 21—27 日）的日报对照，入选 8 篇及文末顺带提及的 6 篇均未在近 7 天推荐过，已推荐的同批次论文（如 12 月 26 日推荐的 arXiv:2612.40535、2612.40408、2612.40414 及 12 月 27 日推荐的 arXiv:2609.14481 等）不再重复展开。没有可靠的热度数据，按主题顺序排列：后量子密码理论与实现、链上金融与 DeFi 微观结构、链上密码协议与智能合约审计。</p>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">1. Public Key Encryption from Subexponential Worst-Case Hardness of n<sup>1/2−ε</sup>-GapSVP, which is NP-Complete</div>
+<div style="color:#6b7280;font-size:13px;">Isaac M Hair, Amit Sahai ｜ arXiv:2612.40922（cs.CR，2026-12-24 提交） ｜ <a href="https://arxiv.org/abs/2612.40922" style="color:#2563eb;">arxiv.org/abs/2612.40922</a></div>
+<p style="margin:6px 0 0;">数十年来，公钥加密（PKE）虽能归约到最坏情形格问题，但此前所需近似因子均远离 NP 完全区域。本文采用指数模数的 Regev 加密方案（具备完美正确性），<b>首次证明只要不存在能在 2<sup>n<sup>1/2+ε</sup>(ln n)<sup>C</sup></sup>·poly(b) 时间内求解欧几里得范数下 n<sup>1/2−ε</sup>-GapSVP 的经典随机算法，该方案就对多项式时间敌手安全</b>——而作者近期刚证明该承诺问题在确定性多项式时间归约下是 NP 完全的。文章同时披露主要结果由 Codex / ChatGPT 6.3 Astra 在与作者多轮协作下发现，目前为初稿，若后续同行评审确认，将直接改写格基后量子密码与复杂度理论的根基。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">2. LPMGen: Generating Vectorized NTT-Based Polynomial Multipliers for Lattice Cryptography</div>
+<div style="color:#6b7280;font-size:13px;">Jieyu Zheng ｜ arXiv:2612.41018（cs.CR，2026-12-24 提交） ｜ <a href="https://arxiv.org/abs/2612.41018" style="color:#2563eb;">arxiv.org/abs/2612.41018</a></div>
+<p style="margin:6px 0 0;">随着公链节点与钱包向 ML-KEM、ML-DSA 等格密码迁移，针对不同多项式环与 SIMD 指令集手工调优数论变换（NTT）乘法器成本高昂。本文提出自动代码生成器 LPMGen，面向 AVX2 与 AVX-512 提供 C 与形式化验证语言 Jasmin 双后端，联合优化前向 NTT、频域乘法与逆向 NTT 的系数布局与模约简，并结合代价模型与自动调优器筛选最优内核。<b>在 Xeon Platinum 8380 上对 23 组维度—模数对实测，生成的 C 代码比 pq-crystals 手写汇编少用 6.9%（ML-KEM）与 5.6%（ML-DSA）周期；Jasmin 后端则比 libjade 省 9.5%（ML-KEM）、比 formosa-mldsa 省 20.4%（ML-DSA）</b>，为高性能且可验证的后量子客户端库提供了自动化路径。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">3. Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with Constant-Function Market Makers</div>
+<div style="color:#6b7280;font-size:13px;">Santiago Di Paolo, Agustín Muñoz González, Juan Pablo Pinasco ｜ arXiv:2612.39489（q-fin.TR / cs.CE / math.PR，2026-12-23 提交） ｜ <a href="https://arxiv.org/abs/2612.39489" style="color:#2563eb;">arxiv.org/abs/2612.39489</a></div>
+<p style="margin:6px 0 0;">相比恒定函数做市商（CFMM）按固定曲线被动报价，由单一做市商围绕公允价值动态重定价的专有 AMM（PropAMM）正迅速在 Solana 与以太坊兴起。本文将任意曲线或补单报价梯度的再平衡损失（LVR）统一刻画为价格局部时对深度测度积分的一半，并证明每次更新重新居中会把 PropAMM 的 LVR 转化为按窗口计费的 Bachelier 宽跨式期权期望值 2σ√L·ψ(h/(σ√L))。<b>关键结论在于：缩短出块时间不会改变 CFMM 恒定的 σ²/8 损失（仅在手续费与套利利润间再分配），而缩短信息延迟 L 能直接降低 PropAMM 的 LVR</b>；在以太坊构建者排序机制下，当做市商与吃单方延迟相等且即时提交时，甚至可满足零毛 LVR 的充分条件。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">4. Store of Value or Settlement Asset? Stablecoin Use Among Highly Active Ethereum Wallets</div>
+<div style="color:#6b7280;font-size:13px;">Benjamin Gillen, Gourab Mukherjee, Austin Pollok ｜ arXiv:2612.39882（q-fin.GN / q-fin.ST，2026-12-23 提交） ｜ <a href="https://arxiv.org/abs/2612.39882" style="color:#2563eb;">arxiv.org/abs/2612.39882</a></div>
+<p style="margin:6px 0 0;">稳定币究竟主要充当高频结算媒介还是长期价值储存，直接决定中介机构的流动性管理与监管框架，但公开账本本身并不标注转账的经济目的。本文对 2020–2024 年间 1,000 个高度活跃的以太坊地址进行广义线性混合模型与持有时长重构分析，发现<b>在 70.2% 的活跃周观测中钱包流入与流出近似相等，且 76.3% 的流入稳定币在 24 小时内即离开接收钱包</b>。即便在 Terra-Luna 崩盘、FTX 倒闭与硅谷银行引发 USDC 短暂脱锚期间，转账规模显著攀升，但在同等交易量下流量失衡并未加剧，强有力地证明高频链上主体主要将稳定币用作快速结算资产而非长期留存资产。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">5. Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals</div>
+<div style="color:#6b7280;font-size:13px;">Wen-Ting Wang ｜ arXiv:2612.34649（q-fin.TR / q-fin.PR，2026-12-18 提交，12-22 修订 v2） ｜ <a href="https://arxiv.org/abs/2612.34649" style="color:#2563eb;">arxiv.org/abs/2612.34649</a></div>
+<p style="margin:6px 0 0;">链上永续合约让外汇与黄金敞口得以 7×24 小时连续交易，但为其提供参考价的传统市场存在休市窗口。本文基于同一链上交易场所的 <b>736 万笔日元、欧元与黄金永续合约成交记录</b>，对比外部市场开盘与休市时的成交溢价：开盘时成交量加权绝对溢价中位数仅为 2.2、4.3 与 5.4 个基点（欧元、日元、黄金），而<b>休市期间成交价与最后外部报价的偏离扩大至 2–6 倍</b>。对每个合约 13–17 个周末的探索性检验还显示，休市期的链上本地价格变动通常与外部市场复盘跳空方向一致，说明链上永续市场在传统金融休市期间具备独立的本地价格发现功能。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">6. Multiplayer Lotteries Without Advanced Cryptography</div>
+<div style="color:#6b7280;font-size:13px;">Jonas Lindstrøm, Kostas Kryptos Chalkias, Lam-Anh Phan ｜ arXiv:2612.32948（cs.CR / cs.DC / cs.GT / cs.LO / econ.GN，2026-12-20 提交） ｜ <a href="https://arxiv.org/abs/2612.32948" style="color:#2563eb;">arxiv.org/abs/2612.32948</a></div>
+<p style="margin:6px 0 0;">无须 VRF 或门限信标的链上锦标赛抽奖常通过两两承诺—揭示决斗逐轮选出赢家，但多奖项、加权质押与中途进出场景下，仅保证“期望公平”无法阻止合谋联盟扭曲收益分布。本文提出更强的“联盟占优”安全定义，证明常见多幸存者或并行锦标赛均不满足该性质，而“每轮仅移除一张中奖票”的顺序轮次在固定票池下可满足，并给出自适应配对与动态增减质押下的组合定理。<b>纯哈希实例化（结合反向哈希链让每名玩家仅需提交一次承诺）在 ROM 与 QROM 下对 512 位承诺与 2<sup>64</sup> 次查询达成误差 e &lt; 2<sup>−186</sup></b>，经典部分已在 Lean 4 中完成机器验证，并在 Sui 区块链上以智能合约实测执行开销。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">7. When Does a Filtered Finding Count as a Miss? A Case Study of AI-Assisted Smart Contract Auditing</div>
+<div style="color:#6b7280;font-size:13px;">Mingrui Li ｜ arXiv:2612.37242（cs.CR，2026-12-22 提交） ｜ <a href="https://arxiv.org/abs/2612.37242" style="color:#2563eb;">arxiv.org/abs/2612.37242</a></div>
+<p style="margin:6px 0 0;">评估 AI 辅助智能合约审计工具时，若仅看最终报告是否收录某个漏洞，会混淆“从未发现机制”与“发现后在筛选环节误杀”两种截然不同的失败模式。本文在一次真实合约审计中追踪 4 个历史基准漏洞流经 236 条原始观测与 17 条终选候选的全过程，发现<b>多起已在发现阶段精准命中的漏洞在初审或单次模型推理中被错误剔除</b>——原因包括误设“价格预言机被控制”而触发范围排除（与审计竞赛规则矛盾），以及批处理响应仅评审了前 9 条而静默丢弃第 10 条。作者提出将“是否识别、记录动作是否与基准一致、当时给出的排除理由是否证据充分”三者解耦记录，为 AI 合约审计基准补齐了关键的归因方法论。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0;">
+<div style="font-weight:700;font-size:16px;">8. SILMARILS: A Unified Algebraic Framework for Designated-Verifier Authentication and Three-Party Information-Theoretic Signatures</div>
+<div style="color:#6b7280;font-size:13px;">Hassan Khodaiemehr, Khadijeh Bagheri, Chen Feng, Dariia Porechna ｜ arXiv:2605.03230（cs.CR，2026-05-04 提交，12-23 修订 v3） ｜ <a href="https://arxiv.org/abs/2605.03230" style="color:#2563eb;">arxiv.org/abs/2605.03230</a></div>
+<p style="margin:6px 0 0;">高吞吐账本与轻节点认证常受限于公钥签名验签开销及长期量子威胁。本文基于素域 F<sub>p</sub> 上绑定身份插值点的完美 2-out-of-2 Shamir 秘密共享，提出四元素代数转录本认证框架 SILMARILS：两方模式下提供指定验证者认证，<b>在 ROM 与 QROM（借半经典 O2H 引理）下证明了外部不可伪造性、统计模拟与审计可靠性</b>；三方信息检验模式下实现零正确性/保密性误差、1/p 不可伪造误差与 L/p 可传递性误差，并给出经典交互量子敌手下的独立量子可传递刻画，同时附带了面向账本部署的工作负载评估。</p>
+</div>
+<div style="border-top:1px solid #e5e7eb;padding:14px 0 0;">
+<h2 style="font-size:20px;margin:0 0 10px;">今日看点</h2>
+<p style="margin:0 0 10px;"><b>后量子密码同时迎来“复杂度底线突破”与“编译器级性能压榨”。</b>一方面，基于 NP 完全 GapSVP 变体的公钥加密初稿（2612.40922）与 AI 协作发现过程本身都值得社区严密复核；另一方面，LPMGen 在 ML-DSA 上用自动生成代码击败手写汇编与形式化基线，说明抗量子签名在节点与轻客户端的算力税仍有可观压缩空间。</p>
+<p style="margin:0 0 10px;"><b>链上市场微观结构研究正从“AMM 曲线”走向“做市商延迟、稳定币周转与 7×24 跨市场定价”。</b>PropAMM 的局部时 LVR 模型从数学上解释了为何更快出块救不了 CFMM 却利好动态报价池，而稳定币 24 小时流出 76.3% 与永续合约周末本地价格发现，共同刻画出链上金融以“高频结算与全天候定价”为核心的真实形态。</p>
+<p style="margin:0 0 10px;"><b>轻密码假设 + 机器证明 + 过程级审计评估正在成为链上安全的新标准。</b>Sui 纯哈希多奖抽奖把 QROM 安全性与 Lean 4 机检直接带到生产合约，而 AI 合约审计个案提醒团队：不把初审过滤、范围假设与批量截断纳入监控，再强的漏洞发现模型也会在最后一公里静默失分。</p>
+<div style="color:#6b7280;font-size:13px;">顺带提及：<ul style="margin:4px 0 0;padding-left:20px;"><li><a href="https://arxiv.org/abs/2612.40263" style="color:#2563eb;">arxiv.org/abs/2612.40263</a>：SOVA-Q：用神经—符号分流审计代码库中的量子脆弱密码，在 602 处历史样本上将召回率从 88.59% 提至 99.66%</li><li><a href="https://arxiv.org/abs/2612.40065" style="color:#2563eb;">arxiv.org/abs/2612.40065</a>：实测后量子 OpenID Connect：ML-DSA-44 令牌比 ES256 大 5.9×，ML-DSA-65 证书链与令牌分别击穿 TCP 初始拥塞窗口与 4,096 字节 Cookie 上限</li><li><a href="https://arxiv.org/abs/2612.35590" style="color:#2563eb;">arxiv.org/abs/2612.35590</a>：PQC 就绪度工具实测靶场：16 个服务中有 13 个支持后量子密钥交换，但主流资产清单工具在 112 项资产中漏报全部后量子算法</li><li><a href="https://arxiv.org/abs/2612.37241" style="color:#2563eb;">arxiv.org/abs/2612.37241</a>：TAU：仅用通用 MPC 相关性的安全 Transformer 推理，较 NDSS ’25 的 SHAFT 提速 2.51–4.02×、通信降 2.31–4.33×</li><li><a href="https://arxiv.org/abs/2612.29770" style="color:#2563eb;">arxiv.org/abs/2612.29770</a>：VMS：用 Rocq 无公理形式化验证并提取至 OCaml 5 的限价订单簿引擎，558 万条订单轨迹上 CPU 耗时仅手写实现的 0.98×</li><li><a href="https://arxiv.org/abs/2612.41413" style="color:#2563eb;">arxiv.org/abs/2612.41413</a>：NIPoK-SE：基于 edwards25519 Schnorr 非交互知识证明的开放银行无口令认证（96 字节、67.2 μs 验签），经 EasyCrypt/CryptoVerif/ProVerif 三层验证</li></ul></div>
+</div>
+</div>
+</body></html>
